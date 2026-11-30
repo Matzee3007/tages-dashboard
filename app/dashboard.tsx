@@ -111,13 +111,19 @@ export function Dashboard() {
 
   return (
     <div className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-9 px-3.5 pt-[22px] pb-[calc(6rem+env(safe-area-inset-bottom))] min-[600px]:gap-11 min-[600px]:px-7 min-[600px]:pt-[30px] min-[600px]:pb-12">
-      <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2.5">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
         <h1
           aria-label={zeit ? datum(zeit) : "Heute"}
           className="text-[30px] leading-[1.05] font-[780] tracking-[-0.025em] min-[600px]:text-[34px]"
         >
           <Datum zeit={zeit} />
         </h1>
+        <ReiterLeiste
+          reiter={reiterListe(kacheln)}
+          aktiv={aktiv}
+          waehle={waehle}
+          abzeichen={abzeichen(stand)}
+        />
         <div className="flex items-center gap-3 text-[13.5px] text-gedaempft">
           {zeit && <span>Aktualisiert {uhrzeit(zeit)}</span>}
           <form action={abmelden}>
@@ -130,13 +136,6 @@ export function Dashboard() {
           </form>
         </div>
       </header>
-
-      <ReiterLeiste
-        reiter={reiterListe(kacheln)}
-        aktiv={aktiv}
-        waehle={waehle}
-        abzeichen={abzeichen(stand)}
-      />
 
       <main className="flex flex-col gap-9 min-[600px]:gap-11">
         {!geladen && <p className="text-gedaempft">Lädt …</p>}

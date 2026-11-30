@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Aussehen } from "@/lib/einstellungen";
+import { FLAECHE } from "@/lib/kacheln/flaeche";
 import type { KachelAnzeige } from "@/lib/kacheln/typen";
 import { standText } from "@/lib/zeit";
 
@@ -112,7 +113,7 @@ export function Kachel({
       id={kachel.id}
       aria-label={kachel.titel}
       style={farbVariablen(kachel.aussehen)}
-      className="flex min-w-0 scroll-mt-4 flex-col overflow-hidden rounded-2xl bg-karte"
+      className={`${FLAECHE} flex scroll-mt-4 flex-col`}
     >
       <div className="flex items-center gap-3 py-3 pr-1 pl-3.5">
         <span

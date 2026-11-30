@@ -631,3 +631,12 @@ test("Heute zeigt eine laufende Session der Formel 1 unter Jetzt live", async ()
     within(live).getByRole("button", { name: /Alles im Reiter Sport/ }),
   ).toBeDefined();
 });
+
+test("die Reiter stehen im Kopf der Seite", async () => {
+  vi.mocked(holeDashboard).mockResolvedValue(OK);
+  render(<Page />);
+  const kopf = await screen.findByRole("banner");
+  expect(
+    within(kopf).getByRole("navigation", { name: "Bereiche" }),
+  ).toBeDefined();
+});
