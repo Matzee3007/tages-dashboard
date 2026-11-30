@@ -20,6 +20,7 @@ import {
 // darunter ruhige Listen. Weniger auf einmal: höchstens 4 Partien unter „Später und demnächst“ und 4 KI-News.
 const DEMNAECHST = 4;
 const MELDUNGEN = 4;
+const ZULETZT_TAGE = 2;
 
 type Waehle = (reiter: string, kachelId?: string) => void;
 
@@ -36,11 +37,12 @@ function Weiter({ text, onClick }: { text: string; onClick: () => void }) {
   );
 }
 
-// Wann eine Partie ist, kurz: „heute“, „morgen“ oder „Di 8. Dezember“.
+// Wann eine Partie ist, kurz: „heute“, „morgen“, „gestern“ oder „Di 8. Dezember“.
 function tagText(iso: string, jetzt: Date): string {
   const tag = heute(new Date(iso));
   if (tag === heute(jetzt)) return "heute";
   if (tag === folgetag(heute(jetzt))) return "morgen";
+  if (folgetag(tag) === heute(jetzt)) return "gestern";
   return tageText([tag]);
 }
 
@@ -75,13 +77,9 @@ function LiveKachel({
       {eintrag.titel} · live
     </KleineUeberschrift>
   );
+  // Die Fläche trägt die Überschrift, ein Knopf über der ganzen Fläche führt zum Wettbewerb (gültiges HTML, Review von PR #103).
   return (
-    <button
-      type="button"
-      onClick={() => waehle(eintrag.reiter, eintrag.kachelId)}
-      aria-label={`${eintrag.titel}: ${"partie" in eintrag ? `${eintrag.partie.heim.name} gegen ${eintrag.partie.gast.name}` : eintrag.session}`}
-      className="w-[300px] shrink-0 snap-start cursor-pointer text-left min-[600px]:w-auto"
-    >
+    <div className="relative w-[300px] shrink-0 snap-start min-[600px]:w-auto">
       <Flaeche className="h-full">
         {kopf}
         {"partie" in eintrag ? (
@@ -98,7 +96,13 @@ function LiveKachel({
           </div>
         )}
       </Flaeche>
-    </button>
+      <button
+        type="button"
+        onClick={() => waehle(eintrag.reiter, eintrag.kachelId)}
+        aria-label={`${eintrag.titel} öffnen: ${"partie" in eintrag ? `${eintrag.partie.heim.name} gegen ${eintrag.partie.gast.name}` : eintrag.session}`}
+        className="absolute inset-0 cursor-pointer rounded-[20px] hover:bg-white/[.03]"
+      />
+    </div>
   );
 }
 
@@ -200,6 +204,18 @@ export function Heute({
     )
     .sort((a, b) => Date.parse(a.partie.anstoss) - Date.parse(b.partie.anstoss))
     .slice(0, DEMNAECHST);
+  // Ergebnisse von Mein Team aus den letzten 2 Tagen, neueste zuerst (ADR 0015, Nachtrag 2026-11-30).
+  const seit = jetzt.getTime() - ZULETZT_TAGE * 86_400_000;
+  const zuletzt = meinTeam
+    .flatMap((team) =>
+      team.wettbewerbe.flatMap((wettbewerb) =>
+        wettbewerb.letzte && Date.parse(wettbewerb.letzte.anstoss) >= seit
+          ? [{ team, wettbewerb, partie: wettbewerb.letzte }]
+          : [],
+      ),
+    )
+    .sort((a, b) => Date.parse(b.partie.anstoss) - Date.parse(a.partie.anstoss))
+    .slice(0, DEMNAECHST);
   const plaetze = meinTeam.flatMap((team) =>
     team.wettbewerbe.flatMap((wettbewerb) =>
       wettbewerb.platz ? [{ team, wettbewerb, platz: wettbewerb.platz }] : [],
@@ -243,6 +259,15 @@ export function Heute({
           ))}
         </section>
       )}
+      {live.length > 0 && (
+        <button
+          type="button"
+          onClick={() => waehle(live[0].reiter)}
+          className="-mt-2.5 self-start text-[14px] font-semibold text-gedaempft hover:text-text"
+        >
+          Alles im Reiter {live[0].reiter} ›
+        </button>
+      )}
 
       <div className="grid items-start gap-[22px] min-[900px]:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-[22px]">
@@ -258,6 +283,22 @@ export function Heute({
                   rechtsGross={uhrzeit(partie.anstoss)}
                   rechtsKlein={tagText(partie.anstoss, jetzt)}
                   mein
+                  onClick={zuKachel(wettbewerb)}
+                />
+              ))}
+            </Flaeche>
+          )}
+          {zuletzt.length > 0 && (
+            <Flaeche aria-label="Zuletzt">
+              <KleineUeberschrift>Zuletzt</KleineUeberschrift>
+              {zuletzt.map(({ team, wettbewerb, partie }) => (
+                <Eintrag
+                  key={`${wettbewerb.kachelId}-${partie.id}`}
+                  logo={team.logo}
+                  titel={`${partie.heim.name} ${partie.heim.tore ?? 0}:${partie.gast.tore ?? 0} ${partie.gast.name}`}
+                  klein={wettbewerb.titel}
+                  rechtsGross="Ende"
+                  rechtsKlein={tagText(partie.anstoss, jetzt)}
                   onClick={zuKachel(wettbewerb)}
                 />
               ))}
@@ -292,14 +333,9 @@ export function Heute({
               KI-News
             </KleineUeberschrift>
             {neu.length === 0 ? (
-              <>
-                <p className="px-[18px] pb-1 text-[14px] text-gedaempft">
-                  Gerade nichts Neues
-                </p>
-                <p className="px-[18px] pb-3 text-[12.5px] text-rauch">
-                  Keine neue Meldung
-                </p>
-              </>
+              <p className="px-[18px] pb-3 text-[14px] text-gedaempft">
+                Gerade nichts Neues
+              </p>
             ) : (
               neu
                 .slice(0, MELDUNGEN)
@@ -344,16 +380,6 @@ export function Heute({
           </Flaeche>
         )}
       </div>
-
-      {live.length > 0 && (
-        <button
-          type="button"
-          onClick={() => waehle(live[0].reiter)}
-          className="self-start text-[14px] font-semibold text-gedaempft hover:text-text"
-        >
-          Alles im Reiter {live[0].reiter} ›
-        </button>
-      )}
     </div>
   );
 }

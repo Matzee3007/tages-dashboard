@@ -1,4 +1,5 @@
 import {
+  letztePartie,
   wichtigstePartie,
   type FussballKurz,
   type TeamKurz,
@@ -31,6 +32,7 @@ export function nflKurz(daten: NflDaten): FussballKurz {
         name: stand?.name ?? zeile?.name ?? frei?.name ?? id,
         logo: stand?.logo ?? zeile?.logo ?? frei?.logo ?? null,
         partie,
+        letzte: letztePartie(daten.partien, id),
         platz: zeile
           ? {
               text:

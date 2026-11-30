@@ -94,6 +94,7 @@ test("live sind die laufenden Partien, Mein Team mit laufender Partie und Chip a
       name: "Seahawks",
       logo: "https://logo/26.png",
       partie: expect.objectContaining({ id: "live" }),
+      letzte: null,
       platz: { text: "6–4 · Seed 8", zone: null },
     },
   ]);
