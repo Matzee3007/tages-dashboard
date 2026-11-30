@@ -75,7 +75,11 @@ die Schritte aus Apple Health an die App, Kachel mit Tageswert, Tagesziel und Ve
 3. Phase 4 mit `/grill-with-docs` klären (Kurzbefehl, eigener geheimer Schlüssel für den Eingang laut Prinzip 2, Tabelle, Tagesziel), dann
    Mock und Plan.
 
-Anstehende Entscheidungen: keine offenen „ungefragt“. Parkplätze mit Termin:
+Anstehende Entscheidungen, am Anfang der Session: die 5 Zeilen „ungefragt“ im
+[[projects/tages-dashboard/docs/journal/Lernjournal Phase 4 - Aussehen H3|Journal vom 2026-11-30]] bestätigen oder umdrehen (Farb-Token,
+Torschützen per Tipp aufs Ergebnis, KI-News je Absender, kurze Tabelle mit „Mehr Plätze“, zweites Review auf `medium`).
+
+Parkplätze mit Termin:
 
 - **NFL-Playoffs** (Projektvision, Offene Fragen): Anfang Januar 2027 aufgreifen, vor dem Ende der Regular Season.
 
