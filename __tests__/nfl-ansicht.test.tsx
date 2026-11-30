@@ -129,6 +129,8 @@ test("ein Spiel nach Mitternacht steht unter dem deutschen Tag mit deutscher Uhr
   render(
     <NflAnsicht daten={{ ...basis, partien: [...basis.partien, nacht] }} />,
   );
+  // Eine Partie läuft am 24.11., deshalb steht dieser Tag vorn: erst die ganze Woche öffnen.
+  fireEvent.click(screen.getByRole("button", { name: /Ganze Woche/ }));
   const dienstag = screen.getByRole("group", { name: "Dienstag, 1. Dezember" });
   expect(
     within(within(dienstag).getByTestId("partie-mnf")).getByTestId("feld")

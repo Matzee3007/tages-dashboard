@@ -123,27 +123,39 @@ export function tabellenAusschnitt<Zeile extends { id: string }>(
   return ausschnitt;
 }
 
-// Der Tag, der im Detail vorn steht (ADR 0015, „weniger auf einmal“): heute, sonst der nächste Tag mit Partien, sonst der letzte.
+// Der Tag, der im Detail vorn steht (ADR 0015, „weniger auf einmal“): der Tag einer laufenden Partie (auch nach Mitternacht), sonst
+// heute, sonst der nächste Tag mit Partien, sonst der letzte.
 export function tagDerAuswahl(partien: Partie[], jetzt: Date): string | null {
+  const live = partien.find((partie) => partie.status === "laeuft");
+  if (live) return spieltagTag(live);
   const tage = [...new Set(partien.map(spieltagTag))].sort();
   const tag = heute(jetzt);
   return tage.find((einer) => einer >= tag) ?? tage.at(-1) ?? null;
 }
 
-// Die kurze Tabelle im Detail (ADR 0015): die ersten Zeilen, oder steht Mein Team weiter hinten, Platz 1, eine Lücke und Mein Team
-// mit je einem Nachbarn. So fehlt Mein Team nie (Review von PR #103).
+// Die kurze Tabelle im Detail (ADR 0015): die ersten Zeilen, oder steht Mein Team weiter hinten, Platz 1 und jedes Team von Mein
+// Team mit je einem Nachbarn, Lücken als null. So fehlt kein Team von Mein Team (Review von PR #103).
 export function kurzerAusschnitt<Zeile extends { id: string }>(
   zeilen: (Zeile | null)[],
   meinTeam: string[],
   anzahl = 4,
 ): (Zeile | null)[] {
-  const vorne = zeilen.slice(0, anzahl);
-  const index = zeilen.findIndex(
-    (zeile) => zeile && meinTeam.includes(zeile.id),
+  const meine = zeilen.flatMap((zeile, index) =>
+    zeile && meinTeam.includes(zeile.id) ? [index] : [],
   );
-  if (index < anzahl) return vorne;
-  const nachbarn = [zeilen[index - 1], zeilen[index], zeilen[index + 1]].filter(
-    (zeile): zeile is Zeile => !!zeile,
-  );
-  return [zeilen[0], null, ...nachbarn];
+  if (meine.every((index) => index < anzahl)) return zeilen.slice(0, anzahl);
+  const gezeigt = new Set([0]);
+  for (const index of meine) {
+    for (const nah of [index - 1, index, index + 1]) {
+      if (zeilen[nah]) gezeigt.add(nah);
+    }
+  }
+  const ergebnis: (Zeile | null)[] = [];
+  [...gezeigt]
+    .sort((a, b) => a - b)
+    .forEach((index, stelle, alle) => {
+      if (stelle > 0 && index !== alle[stelle - 1] + 1) ergebnis.push(null);
+      ergebnis.push(zeilen[index]);
+    });
+  return ergebnis;
 }

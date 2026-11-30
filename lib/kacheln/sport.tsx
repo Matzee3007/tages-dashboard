@@ -70,7 +70,7 @@ function Liste({
                       className="size-1.5 rounded-full bg-akzent"
                     />
                   )}
-                  {zeile.text}
+                  <span className="truncate">{zeile.text}</span>
                 </span>
               )}
             </span>

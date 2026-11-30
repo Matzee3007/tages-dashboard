@@ -28,7 +28,10 @@ function naechsteVonMeinTeam(
 }
 
 function partienZeile(partien: Partie[], meinTeam: string[]): Kurzzeile | null {
-  const live = partien.find((partie) => partie.status === "laeuft");
+  // Laufen mehrere, die von Mein Team (Review von PR #103).
+  const laufend = partien.filter((partie) => partie.status === "laeuft");
+  const live =
+    laufend.find((partie) => mitMeinTeam(partie, meinTeam)) ?? laufend[0];
   if (live) {
     return {
       text: [stand(live), live.minute].filter(Boolean).join(" · "),
@@ -86,6 +89,7 @@ export function startWettbewerb(kacheln: KachelAnzeige[], jetzt: Date): string {
   let beste: { id: string; zeit: number } | null = null;
   for (const kachel of kacheln) {
     const { daten } = kachel;
+    if (kachel.fehler) continue;
     if (daten?.art !== "fussball" && daten?.art !== "nfl") continue;
     const naechste = naechsteVonMeinTeam(daten.partien, daten.meinTeam);
     const zeit = naechste ? Date.parse(naechste.anstoss) : NaN;

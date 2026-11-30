@@ -183,6 +183,17 @@ function Eintrag({
   );
 }
 
+// Spielen zwei Teams von Mein Team gegeneinander, steht die Partie sonst doppelt (Review von PR #103).
+function einmal() {
+  const gesehen = new Set<string>();
+  return ({ wettbewerb, partie }: { wettbewerb: Herkunft; partie: Partie }) => {
+    const schluessel = `${wettbewerb.kachelId}-${partie.id}`;
+    if (gesehen.has(schluessel)) return false;
+    gesehen.add(schluessel);
+    return true;
+  };
+}
+
 // jetzt: dieselbe Uhrzeit wie beim Auswählen der neuen Meldungen, damit gezählte Meldungen auch das Etikett „Neu“ tragen.
 export function Heute({
   uebersicht,
@@ -203,6 +214,7 @@ export function Heute({
       ),
     )
     .sort((a, b) => Date.parse(a.partie.anstoss) - Date.parse(b.partie.anstoss))
+    .filter(einmal())
     .slice(0, DEMNAECHST);
   // Ergebnisse von Mein Team aus den letzten 2 Tagen, neueste zuerst (ADR 0015, Nachtrag 2026-11-30).
   const seit = jetzt.getTime() - ZULETZT_TAGE * 86_400_000;
@@ -215,6 +227,7 @@ export function Heute({
       ),
     )
     .sort((a, b) => Date.parse(b.partie.anstoss) - Date.parse(a.partie.anstoss))
+    .filter(einmal())
     .slice(0, DEMNAECHST);
   const plaetze = meinTeam.flatMap((team) =>
     team.wettbewerbe.flatMap((wettbewerb) =>

@@ -257,3 +257,62 @@ test("eine Kachel im Fehler mit alten Daten ist gerade nicht erreichbar, nicht l
   });
   expect(startWettbewerb([alt, f1("laeuft")], JETZT)).toBe("formel-1");
 });
+
+test("laufen mehrere Partien, zeigt die Kurzzeile die von Mein Team", () => {
+  const kachel = fussball(
+    "bundesliga",
+    [
+      partie(
+        "a",
+        "laeuft",
+        "2026-11-28T14:30:00Z",
+        ["4", "Dortmund"],
+        ["5", "Mainz"],
+        "23'",
+      ),
+      partie(
+        "b",
+        "laeuft",
+        "2026-11-28T14:30:00Z",
+        ["132", "Bayern"],
+        ["9", "Paderborn"],
+        "23'",
+      ),
+    ],
+    ["132"],
+  );
+  expect(kurzzeile(kachel)?.text).toBe("Bayern 1:0 Paderborn · 23'");
+});
+
+test("die Startwahl überspringt Wettbewerbe, deren Abruf fehlschlug", () => {
+  const pl: KachelAnzeige = {
+    ...fussball(
+      "premier-league",
+      [
+        partie(
+          "b",
+          "vorher",
+          "2026-11-30T20:00:00Z",
+          ["359", "Arsenal"],
+          ["4", "Spurs"],
+        ),
+      ],
+      ["359"],
+    ),
+    fehler: true,
+  };
+  const bl = fussball(
+    "bundesliga",
+    [
+      partie(
+        "a",
+        "vorher",
+        "2026-12-05T14:30:00Z",
+        ["132", "Bayern"],
+        ["9", "Paderborn"],
+      ),
+    ],
+    ["132"],
+  );
+  expect(startWettbewerb([pl, bl], JETZT)).toBe("bundesliga");
+});

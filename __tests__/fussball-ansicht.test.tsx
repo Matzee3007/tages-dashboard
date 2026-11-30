@@ -88,6 +88,8 @@ test("Überschrift mit Nummer und Tagen", () => {
 
 test("eine beendete Partie zeigt Ende, Teams und Ergebnis im Feld", () => {
   render(<FussballAnsicht daten={DATEN} jetzt={SAMSTAG} />);
+  // Freiburg – Union läuft am Sonntag, deshalb steht der Sonntag vorn: erst den ganzen Spieltag öffnen.
+  fireEvent.click(screen.getByRole("button", { name: /Ganzer Spieltag/ }));
   const partie = screen.getByTestId("partie-1");
   expect(partie.textContent).toContain("Ende");
   expect(partie.textContent).toContain("Mainz");

@@ -888,3 +888,42 @@ test("Heute: Live-Kachel mit Überschrift, „Alles im Reiter Sport“ direkt da
     alles.compareDocumentPosition(ki) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
 });
+
+test("Heute: spielen zwei Teams von Mein Team gegeneinander, steht die Partie nur einmal", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(ZEIT) });
+  const cl = fussballKachel("champions-league", "Champions League", "CL", [
+    {
+      id: "duell",
+      anstoss: "2026-11-10T20:00:00Z",
+      status: "vorher",
+      heim: "Bayern",
+      gast: "359",
+    },
+    {
+      id: "vorher",
+      anstoss: "2026-11-07T20:00:00Z",
+      status: "vorbei",
+      heim: "359",
+      gast: "Bayern",
+    },
+  ]);
+  if (cl.status !== "ok" || cl.daten.art !== "fussball")
+    throw new Error("Testdaten");
+  cl.daten.meinTeam = ["132", "359"];
+  const fehlerLog = vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.mocked(holeDashboard).mockResolvedValue({ zeit: ZEIT, kacheln: [cl] });
+  render(<Page />);
+
+  const demnaechst = await screen.findByRole("region", {
+    name: "Später und demnächst",
+  });
+  expect(within(demnaechst).getAllByRole("button")).toHaveLength(1);
+  const zuletzt = screen.getByRole("region", { name: "Zuletzt" });
+  expect(within(zuletzt).getAllByRole("button")).toHaveLength(1);
+  expect(
+    fehlerLog.mock.calls.some((aufruf) =>
+      String(aufruf[0]).includes("same key"),
+    ),
+  ).toBe(false);
+  fehlerLog.mockRestore();
+});

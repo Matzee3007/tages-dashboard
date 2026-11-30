@@ -241,3 +241,36 @@ test("kurzerAusschnitt: 4 Zeilen, Mein Team immer dabei", () => {
   ]);
   expect(kurzerAusschnitt(hinten, [])).toEqual([z(1), null, z(8), z(9)]);
 });
+
+test("kurzerAusschnitt: zwei Teams unter Mein Team, beide mit Nachbarn", () => {
+  const z = (platz: number) => ({ platz, id: `t${platz}` });
+  const liste = Array.from({ length: 20 }, (_, i) => z(i + 1));
+  expect(kurzerAusschnitt(liste, ["t2", "t15"])).toEqual([
+    z(1),
+    z(2),
+    z(3),
+    null,
+    z(14),
+    z(15),
+    z(16),
+  ]);
+});
+
+test("tagDerAuswahl: ein Spiel, das über Mitternacht noch läuft, zeigt seinen Tag", () => {
+  const p = (anstoss: string, status: "vorher" | "laeuft") => ({
+    id: anstoss,
+    anstoss,
+    status,
+    minute: null,
+    heim: { id: "1", name: "A", logo: null, tore: null },
+    gast: { id: "2", name: "B", logo: null, tore: null },
+    tore: [],
+  });
+  const partien = [
+    p("2026-11-24T20:00:00Z", "laeuft"),
+    p("2026-11-25T17:45:00Z", "vorher"),
+  ];
+  expect(tagDerAuswahl(partien, new Date("2026-11-24T23:10:00Z"))).toBe(
+    "2026-11-24",
+  );
+});

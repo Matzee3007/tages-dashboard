@@ -79,13 +79,22 @@ export function Dashboard() {
     id: string | null;
     offen: boolean;
   }>({ id: null, offen: false });
-  const waehle = useCallback((reiter: string, kachelId?: string) => {
-    setAktiv(reiter);
-    setZiel({ kachelId });
-    setSportWahl((bisher) =>
-      kachelId ? { id: kachelId, offen: true } : { ...bisher, offen: false },
-    );
-  }, []);
+  const waehle = useCallback(
+    (reiter: string, kachelId?: string) => {
+      setAktiv(reiter);
+      setZiel({ kachelId });
+      // Nur Kacheln einer Gruppe stehen im Reiter Sport, sonst ginge die Wahl dort verloren (Review von PR #103).
+      const inGruppe = kacheln.some(
+        (kachel) => kachel.id === kachelId && kachel.gruppe,
+      );
+      setSportWahl((bisher) =>
+        inGruppe && kachelId
+          ? { id: kachelId, offen: true }
+          : { ...bisher, offen: false },
+      );
+    },
+    [kacheln],
+  );
   useEffect(() => {
     if (ziel.kachelId) document.getElementById(ziel.kachelId)?.scrollIntoView();
     else document.documentElement.scrollTop = 0;
