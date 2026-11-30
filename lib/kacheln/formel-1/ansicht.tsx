@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { AufklappKnopf } from "@/lib/kacheln/fussball/ansicht";
 import type {
   ErgebnisZeile,
   Formel1Daten,
@@ -81,6 +82,9 @@ function Tabelle({
 
 const ZELLE = "h-8 border-t border-rand py-[3px]";
 
+// Zuerst die Top 5, der Rest hinter „Alle 10 ›“ (ADR 0015, weniger auf einmal).
+const ERGEBNIS_KURZ = 5;
+
 function ErgebnisTabelle({
   name,
   zeilen,
@@ -88,36 +92,48 @@ function ErgebnisTabelle({
   name: string;
   zeilen: ErgebnisZeile[];
 }) {
+  const [alle, setAlle] = useState(false);
   return (
-    <Tabelle
-      name={name}
-      kopf={
-        <>
-          <th className="pb-1 text-left font-medium">#</th>
-          <th className="pb-1 text-left font-medium">Fahrer</th>
-          <th className="pb-1 text-right font-medium">Zeit</th>
-        </>
-      }
-    >
-      {zeilen.map((zeile) => (
-        <tr key={zeile.platz}>
-          <td
-            className={`${ZELLE} w-8 text-[12.5px] font-semibold text-gedaempft`}
-          >
-            {zeile.platz}
-          </td>
-          <td className={`${ZELLE} max-w-0 truncate`}>
-            <span className="font-semibold">{zeile.name}</span>{" "}
-            <span className="text-[12.5px] text-gedaempft">{zeile.team}</span>
-          </td>
-          <td
-            className={`${ZELLE} w-24 pr-1 text-right font-[720] tabular-nums`}
-          >
-            {zeile.zeit}
-          </td>
-        </tr>
-      ))}
-    </Tabelle>
+    <div>
+      <Tabelle
+        name={name}
+        kopf={
+          <>
+            <th className="pb-1 text-left font-medium">#</th>
+            <th className="pb-1 text-left font-medium">Fahrer</th>
+            <th className="pb-1 text-right font-medium">Zeit</th>
+          </>
+        }
+      >
+        {(alle ? zeilen : zeilen.slice(0, ERGEBNIS_KURZ)).map((zeile) => (
+          <tr key={zeile.platz}>
+            <td
+              className={`${ZELLE} w-8 text-[12.5px] font-semibold text-gedaempft`}
+            >
+              {zeile.platz}
+            </td>
+            <td className={`${ZELLE} max-w-0 truncate`}>
+              <span className="font-semibold">{zeile.name}</span>{" "}
+              <span className="text-[12.5px] text-gedaempft">{zeile.team}</span>
+            </td>
+            <td
+              className={`${ZELLE} w-24 pr-1 text-right font-[720] tabular-nums`}
+            >
+              {zeile.zeit}
+            </td>
+          </tr>
+        ))}
+      </Tabelle>
+      {zeilen.length > ERGEBNIS_KURZ && (
+        <div className="-mx-3.5">
+          <AufklappKnopf
+            text={`Alle ${zeilen.length}`}
+            offen={alle}
+            umschalten={() => setAlle((a) => !a)}
+          />
+        </div>
+      )}
+    </div>
   );
 }
 

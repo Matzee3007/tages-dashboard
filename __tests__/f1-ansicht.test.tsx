@@ -1,4 +1,10 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import { Formel1Ansicht } from "@/lib/kacheln/formel-1/ansicht";
 import {
@@ -69,7 +75,13 @@ test("nach dem Qualifying: gehakt, Rennen als nächste, Qualifying mit 10 Zeilen
   expect(zeilen[3].getAttribute("data-status")).toBe("vorbei");
   expect(zeilen[4].getAttribute("data-naechste")).toBe("true");
   const tabelle = screen.getByRole("table", { name: "Qualifying" });
-  expect(within(tabelle).getAllByRole("row")).toHaveLength(11);
+  expect(within(tabelle).getAllByRole("row")).toHaveLength(6);
+  fireEvent.click(screen.getByRole("button", { name: /Alle 10/ }));
+  expect(
+    within(screen.getByRole("table", { name: "Qualifying" })).getAllByRole(
+      "row",
+    ),
+  ).toHaveLength(11);
   expect(tabelle.textContent).toContain("1:33,893");
 });
 
