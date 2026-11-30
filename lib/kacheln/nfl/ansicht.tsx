@@ -1,12 +1,16 @@
+import { useState } from "react";
 import type { Zone } from "@/lib/einstellungen";
 import {
+  AufklappKnopf,
   Legende,
   MEIN_TEAM_GRUND,
   TageListe,
   Team,
   zoneVon,
 } from "@/lib/kacheln/fussball/ansicht";
+import { kurzerAusschnitt } from "@/lib/kacheln/fussball/spieltag";
 import type { TeamStand } from "@/lib/kacheln/fussball/typen";
+import { Flaeche, KleineUeberschrift } from "@/lib/kacheln/flaeche";
 import { bilanz } from "@/lib/kacheln/nfl/kurz";
 import type { NflDaten, NflZeile } from "@/lib/kacheln/nfl/typen";
 import { tageText } from "@/lib/zeit";
@@ -17,7 +21,7 @@ function Spielfrei({ teams, mein }: { teams: TeamStand[]; mein: boolean }) {
   return (
     <p
       data-mein-team={mein || undefined}
-      className={`border-t border-rand px-3.5 py-2 text-[12.5px] ${
+      className={`border-t border-rand px-[18px] py-2 text-[12.5px] ${
         mein ? `${MEIN_TEAM_GRUND} font-[650] text-akzent` : "text-gedaempft"
       }`}
     >
@@ -28,6 +32,9 @@ function Spielfrei({ teams, mein }: { teams: TeamStand[]; mein: boolean }) {
 
 // Die Linie steht nur in der Conference nach Seed 7: Bis dorthin reicht es für die Playoffs (Plan NFL, Mock).
 const PLAYOFF_SEEDS = 7;
+
+// Die Conference zuerst kurz: Seed 1 und Mein Team mit Nachbarn (ADR 0015).
+const CONFERENCE_KURZ = 4;
 
 function Tabelle({
   name,
@@ -123,19 +130,26 @@ export function NflAnsicht({
   ebene?: 3 | 4;
   jetzt?: Date;
 }) {
-  const Ueberschrift = ebene === 3 ? "h3" : "h4";
+  const [mehr, setMehr] = useState(false);
+  const als = ebene === 3 ? "h3" : "h4";
   const tage = daten.tage.length > 0 ? ` · ${tageText(daten.tage)}` : "";
   const meinSpielfrei = daten.spielfrei.some((team) =>
     daten.meinTeam.includes(team.id),
   );
   const spielfrei = <Spielfrei teams={daten.spielfrei} mein={meinSpielfrei} />;
+  const conference =
+    daten.conference &&
+    (mehr
+      ? daten.conference
+      : kurzerAusschnitt(daten.conference, daten.meinTeam, CONFERENCE_KURZ));
+  // Aussehen H3 (ADR 0015): eigene Flächen für Woche und Tabelle.
   return (
-    <>
-      <div>
-        <Ueberschrift className="-mt-2.5 pr-3.5 pb-2.5 pl-[62px] text-[12.5px] text-gedaempft">
+    <div className="grid items-start gap-[22px] @[760px]:grid-cols-2">
+      <Flaeche>
+        <KleineUeberschrift als={als}>
           {daten.titel}
           {tage}
-        </Ueberschrift>
+        </KleineUeberschrift>
         {meinSpielfrei && spielfrei}
         <TageListe
           partien={daten.partien}
@@ -144,35 +158,42 @@ export function NflAnsicht({
           ganzText="Ganze Woche"
         />
         {!meinSpielfrei && spielfrei}
-      </div>
-      <div className="flex flex-col gap-3 border-t border-rand px-3.5 pt-3 pb-3.5">
-        <Ueberschrift className="text-[13.5px] font-[720]">
-          Tabelle
-        </Ueberschrift>
-        {daten.division === null || daten.conference === null ? (
-          <p className="text-[13.5px] text-gedaempft">
+      </Flaeche>
+      <Flaeche>
+        <KleineUeberschrift als={als}>Tabelle</KleineUeberschrift>
+        {daten.division === null || conference === null ? (
+          <p className="px-[18px] pb-3.5 text-[13.5px] text-gedaempft">
             Tabelle gerade nicht erreichbar
           </p>
         ) : (
           <>
-            <Tabelle
-              name={daten.divisionName}
-              zeilen={daten.division}
-              meinTeam={daten.meinTeam}
-              zonen={daten.zonen}
-              mitLinie={false}
-            />
-            <Tabelle
-              name={daten.divisionName.split(" ")[0]}
-              zeilen={daten.conference}
-              meinTeam={daten.meinTeam}
-              zonen={daten.zonen}
-              mitLinie
-            />
-            <Legende zonen={daten.zonen} />
+            <div className="flex flex-col gap-3 px-[18px] pt-1 pb-2.5">
+              <Tabelle
+                name={daten.divisionName}
+                zeilen={daten.division}
+                meinTeam={daten.meinTeam}
+                zonen={daten.zonen}
+                mitLinie={false}
+              />
+              <Tabelle
+                name={daten.divisionName.split(" ")[0]}
+                zeilen={conference}
+                meinTeam={daten.meinTeam}
+                zonen={daten.zonen}
+                mitLinie
+              />
+              <Legende zonen={daten.zonen} />
+            </div>
+            {(daten.conference?.length ?? 0) > CONFERENCE_KURZ && (
+              <AufklappKnopf
+                text="Mehr Plätze"
+                offen={mehr}
+                umschalten={() => setMehr((m) => !m)}
+              />
+            )}
           </>
         )}
-      </div>
-    </>
+      </Flaeche>
+    </div>
   );
 }

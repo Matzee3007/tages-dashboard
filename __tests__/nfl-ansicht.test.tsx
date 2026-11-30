@@ -161,3 +161,38 @@ test("zunächst nur der Tag von heute, „Ganze Woche“ zeigt alle Tage", () =>
     "Dienstag, 24. November",
   ]);
 });
+
+test("die NFC zeigt zuerst Seed 1 und die Seahawks mit Nachbarn, „Mehr Plätze“ den ganzen Ausschnitt", () => {
+  render(<NflAnsicht daten={daten(["26"])} jetzt={DIENSTAG} />);
+  const seeds = () =>
+    within(screen.getByRole("table", { name: "NFC" }))
+      .getAllByRole("row")
+      .map((zeile) => zeile.getAttribute("data-seed"))
+      .filter(Boolean);
+  expect(seeds()).toEqual(["1", "7", "8", "9"]);
+  fireEvent.click(screen.getByRole("button", { name: /Mehr Plätze/ }));
+  expect(seeds()).toEqual(["1", "6", "7", "8", "9", "10"]);
+});
+
+test("Scoring-Plays erscheinen nach einem Tipp aufs Ergebnis unter dem Team", () => {
+  const basis = daten(["26"]);
+  const live = basis.partien.find((p) => p.status === "laeuft")!;
+  const mitPlays = {
+    ...live,
+    tore: [{ text: "Q2 1:55 TD Higgins 31 Yd pass", seite: "gast" as const }],
+  };
+  render(
+    <NflAnsicht
+      daten={{
+        ...basis,
+        partien: basis.partien.map((p) => (p.id === live.id ? mitPlays : p)),
+      }}
+      jetzt={DIENSTAG}
+    />,
+  );
+  const zeile = screen.getByTestId(`partie-${live.id}`);
+  expect(within(zeile).queryByText("Q2 1:55 TD Higgins 31 Yd pass")).toBeNull();
+  fireEvent.click(within(zeile).getByTestId("feld"));
+  const gast = zeile.querySelector('[data-seite="gast"]') as HTMLElement;
+  expect(within(gast).getByText("Q2 1:55 TD Higgins 31 Yd pass")).toBeDefined();
+});

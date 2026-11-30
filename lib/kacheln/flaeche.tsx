@@ -23,18 +23,21 @@ export function Flaeche({
 export function KleineUeberschrift({
   children,
   rechts,
+  als: Element = "h3",
 }: {
   children: ReactNode;
   rechts?: ReactNode;
+  // Ebene der Überschrift: eine unter dem Titel der Kachel (wie bisher die Abschnitte).
+  als?: "h3" | "h4";
 }) {
   return (
-    <h3 className="flex items-center gap-2 px-[18px] pt-3.5 pb-1 text-[11.5px] font-bold tracking-[.08em] text-gedaempft uppercase">
+    <Element className="flex items-center gap-2 px-[18px] pt-3.5 pb-1 text-[11.5px] font-bold tracking-[.08em] text-gedaempft uppercase">
       {children}
       {rechts && (
         <span className="ml-auto font-semibold tracking-normal normal-case">
           {rechts}
         </span>
       )}
-    </h3>
+    </Element>
   );
 }

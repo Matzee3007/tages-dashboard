@@ -180,6 +180,9 @@ function mitLinien(
   meinTeam: string[] = [],
 ) {
   render(<FussballAnsicht daten={{ ...DATEN, tabelle, zonen, meinTeam }} />);
+  // Linien und Legende gelten für den ganzen Ausschnitt, die kurze Tabelle zeigt nur 4 Zeilen (ADR 0015).
+  const mehr = screen.queryByRole("button", { name: /Mehr Plätze/ });
+  if (mehr) fireEvent.click(mehr);
   return screen
     .getAllByRole("row")
     .filter((reihe) => reihe.hasAttribute("data-linie"))
@@ -341,12 +344,30 @@ test("der Spielbericht erscheint als Text, nicht als HTML", () => {
   expect(partie.querySelector("b")).toBeNull();
 });
 
-test("die Tabelle zeigt zunächst 4 Zeilen, „Ganze Tabelle“ den ganzen Ausschnitt", () => {
+test("die Tabelle zeigt zunächst 4 Zeilen, „Mehr Plätze“ den ganzen Ausschnitt", () => {
   const tabelle = [1, 2, 3, 4, 5, 6].map((platz) =>
     zeile(platz, `t${platz}`, `Team ${platz}`),
   );
   render(<FussballAnsicht daten={{ ...DATEN, tabelle }} jetzt={SONNTAG} />);
   expect(screen.getAllByRole("row")).toHaveLength(5);
-  fireEvent.click(screen.getByRole("button", { name: /Ganze Tabelle/ }));
+  fireEvent.click(screen.getByRole("button", { name: /Mehr Plätze/ }));
   expect(screen.getAllByRole("row")).toHaveLength(7);
+});
+
+test("steht Mein Team weit hinten, zeigt die kurze Tabelle Platz 1 und Mein Team mit Nachbarn", () => {
+  const tabelle = [
+    zeile(1, "a", "Erster"),
+    null,
+    zeile(8, "h", "Acht"),
+    zeile(9, "i", "Neun"),
+    zeile(10, "132", "Bayern"),
+    zeile(11, "k", "Elf"),
+    zeile(12, "l", "Zwölf"),
+  ];
+  render(<FussballAnsicht daten={{ ...DATEN, tabelle }} jetzt={SONNTAG} />);
+  const reihen = screen
+    .getAllByRole("row")
+    .slice(1)
+    .map((reihe) => reihe.textContent?.match(/^\d+/)?.[0] ?? "···");
+  expect(reihen).toEqual(["1", "···", "9", "10", "11"]);
 });

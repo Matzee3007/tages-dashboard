@@ -4,6 +4,7 @@ import type { Partie, TabellenZeile } from "@/lib/kacheln/fussball/typen";
 import {
   sortierePartien,
   tabellenAusschnitt,
+  kurzerAusschnitt,
   spieltagTitel,
   tagDerAuswahl,
   waehleSpieltag,
@@ -223,4 +224,20 @@ test("tagDerAuswahl: heute, sonst der nächste Tag mit Partien, sonst der letzte
     "2026-11-29",
   );
   expect(tagDerAuswahl([], new Date("2026-12-02T10:00:00Z"))).toBeNull();
+});
+
+test("kurzerAusschnitt: 4 Zeilen, Mein Team immer dabei", () => {
+  const z = (platz: number) => ({ platz, id: `t${platz}` });
+  const vorne = [z(1), z(2), z(3), z(4), z(5)];
+  expect(kurzerAusschnitt(vorne, ["t2"])).toEqual([z(1), z(2), z(3), z(4)]);
+  // Mein Team auf Platz 10: Platz 1, Lücke, dann Mein Team mit je einem Nachbarn.
+  const hinten = [z(1), null, z(8), z(9), z(10), z(11), z(12)];
+  expect(kurzerAusschnitt(hinten, ["t10"])).toEqual([
+    z(1),
+    null,
+    z(9),
+    z(10),
+    z(11),
+  ]);
+  expect(kurzerAusschnitt(hinten, [])).toEqual([z(1), null, z(8), z(9)]);
 });
