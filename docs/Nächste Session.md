@@ -8,11 +8,11 @@ tags: [session, übergabe]
 # Nächste Session
 
 Stand vom 2026-11-30. Gehört zu [[projects/tages-dashboard/docs/Projektvision|Projektvision]], letztes Journal:
-[[projects/tages-dashboard/docs/journal/Lernjournal Phase 3 - Reiter, NFL und Formel 1|Lernjournal Phase 3 - Reiter, NFL und Formel 1]].
+[[projects/tages-dashboard/docs/journal/Lernjournal Phase 4 - Aussehen H3|Lernjournal Phase 4 - Aussehen H3]].
 
 ## Stand bei Sessionende
 
-- **Branch:** `main` (nach dem Merge von PR #104, Abnahme Aussehen H3 und Übergabe)
+- **Branch:** `main` (nach dem Merge von PR #105, Journal und Übergabe)
 - **Offene PRs:** keine
 - **Nicht committet:** nichts
 - **Supabase:** gehostet, kein lokaler Container (so gewollt)
