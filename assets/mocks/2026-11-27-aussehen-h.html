@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock: Aussehen H (Sports, Wetter, Mischung)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#55595f;font-family:system-ui,sans-serif;line-height:1.35;color:#111}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid #8fc1ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Mock-Rahmen (nicht Teil des Entwurfs) ---------- */
+.mock-kopf{background:#23262b;color:#e9ecf0;padding:18px 20px 16px}
+.mock-kopf h1{font-size:19px;font-weight:650;margin-bottom:6px}
+.mock-kopf p{font-size:13.5px;color:#b9c0c9;max-width:980px;margin-top:4px}
+.beispiel{display:inline-block;background:#ffd166;color:#1f232a;font-weight:650;border-radius:4px;padding:0 6px;margin-right:6px}
+.variante{padding:34px 20px 20px;max-width:1480px;margin:0 auto}
+.variante>h2{font-size:26px;color:#fff;font-weight:700}
+.variante>p.satz{font-size:15px;color:#eef0f3;max-width:860px;margin:4px 0 18px}
+.etikett{font-size:12.5px;font-weight:650;color:#dfe3e8;text-transform:uppercase;letter-spacing:.06em;margin:22px 0 8px}
+.fenster{container:f / inline-size;border-radius:12px;overflow:hidden;box-shadow:0 14px 50px rgba(0,0,0,.35);background:#000}
+.titelleiste{height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#2b2d31;border-bottom:1px solid #1b1c1f}
+.titelleiste i{width:11px;height:11px;border-radius:50%;background:#5d6067}
+.titelleiste span{flex:1;text-align:center;font-size:12px;color:#9a9ea6;margin-right:50px}
+.unten{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+@media (min-width:900px){.unten{grid-template-columns:390px minmax(0,1fr)}}
+.handy{container:f / inline-size;width:390px;max-width:calc(100% - 18px);border-radius:38px;overflow:hidden;box-shadow:0 0 0 9px #1a1b1e,0 14px 50px rgba(0,0,0,.4);margin:9px}
+.statusleiste{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:600 14px system-ui,sans-serif;color:#fff}
+.bewertung{background:#2a2d32;color:#e9ecf0;border-radius:12px;padding:16px 18px;font-size:14.5px;line-height:1.5}
+.bewertung h3{font-size:15px;margin-bottom:6px}
+.bewertung p+p{margin-top:8px}
+.bewertung b{color:#fff}
+
+/* ---------- Gemeinsam ---------- */
+.ui{font-family:Commissioner,system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:400;line-height:1.38;-webkit-font-smoothing:antialiased}
+.logo{display:inline-grid;place-items:center;border-radius:50%;flex-shrink:0;font-weight:750;letter-spacing:-.02em;background:var(--lg);color:var(--lt);font-family:system-ui,sans-serif;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.puls{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff8a3d;animation:puls 1.6s ease-in-out infinite;flex-shrink:0}
+@keyframes puls{50%{opacity:.3}}
+.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+[hidden]{display:none!important}
+.pfeil{display:inline-block;transition:transform .15s}
+[aria-expanded=true] .pfeil{transform:rotate(90deg)}
+
+/* ================= H1 Sports ================= */
+.h1{--grund:#08090b;--fl:#16171a;--fl2:#1f2024;--linie:rgba(255,255,255,.06);--text:#f2f3f5;--ged:#8d929b;--rauch:#62666e;--or:#ff8a3d;--orw:rgba(255,138,61,.12);
+  background:var(--grund);color:var(--text);padding:22px 30px 40px}
+.h1 .kopf{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-bottom:26px}
+.h1 .kopf .tag{font-size:13px;color:var(--ged);font-weight:550}
+.h1 .kopf .zeit{justify-self:end;font-size:13px;color:var(--ged)}
+.h1 .seg{display:flex;background:var(--fl);border-radius:12px;padding:3px}
+.h1 .seg button{min-height:36px;padding:0 20px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ged);display:flex;align-items:center;gap:7px}
+.h1 .seg button.an{background:#2c2e33;color:var(--text)}
+.h1 .seg .zahl{background:var(--or);color:#111;border-radius:9px;font-size:11px;font-weight:750;padding:0 6px;line-height:17px}
+.h1 h1{font-size:34px;font-weight:760;letter-spacing:-.025em;margin-bottom:22px}
+.h1 .spalten{display:grid;gap:28px;align-items:start}
+@container f (min-width:900px){.h1 .spalten{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.h1 .spalten.gleich{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.h1 .stapel{display:flex;flex-direction:column;gap:28px;min-width:0}
+.h1 .ue{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ged);margin:0 4px 9px;display:flex;align-items:center;gap:8px}
+.h1 .ue .rechts{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600}
+.h1 .gruppe{background:var(--fl);border-radius:18px;overflow:hidden}
+.h1 .zeile{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:16px;padding:16px 20px;width:100%}
+.h1 .zeile+.zeile,.h1 .zeile+.detail+.zeile{box-shadow:inset 0 1px 0 var(--linie)}
+.h1 .team{display:flex;align-items:center;gap:12px;min-width:0;font-size:15.5px;font-weight:600}
+.h1 .team.heim{justify-content:flex-end;flex-direction:row-reverse}
+.h1 .team.heim{flex-direction:row;justify-content:flex-end;text-align:right}
+.h1 .team.mein .nm{color:var(--or)}
+.h1 .mitte{display:flex;flex-direction:column;align-items:center;min-width:96px}
+.h1 .stand{font-size:30px;font-weight:720;letter-spacing:.02em;line-height:1.05}
+.h1 .stand.klein{font-size:22px;font-weight:650}
+.h1 .status{font-size:12.5px;color:var(--ged);font-weight:600;margin-top:3px;display:flex;align-items:center;gap:6px}
+.h1 .live .status{color:var(--or)}
+.h1 .anstoss{font-size:20px;font-weight:650;color:var(--text)}
+.h1 .wett{grid-column:1/-1;font-size:12px;color:var(--rauch);font-weight:600;text-align:center;margin-bottom:8px}
+.h1 .detail{padding:0 20px 14px;display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);column-gap:16px;font-size:12.5px;color:var(--ged)}
+.h1 .detail .h{text-align:right}
+.h1 .f1{display:flex;align-items:center;gap:14px;padding:16px 20px;box-shadow:inset 0 1px 0 var(--linie)}
+.h1 .f1 .marke{width:40px;height:40px;border-radius:12px;background:#0e8f82;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.h1 .f1 b{font-size:15.5px;font-weight:650;display:block}
+.h1 .f1 small{font-size:12.5px;color:var(--ged)}
+.h1 .f1 .r{margin-left:auto;color:var(--or);font-weight:650;font-size:13px;display:flex;align-items:center;gap:6px}
+.h1 .liste a,.h1 .liste .eintrag{display:flex;align-items:center;gap:12px;padding:13px 18px;min-height:52px}
+.h1 .liste .eintrag+.eintrag{box-shadow:inset 0 1px 0 var(--linie)}
+.h1 .liste .eintrag .r{margin-left:auto;text-align:right;font-size:13px;color:var(--ged);white-space:nowrap}
+.h1 .liste .eintrag b{font-weight:650;font-size:15px}
+.h1 .liste .eintrag small{display:block;font-size:12.5px;color:var(--ged)}
+.h1 .platz{font-size:22px;font-weight:720;color:var(--text)}
+.h1 .news{padding:14px 18px;display:block}
+.h1 .news+.news{box-shadow:inset 0 1px 0 var(--linie)}
+.h1 .news .von{font-size:12px;font-weight:700;color:var(--ged);display:flex;align-items:center;gap:7px}
+.h1 .news .von i{width:8px;height:8px;border-radius:2px;background:var(--m)}
+.h1 .news b{display:block;font-size:15.5px;font-weight:620;line-height:1.3;margin:4px 0 3px}
+.h1 .news small{font-size:12.5px;color:var(--ged)}
+.h1 .neu{color:var(--or);font-weight:650}
+.h1 .mehr{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:0 18px;font-size:14px;font-weight:600;color:var(--ged);box-shadow:inset 0 1px 0 var(--linie)}
+.h1 .mehr:hover{color:var(--text)}
+.h1 .wkopf{display:flex;align-items:center;gap:12px;padding:14px 18px 6px}
+.h1 .wkopf .marke{width:30px;height:30px;border-radius:9px;background:var(--c);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.h1 .wkopf b{font-size:17px;font-weight:720;letter-spacing:-.01em}
+.h1 .wkopf small{display:block;font-size:12.5px;color:var(--ged)}
+.h1 .tab{padding:6px 18px 12px;box-shadow:inset 0 1px 0 var(--linie)}
+.h1 .tab table{width:100%;border-collapse:collapse;font-size:14px}
+.h1 .tab td{height:34px}
+.h1 .tab td.pl{width:30px;color:var(--ged);font-weight:650}
+.h1 .tab td.pk{text-align:right;font-weight:720;width:44px}
+.h1 .tab td.sp{text-align:right;color:var(--ged);width:40px}
+.h1 .tab tr.mein td{color:var(--or);font-weight:650}
+.h1 .tab .t{display:flex;align-items:center;gap:10px}
+.h1 .leiste-unten{display:none}
+@container f (max-width:600px){
+  .h1{padding:6px 16px 0}
+  .h1 .kopf{display:flex;justify-content:space-between;margin-bottom:6px}
+  .h1 .kopf .seg{display:none}
+  .h1 h1{font-size:32px;margin-bottom:16px}
+  .h1 .zeile{padding:14px 14px;column-gap:10px}
+  .h1 .team{font-size:14.5px;gap:9px}
+  .h1 .mitte{min-width:76px}
+  .h1 .stand{font-size:27px}
+  .h1 .detail{grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);padding:0 14px 12px;column-gap:10px}
+  .h1 .leiste-unten{display:flex;margin:24px -16px 0;background:rgba(18,19,22,.96);border-top:1px solid #1d1e22;padding:6px 6px 26px}
+  .h1 .leiste-unten button{flex:1;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--ged);gap:2px}
+  .h1 .leiste-unten button.an{color:var(--text)}
+  .h1 .leiste-unten svg{width:22px;height:22px}
+}
+
+/* ================= H2 Wetter ================= */
+.h2{--text:#fff;--ged:rgba(255,255,255,.66);--rauch:rgba(255,255,255,.45);--glas:rgba(255,255,255,.11);--glasrand:rgba(255,255,255,.14);--linie:rgba(255,255,255,.12);--or:#ffa05c;
+  color:var(--text);padding:22px 30px 40px;
+  background:radial-gradient(120% 70% at 75% 0%,rgba(255,150,100,.30),transparent 60%),linear-gradient(180deg,#26386e 0%,#2f3474 35%,#3b2f66 70%,#2a2148 100%)}
+.h2 .kopf{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.h2 .seg{display:flex;gap:4px;background:rgba(0,0,0,.18);border-radius:999px;padding:4px;border:1px solid var(--glasrand)}
+.h2 .seg button{min-height:34px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ged);display:flex;align-items:center;gap:7px}
+.h2 .seg button.an{background:rgba(255,255,255,.2);color:#fff}
+.h2 .seg .zahl{background:var(--or);color:#2a1a10;border-radius:9px;font-size:11px;font-weight:750;padding:0 6px;line-height:17px}
+.h2 .kopf .zeit{font-size:13px;color:var(--ged)}
+.h2 .held{text-align:center;padding:18px 0 30px}
+.h2 .held .ort{font-size:15px;font-weight:550;color:var(--ged);display:flex;justify-content:center;align-items:center;gap:8px}
+.h2 .held .gross{font-size:92px;font-weight:300;letter-spacing:-.03em;line-height:1;margin:6px 0 4px}
+.h2 .held .teams{font-size:22px;font-weight:600;display:flex;justify-content:center;align-items:center;gap:12px}
+.h2 .held .teams .mein{color:var(--or)}
+.h2 .held .klein{font-size:15px;color:var(--ged);margin-top:4px}
+.h2 .raster{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@container f (min-width:900px){.h2 .raster{grid-template-columns:repeat(4,minmax(0,1fr))}.h2 .raster.drei{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.h2 .k{background:var(--glas);border:1px solid var(--glasrand);border-radius:22px;padding:14px 16px 16px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);min-width:0;display:flex;flex-direction:column}
+.h2 .k.breit{grid-column:span 2}
+.h2 .k.voll{grid-column:1/-1}
+.h2 .kap{font-size:11.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--ged);display:flex;align-items:center;gap:7px;padding-bottom:9px;margin-bottom:10px;border-bottom:1px solid var(--linie)}
+.h2 .kap .live{color:var(--or);display:flex;align-items:center;gap:6px;margin-left:auto}
+.h2 .zahlgross{font-size:44px;font-weight:350;letter-spacing:-.02em;line-height:1.05}
+.h2 .zahlgross small{font-size:18px;font-weight:450;color:var(--ged);letter-spacing:0;margin-left:4px}
+.h2 .text{font-size:14.5px;font-weight:550}
+.h2 .ged{font-size:13px;color:var(--ged)}
+.h2 .paar{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;margin:2px 0}
+.h2 .paar .s{margin-left:auto;font-size:24px;font-weight:450}
+.h2 .paar.mein .nm{color:var(--or)}
+.h2 .news{display:block;padding:10px 0}
+.h2 .news+.news{border-top:1px solid var(--linie)}
+.h2 .news b{display:block;font-size:15.5px;font-weight:600;line-height:1.3}
+.h2 .news small{font-size:12.5px;color:var(--ged)}
+.h2 .neu{color:var(--or);font-weight:650}
+.h2 .unterzeile{margin-top:auto;padding-top:10px;font-size:13.5px;font-weight:600;color:var(--ged);display:flex;justify-content:space-between;width:100%}
+.h2 .p{display:grid;grid-template-columns:34px minmax(0,1fr) 54px minmax(0,1fr);align-items:center;column-gap:8px;min-height:44px;width:100%}
+.h2 .p+.p,.h2 .p+.detail+.p{border-top:1px solid var(--linie)}
+.h2 .p .tg{font-size:12px;color:var(--ged);font-weight:600}
+.h2 .p .t{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:550;min-width:0}
+.h2 .p .t.h{justify-content:flex-end;text-align:right}
+.h2 .p .t.mein .nm{color:var(--or);font-weight:700}
+.h2 .p .e{text-align:center;font-size:16px;font-weight:600}
+.h2 .p .e.z{font-size:13.5px;color:var(--ged)}
+.h2 .p.live .e{color:var(--or)}
+.h2 .detail{font-size:12.5px;color:var(--ged);display:grid;grid-template-columns:34px minmax(0,1fr) 54px minmax(0,1fr);column-gap:8px;padding:0 0 8px}
+.h2 .detail .h{text-align:right;grid-column:2}
+.h2 .detail .g{grid-column:4}
+.h2 table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+.h2 td{height:30px}
+.h2 td.pl{width:26px;color:var(--ged)}
+.h2 td.pk{text-align:right;font-weight:650}
+.h2 tr.mein td{color:var(--or);font-weight:650}
+.h2 .t2{display:flex;align-items:center;gap:8px}
+.h2 .lauf{display:flex;align-items:center;gap:9px;font-size:26px;font-weight:400;color:#fff;margin:2px 0}
+.h2 .leiste-unten{display:none}
+.h2 .balken{height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin:10px 0 4px;position:relative;overflow:hidden}
+.h2 .balken i{position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,#7fb2ff,#ffa05c);border-radius:3px}
+@container f (max-width:600px){
+  .h2{padding:6px 16px 0}
+  .h2 .kopf .seg{display:none}
+  .h2 .held{padding:10px 0 22px}
+  .h2 .held .gross{font-size:80px}
+  .h2 .held .teams{font-size:19px}
+  .h2 .k.breit{grid-column:1/-1}
+  .h2 .leiste-unten{display:flex;margin:24px -16px 0;background:rgba(30,24,60,.7);backdrop-filter:blur(20px);border-top:1px solid var(--linie);padding:6px 6px 26px}
+  .h2 .leiste-unten button{flex:1;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--ged);gap:2px}
+  .h2 .leiste-unten button.an{color:#fff}
+  .h2 .leiste-unten svg{width:22px;height:22px}
+}
+
+/* ================= H3 Mischung ================= */
+.h3{--text:#f1f2f4;--ged:#959aa4;--rauch:#676c75;--fl:rgba(255,255,255,.055);--fl2:rgba(255,255,255,.09);--rand:rgba(255,255,255,.07);--linie:rgba(255,255,255,.07);--or:#ff8a3d;--orw:rgba(255,138,61,.13);
+  color:var(--text);padding:22px 30px 40px;
+  background:radial-gradient(90% 55% at 20% -10%,rgba(80,110,200,.32),transparent 65%),radial-gradient(60% 40% at 95% 0%,rgba(255,138,61,.12),transparent 70%),#0c0e12}
+.h3 .kopf{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.h3 .kopf .titel{font-size:13px;color:var(--ged);font-weight:550}
+.h3 .seg{display:flex;gap:2px;margin-left:auto;margin-right:auto;background:var(--fl);border:1px solid var(--rand);border-radius:12px;padding:3px}
+.h3 .seg button{min-height:36px;padding:0 18px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ged);display:flex;align-items:center;gap:7px}
+.h3 .seg button.an{background:rgba(255,255,255,.12);color:var(--text)}
+.h3 .seg .zahl{background:var(--or);color:#111;border-radius:9px;font-size:11px;font-weight:750;padding:0 6px;line-height:17px}
+.h3 .kopf .zeit{font-size:13px;color:var(--ged)}
+.h3 .k{background:var(--fl);border:1px solid var(--rand);border-radius:20px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);min-width:0;overflow:hidden}
+.h3 .kap{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ged);padding:14px 18px 4px;display:flex;align-items:center;gap:8px}
+.h3 .kap .r{margin-left:auto;letter-spacing:0;text-transform:none;font-weight:600}
+.h3 .livereihe{display:grid;gap:14px;margin-bottom:28px}
+@container f (min-width:900px){.h3 .livereihe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.h3 .held{padding:2px 18px 18px;width:100%}
+.h3 .held .teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin-top:8px}
+.h3 .held .tm{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:14.5px;font-weight:600;min-width:0;text-align:center}
+.h3 .held .tm.mein{color:var(--or)}
+.h3 .held .s{font-size:46px;font-weight:330;letter-spacing:.01em;line-height:1}
+.h3 .held .st{font-size:12.5px;color:var(--or);font-weight:650;display:flex;justify-content:center;align-items:center;gap:6px;margin-top:6px}
+.h3 .held .tore{font-size:12.5px;color:var(--ged);text-align:center;margin-top:8px}
+.h3 .f1held{padding:2px 18px 18px}
+.h3 .f1held .gross{font-size:30px;font-weight:420;letter-spacing:-.01em;margin-top:10px;display:flex;align-items:center;gap:10px}
+.h3 .f1held p{font-size:13px;color:var(--ged);margin-top:6px}
+.h3 .spalten{display:grid;gap:22px;align-items:start}
+@container f (min-width:900px){.h3 .spalten{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.h3 .stapel{display:flex;flex-direction:column;gap:22px;min-width:0}
+.h3 .eintrag{display:flex;align-items:center;gap:12px;padding:12px 18px;min-height:54px;width:100%}
+.h3 .eintrag+.eintrag{box-shadow:inset 0 1px 0 var(--linie)}
+.h3 .eintrag b{font-size:15px;font-weight:650}
+.h3 .eintrag small{display:block;font-size:12.5px;color:var(--ged)}
+.h3 .eintrag .r{margin-left:auto;text-align:right;font-size:13px;color:var(--ged);white-space:nowrap}
+.h3 .eintrag .r b{display:block;font-size:20px;font-weight:450;color:var(--text)}
+.h3 .eintrag.mein b{color:var(--or)}
+.h3 .news{display:block;padding:13px 18px}
+.h3 .news+.news{box-shadow:inset 0 1px 0 var(--linie)}
+.h3 .news .von{font-size:12px;font-weight:700;color:var(--ged);display:flex;gap:7px;align-items:center}
+.h3 .news .von i{width:8px;height:8px;border-radius:2px;background:var(--m)}
+.h3 .news b{display:block;font-size:15.5px;font-weight:620;line-height:1.3;margin:3px 0 2px}
+.h3 .news small{font-size:12.5px;color:var(--ged)}
+.h3 .neu{color:var(--or);font-weight:650}
+.h3 .mehr{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:0 18px;font-size:14px;font-weight:600;color:var(--ged);box-shadow:inset 0 1px 0 var(--linie)}
+.h3 .mehr:hover{color:var(--text)}
+/* Sport: Liste links, ein Wettbewerb rechts */
+.h3 .md{display:grid;gap:22px;align-items:start}
+@container f (min-width:900px){.h3 .md{grid-template-columns:330px minmax(0,1fr)}}
+.h3 .wliste button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;min-height:62px;border-radius:14px}
+.h3 .wliste button+button{margin-top:2px}
+.h3 .wliste button.an{background:rgba(255,255,255,.1)}
+.h3 .wliste button:hover:not(.an){background:rgba(255,255,255,.04)}
+.h3 .wliste .marke{width:36px;height:36px;border-radius:11px;background:var(--c);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.h3 .wliste b{font-size:15.5px;font-weight:680;display:block}
+.h3 .wliste small{font-size:12.5px;color:var(--ged);display:flex;align-items:center;gap:6px}
+.h3 .wliste small.live{color:var(--or);font-weight:600}
+.h3 .wliste .pf{margin-left:auto;color:var(--rauch)}
+.h3 .detailkopf{display:flex;align-items:flex-end;gap:14px;margin:4px 4px 16px}
+.h3 .detailkopf h2{font-size:30px;font-weight:750;letter-spacing:-.022em;line-height:1.05}
+.h3 .detailkopf p{font-size:13.5px;color:var(--ged)}
+.h3 .zeile{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:16px;padding:14px 18px;width:100%}
+.h3 .zeile+.zeile,.h3 .zeile+.detail+.zeile,.h3 .tagz+.zeile{box-shadow:inset 0 1px 0 var(--linie)}
+.h3 .tagz{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ged);padding:12px 18px 2px}
+.h3 .team{display:flex;align-items:center;gap:11px;min-width:0;font-size:15px;font-weight:600}
+.h3 .team.heim{justify-content:flex-end;text-align:right}
+.h3 .team.mein .nm{color:var(--or)}
+.h3 .mitte{display:flex;flex-direction:column;align-items:center;min-width:90px}
+.h3 .stand{font-size:26px;font-weight:450;letter-spacing:.02em;line-height:1.05}
+.h3 .status{font-size:12px;color:var(--ged);font-weight:600;margin-top:2px;display:flex;align-items:center;gap:6px}
+.h3 .live .status{color:var(--or)}
+.h3 .anstoss{font-size:19px;font-weight:450}
+.h3 .detail{padding:0 18px 12px;display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);column-gap:16px;font-size:12.5px;color:var(--ged)}
+.h3 .detail .h{text-align:right}
+.h3 .tab{padding:4px 18px 10px}
+.h3 .tab table{width:100%;border-collapse:collapse;font-size:14px}
+.h3 .tab td{height:36px}
+.h3 .tab tr+tr td{box-shadow:inset 0 1px 0 var(--linie)}
+.h3 .tab td.pl{width:30px;color:var(--ged);font-weight:650}
+.h3 .tab td.pk{text-align:right;font-weight:700;width:44px}
+.h3 .tab td.sp{text-align:right;color:var(--ged);width:40px}
+.h3 .tab tr.mein td{color:var(--or);font-weight:650}
+.h3 .tab .t{display:flex;align-items:center;gap:10px}
+.h3 .tab tr.zone td{box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.h3 .leiste-unten{display:none}
+@container f (max-width:600px){
+  .h3{padding:6px 16px 0}
+  .h3 .kopf{margin-bottom:12px}
+  .h3 .kopf .seg{display:none}
+  .h3 .kopf .zeit{margin-left:auto}
+  .h3 .livereihe{grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scrollbar-width:none;margin:0 -16px 22px;padding:0 16px}
+  .h3 .leiste-unten{display:flex;margin:24px -16px 0;background:rgba(16,18,22,.94);border-top:1px solid #1d2026;padding:6px 6px 26px}
+  .h3 .leiste-unten button{flex:1;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--ged);gap:2px}
+  .h3 .leiste-unten button.an{color:var(--text)}
+  .h3 .leiste-unten svg{width:22px;height:22px}
+}
+.h1 .grosstitel-handy,.h2 .grosstitel-handy,.h3 .grosstitel-handy{display:none}
+@container f (max-width:600px){.h3 .grosstitel-handy{display:block;font-size:32px;font-weight:760;letter-spacing:-.025em;margin-bottom:14px}}
+</style>
+</head>
+<body>
+
+<header class="mock-kopf">
+  <h1>Mock Aussehen H: ruhiger, im Geist von Apple Sports und der Wetter-App</h1>
+  <p><span class="beispiel">Beispieldaten</span>Alle Partien, Stände, Tabellen und Meldungen sind erfunden. Stand: Sonntag, 29. November 2026, 17:40 Uhr. Live: Bayern – Paderborn (Bundesliga, 11. Minute) und Chelsea – Liverpool (Premier League), Formel 1: Rennen in Katar läuft (ohne Zwischenstand, wie in der App). Später: Seahawks – Rams um 22:25. 5 neue KI-Meldungen. Team-Logos sind als farbige Kreise mit Kürzel angedeutet, in der App stünden dort die echten Logos.</p>
+  <p>Je Variante: Mac-Fenster mit Reiter „Heute“, Mac-Fenster mit Reiter „Sport“, iPhone mit „Heute“. Ein Tipp auf eine Partie zeigt die Torschützen, „Ganzer Spieltag“ klappt auf; in H3 wählt die Liste links den Wettbewerb. Nichts davon ist nötig, um die Varianten zu sehen.</p>
+</header>
+
+<main id="mock"></main>
+
+<script>
+/* ---------------- Beispieldaten ---------------- */
+const T = {
+  FCB:["Bayern","#DC052D","#fff"], PAD:["Paderborn","#0B4EA2","#fff"], BVB:["Dortmund","#FDE100","#111"], RBL:["Leipzig","#DD0741","#fff"],
+  B04:["Leverkusen","#E32221","#111"], SGE:["Frankfurt","#1a1a1a","#e00"], M05:["Mainz","#C3141E","#fff"], BMG:["Gladbach","#1a1a1a","#fff"],
+  TSG:["Hoffenheim","#1C63B7","#fff"], SVW:["Bremen","#1D9053","#fff"], FCA:["Augsburg","#BA3733","#fff"], KOE:["Köln","#ED1C24","#fff"],
+  HSV:["HSV","#0A3F86","#fff"], SVE:["Elversberg","#111","#fff"], FCU:["Union","#D4011D","#FFE500"], S04:["Schalke","#004D9D","#fff"],
+  SCF:["Freiburg","#1a1a1a","#fff"], VFB:["Stuttgart","#E32219","#fff"],
+  ARS:["Arsenal","#EF0107","#fff"], BHA:["Brighton","#0057B8","#fff"], AVL:["Aston Villa","#670E36","#95BFE5"], NEW:["Newcastle","#241F20","#fff"],
+  CHE:["Chelsea","#034694","#fff"], LIV:["Liverpool","#C8102E","#fff"], MCI:["Man City","#6CABDD","#1C2C5B"], TOT:["Tottenham","#132257","#fff"],
+  INT:["Inter","#0068A8","#fff"], ATM:["Atlético","#CB3524","#fff"], RMA:["Real Madrid","#f4f4f4","#1b3a8a"],
+  SEA:["Seahawks","#002244","#69BE28"], LAR:["Rams","#003594","#FFD100"], KC:["Chiefs","#E31837","#FFB81C"], BUF:["Bills","#00338D","#fff"],
+  PHI:["Eagles","#004C54","#fff"], SF:["49ers","#AA0000","#B3995D"], ARI:["Cardinals","#97233F","#fff"]
+};
+const MEIN = ["FCB","ARS","SEA"];
+const W = {
+  bl:{titel:"Bundesliga", marke:"BL", c:"#E3343F", nr:"12. Spieltag", tage:"Fr 27. bis So 29. November",
+    partien:[
+      {tag:"Freitag",h:"RBL",g:"SGE",e:"2:2"},
+      {tag:"Samstag",h:"BVB",g:"M05",e:"3:1"},{tag:"Samstag",h:"B04",g:"BMG",e:"1:0"},{tag:"Samstag",h:"TSG",g:"SVW",e:"0:0"},
+      {tag:"Samstag",h:"FCA",g:"KOE",e:"1:2"},{tag:"Samstag",h:"HSV",g:"SVE",e:"2:1"},{tag:"Samstag",h:"FCU",g:"S04",e:"1:1"},
+      {tag:"Heute",h:"SCF",g:"VFB",e:"2:1",th:["Grifo 34' (11 m)","Höler 77'"],tg:["Undav 51'"]},
+      {tag:"Heute",h:"FCB",g:"PAD",e:"1:0",live:"11'",th:["Kane 7'"],tg:[]}],
+    tabelle:[[1,"FCB",11,28],[2,"BVB",12,27],[3,"RBL",12,23],[4,"B04",12,22]], zone:4},
+  pl:{titel:"Premier League", marke:"PL", c:"#B061D1", nr:"13. Spieltag", tage:"Sa 28. bis Mo 30. November",
+    partien:[
+      {tag:"Samstag",h:"ARS",g:"BHA",e:"2:0",th:["Saka 23'","Ødegaard 71'"],tg:[]},
+      {tag:"Heute",h:"AVL",g:"NEW",e:"1:1",th:["Watkins 12'"],tg:["Isak 64'"]},
+      {tag:"Heute",h:"CHE",g:"LIV",e:"0:0",live:"10'",th:[],tg:[]},
+      {tag:"Montag",h:"MCI",g:"TOT",z:"21:00"}],
+    tabelle:[[1,"ARS",13,32],[2,"MCI",12,27],[3,"LIV",12,24],[4,"CHE",12,22]], zone:4},
+  cl:{titel:"Champions League", marke:"CL", c:"#5B8DEF", nr:"Ligaphase, 6. Spieltag", tage:"Di 8. und Mi 9. Dezember",
+    partien:[{tag:"Di 8.12.",h:"FCB",g:"INT",z:"21:00"},{tag:"Mi 9.12.",h:"ATM",g:"ARS",z:"21:00"}],
+    tabelle:[[1,"ARS",5,15],[2,"LIV",5,13],[3,"FCB",5,12],[4,"RMA",5,12]], zone:8},
+  nfl:{titel:"NFL", marke:"NFL", c:"#2F5BB7", nr:"Woche 13", tage:"Do 26. November bis Mo 30. November",
+    partien:[{tag:"Heute",h:"KC",g:"BUF",z:"19:00"},{tag:"Heute",h:"SEA",g:"LAR",z:"22:25"},{tag:"Mo 30.11.",h:"PHI",g:"SF",z:"02:20"}],
+    tabelle:[[1,"SEA","9–2","Seed 1"],[2,"LAR","8–3","Seed 5"],[3,"SF","6–5",""],[4,"ARI","3–8",""]]},
+  f1:{titel:"Formel 1", marke:"F1", c:"#0E8F82", nr:"Großer Preis von Katar", tage:"Lusail · Runde 22 von 23"}
+};
+const NEWS = [
+  {von:"Anthropic",m:"#D97757",t:"Neue Werkzeuge für Agenten mit langem Gedächtnis",a:"vor 2 Std.",neu:1},
+  {von:"Simon Willison",m:"#B79A6B",t:"Notizen: Kleine lokale Modelle schlagen sich beim Programmieren überraschend gut",a:"vor 3 Std.",neu:1},
+  {von:"The Decoder",m:"#7FA8AE",t:"Studie: Wie oft KI-Agenten Aufgaben wirklich ohne Hilfe lösen",a:"vor 5 Std.",neu:1},
+  {von:"Andrej Karpathy",m:"#8F9AAD",t:"Video: Ein Sprachmodell von Grund auf, Teil 3",a:"vor 6 Std.",neu:1},
+  {von:"Hugging Face",m:"#F2C14E",t:"Offene Modelle im Vergleich: Was der neue Benchmark misst",a:"vor 8 Std.",neu:1}
+];
+
+/* ---------------- Bausteine ---------------- */
+let NR = 0;
+const logo = (k, px) => { const [n,bg,fg] = T[k]; return `<span class="logo" style="--lg:${bg};--lt:${fg};width:${px}px;height:${px}px;font-size:${Math.round(px*.3)}px" aria-hidden="true">${k}</span>`; };
+const name = k => T[k][0];
+const mein = k => MEIN.includes(k);
+const PFEIL = `<span class="pfeil" aria-hidden="true">›</span>`;
+const icon = {
+  heute:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`,
+  sport:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l4 3-1.5 4.5h-5L8 10.5z"/></svg>`,
+  news:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>`
+};
+const leisteUnten = (aktiv) => `<nav class="leiste-unten" aria-label="Bereiche">
+  <button class="${aktiv==="Heute"?"an":""}">${icon.heute}Heute</button>
+  <button class="${aktiv==="Sport"?"an":""}">${icon.sport}<span>Sport <span class="puls" style="width:6px;height:6px"></span></span></button>
+  <button class="${aktiv==="KI-News"?"an":""}">${icon.news}KI-News · 5</button></nav>`;
+const seg = aktiv => `<nav class="seg" aria-label="Bereiche">
+  <button class="${aktiv==="Heute"?"an":""}">Heute</button>
+  <button class="${aktiv==="Sport"?"an":""}">Sport <span class="puls"></span></button>
+  <button class="${aktiv==="KI-News"?"an":""}">KI-News <span class="zahl">5</span></button></nav>`;
+const toreZeile = p => (p.th||p.tg) ? `<div class="h">${(p.th||[]).join("<br>")||"–"}</div><div></div><div>${(p.tg||[]).join("<br>")||"–"}</div>` : "";
+
+/* Partie wie Apple Sports: Heim links, großer Stand Mitte, Gast rechts; Tipp zeigt Torschützen */
+function partieGross(p, {wett, klein} = {}) {
+  const id = "d" + (++NR), hat = p.th || p.tg;
+  const mitte = p.e
+    ? `<span class="stand${klein?" klein":""}">${p.e.replace(":"," : ")}</span><span class="status">${p.live?`<span class="puls"></span>${p.live}`:"Ende"}</span>`
+    : `<span class="anstoss">${p.z}</span><span class="status">${p.tag}</span>`;
+  return `<button class="zeile${p.live?" live":""}" ${hat?`data-auf="${id}" aria-expanded="false"`:""}>
+    ${wett?`<span class="wett">${wett}</span>`:""}
+    <span class="team heim${mein(p.h)?" mein":""}"><span class="nm">${name(p.h)}</span>${logo(p.h,klein?30:38)}</span>
+    <span class="mitte">${mitte}</span>
+    <span class="team${mein(p.g)?" mein":""}">${logo(p.g,klein?30:38)}<span class="nm">${name(p.g)}</span></span></button>
+    ${hat?`<div class="detail" id="${id}" hidden>${toreZeile(p)}</div>`:""}`;
+}
+function tabelle(w, art) {
+  return `<table aria-label="Tabelle ${w.titel}">${w.tabelle.map((r,i)=>`<tr class="${mein(r[1])?"mein":""}${art==="h3"&&i===w.zone?" zone":""}">
+    <td class="pl">${r[0]}</td><td><span class="t${art==="h2"?"2":""}">${logo(r[1],22)}<span class="nm">${name(r[1])}</span></span></td>
+    <td class="sp">${r[2]}</td><td class="pk">${r[3]}</td></tr>`).join("")}</table>`;
+}
+
+/* ================= H1 Sports ================= */
+function h1Heute() {
+  const bl = W.bl.partien, pl = W.pl.partien;
+  return `<div class="ui h1">
+    <div class="kopf"><span class="tag">Sonntag, 29. November</span>${seg("Heute")}<span class="zeit">Stand 17:40</span></div>
+    <h1>Heute</h1>
+    <div class="spalten">
+      <div class="stapel">
+        <section><h2 class="ue"><span class="puls"></span>Live</h2>
+          <div class="gruppe">
+            ${partieGross(bl[8],{wett:"Bundesliga · 12. Spieltag"})}
+            ${partieGross(pl[2],{wett:"Premier League · 13. Spieltag"})}
+            <div class="f1"><span class="marke">F1</span><span><b>Großer Preis von Katar</b><small>Rennen seit 17:00 · Ergebnis nach Zielankunft</small></span><span class="r"><span class="puls"></span>läuft</span></div>
+          </div></section>
+        <section><h2 class="ue">Später</h2>
+          <div class="gruppe">${partieGross(W.nfl.partien[1],{wett:"NFL · Woche 13"})}</div></section>
+      </div>
+      <div class="stapel">
+        <section><h2 class="ue">Mein Team</h2>
+          <div class="gruppe liste">
+            <div class="eintrag">${logo("FCB",36)}<span><b>FC Bayern</b><small>Bundesliga · spielt gerade</small></span><span class="r"><span class="platz">1.</span></span></div>
+            <div class="eintrag">${logo("ARS",36)}<span><b>Arsenal</b><small>Premier League · 5 Punkte vorn</small></span><span class="r"><span class="platz">1.</span></span></div>
+            <div class="eintrag">${logo("SEA",36)}<span><b>Seahawks</b><small>NFC West · heute 22:25</small></span><span class="r"><span class="platz">9–2</span></span></div>
+          </div></section>
+        <section><h2 class="ue">KI-News<span class="rechts neu">5 neu</span></h2>
+          <div class="gruppe">
+            ${NEWS.slice(0,3).map(n=>`<a class="news" href="#"><span class="von" style="--m:${n.m}"><i></i>${n.von}</span><b>${n.t}</b><small><span class="neu">Neu</span> · ${n.a}</small></a>`).join("")}
+            <button class="mehr">Alle Meldungen ${PFEIL}</button>
+          </div></section>
+      </div>
+    </div>
+    ${leisteUnten("Heute")}</div>`;
+}
+function h1Wettbewerb(w, zeigen) {
+  const id = "w" + (++NR);
+  const sicht = w.partien.filter(zeigen), rest = w.partien.filter(p=>!zeigen(p));
+  return `<section class="gruppe" style="--c:${w.c}">
+    <div class="wkopf"><span class="marke">${w.marke}</span><span><b>${w.titel}</b><small>${w.nr} · ${w.tage}</small></span></div>
+    ${sicht.map(p=>partieGross(p,{klein:1})).join("")}
+    ${rest.length?`<div id="${id}" hidden>${rest.map(p=>partieGross(p,{klein:1})).join("")}</div>`:""}
+    <div class="tab">${tabelle(w)}</div>
+    ${rest.length?`<button class="mehr" data-auf="${id}" aria-expanded="false">Ganzer Spieltag (${w.partien.length}) und Tabelle ${PFEIL}</button>`:`<button class="mehr">Ganze Tabelle ${PFEIL}</button>`}
+  </section>`;
+}
+function h1Sport() {
+  const heute = p => p.tag==="Heute" || p.live;
+  const f1 = `<section class="gruppe" style="--c:${W.f1.c}">
+    <div class="wkopf"><span class="marke">F1</span><span><b>Formel 1</b><small>${W.f1.nr} · ${W.f1.tage}</small></span></div>
+    <div class="f1" style="box-shadow:none"><span><b>Rennen</b><small>seit 17:00 · Zwischenstände gibt es nicht</small></span><span class="r"><span class="puls"></span>läuft</span></div>
+    <div class="tab"><table aria-label="WM-Stand"><tr><td class="pl">1</td><td>G. Russell</td><td class="pk">331</td></tr><tr><td class="pl">2</td><td>M. Verstappen</td><td class="pk">318</td></tr><tr><td class="pl">3</td><td>L. Norris</td><td class="pk">305</td></tr></table></div>
+    <button class="mehr">Wochenende und WM-Stand ${PFEIL}</button></section>`;
+  const nfl = `<section class="gruppe" style="--c:${W.nfl.c}">
+    <div class="wkopf"><span class="marke">NFL</span><span><b>NFL</b><small>${W.nfl.nr} · Seahawks heute 22:25</small></span></div>
+    ${partieGross(W.nfl.partien[1],{klein:1})}
+    <div class="tab"><table aria-label="NFC West">${W.nfl.tabelle.map(r=>`<tr class="${mein(r[1])?"mein":""}"><td class="pl">${r[0]}</td><td><span class="t">${logo(r[1],22)}${name(r[1])}</span></td><td class="sp" style="width:70px">${r[3]}</td><td class="pk">${r[2]}</td></tr>`).join("")}</table></div>
+    <button class="mehr">Ganze Woche (14) und Tabelle ${PFEIL}</button></section>`;
+  return `<div class="ui h1">
+    <div class="kopf"><span class="tag">Sonntag, 29. November</span>${seg("Sport")}<span class="zeit">Stand 17:40</span></div>
+    <h1>Sport</h1>
+    <div class="spalten gleich">
+      <div class="stapel">${h1Wettbewerb(W.bl, heute)}${h1Wettbewerb(W.cl, ()=>true)}${f1}</div>
+      <div class="stapel">${h1Wettbewerb(W.pl, heute)}${nfl}</div>
+    </div></div>`;
+}
+
+/* ================= H2 Wetter ================= */
+function h2Partie(p) {
+  const id = "d" + (++NR), hat = p.th || p.tg;
+  return `<button class="p${p.live?" live":""}" ${hat?`data-auf="${id}" aria-expanded="false"`:""}>
+    <span class="tg">${p.live?`<span class="puls"></span>`:p.tag==="Heute"?"":p.tag.slice(0,2)}</span>
+    <span class="t h${mein(p.h)?" mein":""}"><span class="nm">${name(p.h)}</span>${logo(p.h,24)}</span>
+    <span class="e${p.e?"":" z"}">${p.e||p.z}</span>
+    <span class="t${mein(p.g)?" mein":""}">${logo(p.g,24)}<span class="nm">${name(p.g)}</span></span></button>
+    ${hat?`<div class="detail" id="${id}" hidden><div class="h">${(p.th||[]).join("<br>")||"–"}</div><div class="g">${(p.tg||[]).join("<br>")||"–"}</div></div>`:""}`;
+}
+function h2Heute() {
+  return `<div class="ui h2">
+    <div class="kopf"><span class="zeit">Sonntag, 29. November</span>${seg("Heute")}<span class="zeit">17:40</span></div>
+    <div class="held">
+      <div class="ort"><span class="puls"></span>Bundesliga · live</div>
+      <div class="gross">1 : 0</div>
+      <div class="teams"><span class="mein">Bayern</span><span style="color:var(--ged)">–</span><span>Paderborn</span></div>
+      <div class="klein">11. Minute · Kane 7'</div>
+    </div>
+    <div class="raster">
+      <section class="k"><h2 class="kap">Premier League<span class="live"><span class="puls"></span>10'</span></h2>
+        <div class="paar">${logo("CHE",26)}<span class="nm">Chelsea</span><span class="s">0</span></div>
+        <div class="paar">${logo("LIV",26)}<span class="nm">Liverpool</span><span class="s">0</span></div></section>
+      <section class="k"><h2 class="kap">Formel 1<span class="live"><span class="puls"></span>läuft</span></h2>
+        <div class="lauf">Rennen</div><div class="ged">Großer Preis von Katar<br>seit 17:00 · Runde 22 von 23</div></section>
+      <section class="k"><h2 class="kap">NFL · Später</h2>
+        <div class="zahlgross">22:25</div><div class="text" style="margin-top:4px"><span style="color:var(--or)">Seahawks</span> – Rams</div></section>
+      <section class="k"><h2 class="kap">Bundesliga · Tabelle</h2>
+        <div class="zahlgross">1.<small>Platz</small></div><div class="ged" style="margin-top:4px">Bayern, 1 Punkt vor Dortmund, ein Spiel weniger</div></section>
+      <section class="k breit"><h2 class="kap">KI-News<span class="live" style="font-weight:650">5 neu</span></h2>
+        ${NEWS.slice(0,3).map(n=>`<a class="news" href="#"><b>${n.t}</b><small>${n.von} · <span class="neu">Neu</span> · ${n.a}</small></a>`).join("")}
+        <button class="unterzeile">Alle Meldungen <span>›</span></button></section>
+      <section class="k"><h2 class="kap">Arsenal</h2>
+        <div class="zahlgross">1.<small>Platz</small></div><div class="ged" style="margin-top:4px">Premier League, 5 Punkte vorn</div></section>
+      <section class="k"><h2 class="kap">Champions League</h2>
+        <div class="zahlgross">8. Dez</div><div class="ged" style="margin-top:4px">Bayern – Inter, 21:00<br>Arsenal am 9. Dez in Madrid</div></section>
+    </div>
+    ${leisteUnten("Heute")}</div>`;
+}
+function h2Wettbewerb(w, zeigen) {
+  const id = "w" + (++NR), sicht = w.partien.filter(zeigen), rest = w.partien.filter(p=>!zeigen(p));
+  return `<section class="k"><h2 class="kap">${w.titel} · ${w.nr}${w.partien.some(p=>p.live)?`<span class="live"><span class="puls"></span>live</span>`:""}</h2>
+    ${sicht.map(h2Partie).join("")}
+    ${rest.length?`<div id="${id}" hidden>${rest.map(h2Partie).join("")}</div>`:""}
+    <div style="border-top:1px solid var(--linie);margin-top:6px;padding-top:4px">${tabelle(w,"h2")}</div>
+    <button class="unterzeile" ${rest.length?`data-auf="${id}" aria-expanded="false"`:""}>${rest.length?`Ganzer Spieltag (${w.partien.length})`:"Ganze Tabelle"} ${PFEIL}</button></section>`;
+}
+function h2Sport() {
+  const heute = p => p.tag==="Heute" || p.live;
+  return `<div class="ui h2">
+    <div class="kopf"><span class="zeit">Sonntag, 29. November</span>${seg("Sport")}<span class="zeit">17:40</span></div>
+    <div class="raster drei" style="margin-top:18px">
+      ${h2Wettbewerb(W.bl, heute)}${h2Wettbewerb(W.pl, heute)}${h2Wettbewerb(W.cl, ()=>true)}
+      <section class="k"><h2 class="kap">NFL · Woche 13</h2>
+        ${W.nfl.partien.slice(0,2).map(h2Partie).join("")}
+        <div style="border-top:1px solid var(--linie);margin-top:6px;padding-top:4px"><table aria-label="NFC West">${W.nfl.tabelle.map(r=>`<tr class="${mein(r[1])?"mein":""}"><td class="pl">${r[0]}</td><td><span class="t2">${logo(r[1],22)}${name(r[1])}</span></td><td class="pk">${r[2]}</td></tr>`).join("")}</table></div>
+        <button class="unterzeile">Ganze Woche (14) ${PFEIL}</button></section>
+      <section class="k"><h2 class="kap">Formel 1 · Katar<span class="live"><span class="puls"></span>läuft</span></h2>
+        <div class="lauf">Rennen</div><div class="ged">seit 17:00 · Ergebnis nach Zielankunft</div>
+        <div style="border-top:1px solid var(--linie);margin-top:12px;padding-top:4px"><table aria-label="WM-Stand"><tr><td class="pl">1</td><td>G. Russell</td><td class="pk">331</td></tr><tr><td class="pl">2</td><td>M. Verstappen</td><td class="pk">318</td></tr><tr><td class="pl">3</td><td>L. Norris</td><td class="pk">305</td></tr></table></div>
+        <button class="unterzeile">Wochenende und WM-Stand ${PFEIL}</button></section>
+    </div></div>`;
+}
+
+/* ================= H3 Mischung ================= */
+function h3Live(p, wett) {
+  const id = "d" + (++NR);
+  return `<section class="k"><h2 class="kap"><span class="puls"></span>${wett}</h2>
+    <button class="held" data-auf="${id}" aria-expanded="false"><div class="teams">
+      <span class="tm${mein(p.h)?" mein":""}">${logo(p.h,46)}<span class="nm">${name(p.h)}</span></span>
+      <span><span class="s">${p.e.replace(":"," : ")}</span><span class="st"><span class="puls"></span>${p.live}</span></span>
+      <span class="tm${mein(p.g)?" mein":""}">${logo(p.g,46)}<span class="nm">${name(p.g)}</span></span></div>
+      <div class="tore" id="${id}" hidden>${[...(p.th||[]),...(p.tg||[])].join(" · ")||"Noch keine Tore"}</div></button></section>`;
+}
+function h3Heute() {
+  return `<div class="ui h3">
+    <div class="kopf"><span class="titel">Sonntag, 29. November</span>${seg("Heute")}<span class="zeit">Stand 17:40</span></div>
+    <div class="grosstitel-handy">Heute</div>
+    <div class="livereihe">
+      ${h3Live(W.bl.partien[8],"Bundesliga · live")}
+      ${h3Live(W.pl.partien[2],"Premier League · live")}
+      <section class="k"><h2 class="kap"><span class="puls"></span>Formel 1 · Katar</h2>
+        <div class="f1held"><div class="gross">Rennen läuft</div><p>seit 17:00 · Runde 22 von 23<br>Ergebnis nach Zielankunft</p></div></section>
+    </div>
+    <div class="spalten">
+      <div class="stapel">
+        <section class="k"><h2 class="kap">Später und demnächst</h2>
+          <div class="eintrag mein">${logo("SEA",36)}<span><b>Seahawks – Rams</b><small>NFL · Woche 13</small></span><span class="r"><b>22:25</b>heute</span></div>
+          <div class="eintrag">${logo("MCI",36)}<span><b style="color:inherit">Man City – Tottenham</b><small>Premier League</small></span><span class="r"><b>21:00</b>Montag</span></div>
+          <div class="eintrag mein">${logo("FCB",36)}<span><b>Bayern – Inter</b><small>Champions League</small></span><span class="r"><b>21:00</b>Di 8. Dez</span></div>
+        </section>
+        <section class="k"><h2 class="kap">Mein Team · Tabellen</h2>
+          <div class="eintrag">${logo("FCB",30)}<span><b style="color:inherit">FC Bayern</b><small>Bundesliga · 28 Pkt</small></span><span class="r"><b>1.</b></span></div>
+          <div class="eintrag">${logo("ARS",30)}<span><b style="color:inherit">Arsenal</b><small>Premier League · 32 Pkt</small></span><span class="r"><b>1.</b></span></div>
+          <div class="eintrag">${logo("SEA",30)}<span><b style="color:inherit">Seahawks</b><small>NFC West · Seed 1</small></span><span class="r"><b>9–2</b></span></div>
+        </section>
+      </div>
+      <section class="k"><h2 class="kap">KI-News<span class="r neu">5 neu</span></h2>
+        ${NEWS.slice(0,4).map(n=>`<a class="news" href="#"><span class="von" style="--m:${n.m}"><i></i>${n.von}</span><b>${n.t}</b><small><span class="neu">Neu</span> · ${n.a}</small></a>`).join("")}
+        <button class="mehr">Alle Meldungen ${PFEIL}</button></section>
+    </div>
+    ${leisteUnten("Heute")}</div>`;
+}
+function h3Zeile(p) {
+  const id = "d" + (++NR), hat = p.th || p.tg;
+  const mitte = p.e ? `<span class="stand">${p.e.replace(":"," : ")}</span><span class="status">${p.live?`<span class="puls"></span>${p.live}`:"Ende"}</span>`
+    : `<span class="anstoss">${p.z}</span><span class="status">${p.tag}</span>`;
+  return `<button class="zeile${p.live?" live":""}" ${hat?`data-auf="${id}" aria-expanded="false"`:""}>
+    <span class="team heim${mein(p.h)?" mein":""}"><span class="nm">${name(p.h)}</span>${logo(p.h,34)}</span>
+    <span class="mitte">${mitte}</span>
+    <span class="team${mein(p.g)?" mein":""}">${logo(p.g,34)}<span class="nm">${name(p.g)}</span></span></button>
+    ${hat?`<div class="detail" id="${id}" hidden>${toreZeile(p)}</div>`:""}`;
+}
+function h3Detail(key) {
+  const w = W[key];
+  if (key === "f1") return `<div class="detailkopf"><div><h2>Formel 1</h2><p>${w.nr} · ${w.tage}</p></div></div>
+    <div class="stapel"><section class="k"><h2 class="kap">Rennwochenende</h2>
+      <div class="eintrag"><span><b>Rennen</b><small>Sonntag 17:00</small></span><span class="r neu" style="display:flex;gap:6px;align-items:center"><span class="puls"></span>läuft</span></div>
+      <div class="eintrag"><span><b>Qualifying</b><small>Samstag 19:00 · Pole G. Russell</small></span><span class="r">beendet</span></div>
+      <button class="mehr">Alle Sessions ${PFEIL}</button></section>
+    <section class="k"><h2 class="kap">WM-Stand Fahrer</h2><div class="tab"><table><tr><td class="pl">1</td><td>G. Russell</td><td class="pk">331</td></tr><tr><td class="pl">2</td><td>M. Verstappen</td><td class="pk">318</td></tr><tr><td class="pl">3</td><td>L. Norris</td><td class="pk">305</td></tr></table></div><button class="mehr">Ganzer WM-Stand ${PFEIL}</button></section></div>`;
+  const heute = p => p.tag==="Heute" || p.live || key==="cl";
+  const sicht = w.partien.filter(heute), rest = w.partien.filter(p=>!heute(p)), id = "w" + (++NR);
+  const tab = key==="nfl"
+    ? `<table aria-label="NFC West">${w.tabelle.map(r=>`<tr class="${mein(r[1])?"mein":""}"><td class="pl">${r[0]}</td><td><span class="t">${logo(r[1],24)}${name(r[1])}</span></td><td class="sp" style="width:70px">${r[3]}</td><td class="pk">${r[2]}</td></tr>`).join("")}</table>`
+    : tabelle(w,"h3");
+  return `<div class="detailkopf"><div><h2>${w.titel}</h2><p>${w.nr} · ${w.tage}</p></div></div>
+    <div class="spalten">
+      <section class="k"><h2 class="kap">${key==="cl"?"Nächste Partien von Mein Team":"Heute"}</h2>
+        ${sicht.map(h3Zeile).join("")}
+        ${rest.length?`<div id="${id}" hidden><div class="tagz">Übriger Spieltag</div>${rest.map(h3Zeile).join("")}</div>
+        <button class="mehr" data-auf="${id}" aria-expanded="false">Ganzer Spieltag (${w.partien.length}) ${PFEIL}</button>`:""}</section>
+      <section class="k"><h2 class="kap">${key==="nfl"?"NFC West":"Tabelle · Ausschnitt"}</h2><div class="tab">${tab}</div>
+        <button class="mehr">Ganze Tabelle ${PFEIL}</button></section>
+    </div>`;
+}
+function h3Sport() {
+  const z = [
+    ["bl",`<small class="live"><span class="puls"></span>Bayern 1 : 0 Paderborn · 11'</small>`],
+    ["pl",`<small class="live"><span class="puls"></span>Chelsea 0 : 0 Liverpool · 10'</small>`],
+    ["cl",`<small>Bayern – Inter · Di 8. Dez</small>`],
+    ["nfl",`<small>Seahawks – Rams · heute 22:25</small>`],
+    ["f1",`<small class="live"><span class="puls"></span>Katar · Rennen läuft</small>`]];
+  return `<div class="ui h3">
+    <div class="kopf"><span class="titel">Sonntag, 29. November</span>${seg("Sport")}<span class="zeit">Stand 17:40</span></div>
+    <div class="md">
+      <nav class="k wliste" style="padding:6px" aria-label="Wettbewerbe">
+        ${z.map(([k,s],i)=>`<button class="${i===0?"an":""}" data-wahl="${k}" style="--c:${W[k].c}"><span class="marke">${W[k].marke}</span><span style="min-width:0"><b>${W[k].titel}</b>${s}</span><span class="pf">›</span></button>`).join("")}
+      </nav>
+      <div class="rechts">${h3Detail("bl")}</div>
+    </div></div>`;
+}
+
+/* ---------------- Seite zusammensetzen ---------------- */
+const fenster = (titel, html) => `<div class="fenster"><div class="titelleiste"><i></i><i></i><i></i><span>Tages-Dashboard · ${titel}</span></div>${html}</div>`;
+const handy = (html, grund) => `<div class="handy" style="background:${grund}"><div class="statusleiste" style="background:transparent"><span>17:40</span><span>●●● 5G</span></div>${html}</div>`;
+const VARIANTEN = [
+  {id:"H1", name:"H1 „Sports“: dunkel, ruhige Listen", satz:"Fast schwarzer Grund, Partien als luftige Zeilen mit großem Stand und Logos, kaum Linien. Heute zeigt nur Live, Später, Mein Team und drei Schlagzeilen; im Reiter Sport je Wettbewerb nur die heutigen Partien und vier Tabellenplätze.",
+   heute:h1Heute, sport:h1Sport, grund:"#08090b",
+   bew:`<p><b>Vorteile:</b> Am nächsten an Apple Sports und am nächsten am jetzigen dunklen Stil, also wenig Umbau. Große Spielstände und Logos machen Live auf einen Blick lesbar; pro Wettbewerb ist nur noch ein Block mit etwa sechs Zeilen sichtbar statt Spieltag und ganzer Tabelle.</p>
+   <p><b>Nachteile zu „zu voll“:</b> Der Reiter Sport zeigt weiterhin alle fünf Wettbewerbe gleichzeitig, auf 1280 px ergibt das zwei lange Spalten. Ruhiger als heute, aber noch eine Liste vieler Blöcke.</p>`},
+  {id:"H2", name:"H2 „Wetter“: Verlauf und Glas-Kacheln", satz:"Abendlicher Verlauf, halbtransparente Kacheln mit kleinen Kapitälchen-Überschriften. Oben steht groß das Wichtigste (die Live-Partie von Mein Team), darunter je Kachel eine Information.",
+   heute:h2Heute, sport:h2Sport, grund:"linear-gradient(180deg,#26386e,#2a2148)",
+   bew:`<p><b>Vorteile:</b> Der eindeutigste Bruch mit „zu voll“ auf der Seite Heute: ein großer Stand oben, darunter sechs Kacheln mit je einer Zahl oder einem Satz. Wirkt hochwertig und eigen, nicht wie eine Datenliste.</p>
+   <p><b>Nachteile:</b> Für Spieltage und Tabellen passt das Ein-Info-Prinzip schlecht, im Reiter Sport werden die Kacheln wieder zu Listen. Der farbige Verlauf konkurriert mit Orange und den Hausfarben, Texte auf Glas sind etwas kontrastärmer.</p>`},
+  {id:"H3", name:"H3 „Mischung“: Live groß, ein Wettbewerb auf einmal", satz:"Dunkler Grund mit sanftem Lichtschein, leicht transparente Flächen. Heute: die laufenden Ereignisse als große Kacheln nebeneinander, darunter ruhige Listen. Sport am Mac als Liste links und genau ein Wettbewerb rechts.",
+   heute:h3Heute, sport:h3Sport, grund:"#0c0e12",
+   bew:`<p><b>Vorteile:</b> Löst „zu voll“ am Mac am stärksten: Im Reiter Sport steht nur ein Wettbewerb im Detail, die Liste links nennt für die anderen nur ihre eine wichtigste Zeile (live oder nächste Partie). Live-Kacheln oben im Stil der Wetter-App, Listen darunter im Stil von Apple Sports.</p>
+   <p><b>Nachteile:</b> Der Reiter Sport braucht einen Klick mehr, um einen zweiten Wettbewerb zu sehen, und ändert die Gliederung in ADR 0014 leicht (Wettbewerb-Auswahl innerhalb des Reiters). Auf dem iPhone wird aus der Liste eine eigene Seite mit Zurück.</p>`}
+];
+/* #H1, #H2 oder #H3 in der Adresse zeigt nur diese Variante (für Screenshots) */
+const NUR = location.hash.slice(1);
+document.getElementById("mock").innerHTML = VARIANTEN.filter(v => !NUR || v.id === NUR).map(v => `<section class="variante" data-v="${v.id}">
+  <h2>${v.name}</h2><p class="satz">${v.satz}</p>
+  <p class="etikett">Mac · Reiter „Heute“</p>${fenster("Heute", v.heute())}
+  <p class="etikett">Mac · Reiter „Sport“</p>${fenster("Sport", v.sport())}
+  <div class="unten"><div><p class="etikett" style="margin-top:0">iPhone 390 px · Reiter „Heute“</p>${handy(v.heute(), v.grund)}</div>
+    <div class="bewertung"><h3>Vor- und Nachteile</h3>${v.bew}</div></div>
+</section>`).join("");
+
+/* Aufklappen und Auswahl */
+document.addEventListener("click", e => {
+  const auf = e.target.closest("[data-auf]");
+  if (auf) { const ziel = document.getElementById(auf.dataset.auf); if (ziel) { ziel.hidden = !ziel.hidden; auf.setAttribute("aria-expanded", String(!ziel.hidden)); } return; }
+  const wahl = e.target.closest("[data-wahl]");
+  if (wahl) { const md = wahl.closest(".md"); md.querySelectorAll("[data-wahl]").forEach(b => b.classList.toggle("an", b === wahl)); md.querySelector(".rechts").innerHTML = h3Detail(wahl.dataset.wahl); }
+});
+</script>
+</body>
+</html>
