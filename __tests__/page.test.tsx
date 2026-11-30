@@ -48,8 +48,18 @@ const OK: DashboardAntwort = {
   ],
 };
 
+// Fensterbreite für den Reiter Sport (ADR 0015): ab 900 px Liste und Detail nebeneinander. Standard in den Tests: Mac.
+function fenster(breit: boolean) {
+  window.matchMedia = vi.fn().mockReturnValue({
+    matches: breit,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }) as unknown as typeof window.matchMedia;
+}
+
 beforeEach(() => {
   vi.mocked(holeDashboard).mockReset();
+  fenster(true);
 });
 
 afterEach(() => {
@@ -61,7 +71,10 @@ afterEach(() => {
 async function oeffne(reiter: string) {
   const bereiche = await screen.findByRole("navigation", { name: "Bereiche" });
   fireEvent.click(
-    await within(bereiche).findByRole("button", { name: reiter }),
+    // Abzeichen hängen sich an den Namen („Sport, live“), deshalb nur der Anfang.
+    await within(bereiche).findByRole("button", {
+      name: (name) => name === reiter || name.startsWith(`${reiter},`),
+    }),
   );
 }
 
@@ -256,8 +269,12 @@ test("die Fußball-Kacheln stehen unter Sport, die KI-News für sich", async () 
 
   await oeffne("Sport");
   const sport = await screen.findByRole("region", { name: "Sport" });
+  const wettbewerbe = within(sport).getByRole("navigation", {
+    name: "Wettbewerbe",
+  });
+  expect(within(wettbewerbe).getByRole("button", { name: /Bundesliga/ }));
+  expect(within(wettbewerbe).getByRole("button", { name: /Premier League/ }));
   expect(within(sport).getByRole("heading", { level: 3, name: "Bundesliga" }));
-  expect(within(sport).getByRole("heading", { name: "Premier League" }));
   expect(screen.queryByRole("heading", { name: "KI-News" })).toBeNull();
   await oeffne("KI-News");
   expect(screen.getByRole("heading", { level: 2, name: "KI-News" }));
@@ -280,8 +297,15 @@ test("Kacheln einer Gruppe stehen in einem Reiter, auch wenn sie getrennt einges
   await oeffne("Sport");
 
   const bereich = await screen.findByRole("region", { name: "Sport" });
-  expect(within(bereich).getByRole("heading", { name: "bl" })).toBeDefined();
-  expect(within(bereich).getByRole("heading", { name: "pl" })).toBeDefined();
+  const wettbewerbe = within(bereich).getByRole("navigation", {
+    name: "Wettbewerbe",
+  });
+  expect(
+    within(wettbewerbe).getByRole("button", { name: /^bl/ }),
+  ).toBeDefined();
+  expect(
+    within(wettbewerbe).getByRole("button", { name: /^pl/ }),
+  ).toBeDefined();
   expect(
     fehlerLog.mock.calls.some((aufruf) => String(aufruf[0]).includes("key")),
   ).toBe(false);
@@ -639,4 +663,64 @@ test("die Reiter stehen im Kopf der Seite", async () => {
   expect(
     within(kopf).getByRole("navigation", { name: "Bereiche" }),
   ).toBeDefined();
+});
+
+const SPORT_ZWEI: DashboardAntwort = {
+  zeit: ZEIT,
+  kacheln: [
+    BUNDESLIGA_LIVE,
+    {
+      id: "premier-league",
+      titel: "Premier League",
+      aussehen: { farbe: "#B061D1", kuerzel: "PL" },
+      gruppe: "Sport",
+      status: "fehler",
+    },
+    ...OK.kacheln,
+  ],
+};
+
+test("Sport am Mac: Liste und Detail nebeneinander, Live zuerst, Klick wechselt den Wettbewerb", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(ZEIT) });
+  vi.mocked(holeDashboard).mockResolvedValue(SPORT_ZWEI);
+  render(<Page />);
+  await oeffne("Sport");
+
+  const liste = await screen.findByRole("navigation", { name: "Wettbewerbe" });
+  const bl = within(liste).getByRole("button", { name: /Bundesliga/ });
+  expect(bl.getAttribute("aria-current")).toBe("true");
+  expect(bl.textContent).toContain("Bayern 1:0 Union · 35'");
+  expect(
+    within(liste).getByRole("button", { name: /Premier League/ }).textContent,
+  ).toContain("gerade nicht erreichbar");
+  expect(screen.getByRole("heading", { name: "Bundesliga" })).toBeDefined();
+
+  fireEvent.click(
+    within(liste).getByRole("button", { name: /Premier League/ }),
+  );
+  expect(screen.getByRole("heading", { name: "Premier League" })).toBeDefined();
+  expect(screen.queryByRole("heading", { name: "Bundesliga" })).toBeNull();
+  expect(screen.getByText("Neuer Versuch in 1 Minute.")).toBeDefined();
+
+  await oeffne("Heute");
+  await oeffne("Sport");
+  expect(screen.getByRole("heading", { name: "Premier League" })).toBeDefined();
+  expect(holeDashboard).toHaveBeenCalledTimes(1);
+});
+
+test("Sport am iPhone: erst die Liste, ein Tipp öffnet das Detail, „‹ Sport“ führt zurück", async () => {
+  fenster(false);
+  vi.mocked(holeDashboard).mockResolvedValue(SPORT_ZWEI);
+  render(<Page />);
+  await oeffne("Sport");
+
+  const liste = await screen.findByRole("navigation", { name: "Wettbewerbe" });
+  expect(screen.queryByRole("heading", { name: "Bundesliga" })).toBeNull();
+  fireEvent.click(within(liste).getByRole("button", { name: /Bundesliga/ }));
+  expect(screen.getByRole("heading", { name: "Bundesliga" })).toBeDefined();
+  expect(screen.queryByRole("navigation", { name: "Wettbewerbe" })).toBeNull();
+
+  fireEvent.click(screen.getByRole("button", { name: "‹ Sport" }));
+  expect(screen.getByRole("navigation", { name: "Wettbewerbe" })).toBeDefined();
+  expect(screen.queryByRole("heading", { name: "Bundesliga" })).toBeNull();
 });

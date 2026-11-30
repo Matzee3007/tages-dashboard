@@ -13,6 +13,7 @@ import { NflAnsicht } from "@/lib/kacheln/nfl/ansicht";
 import { Formel1Ansicht } from "@/lib/kacheln/formel-1/ansicht";
 import { HEUTE, reiterListe, reiterVon } from "@/lib/kacheln/reiter";
 import { ReiterLeiste } from "@/lib/kacheln/reiter-leiste";
+import { Sport } from "@/lib/kacheln/sport";
 import { neuerStand } from "@/lib/kacheln/stand";
 import { abzeichen, uebersicht } from "@/lib/kacheln/uebersicht";
 import type { KachelAnzeige, KachelDaten } from "@/lib/kacheln/typen";
@@ -64,9 +65,17 @@ export function Dashboard() {
   const [aktiv, setAktiv] = useState(HEUTE);
   // Ein Tipp in „Heute“ führt zur Kachel: Der Reiter wechselt, nach dem Rendern scrollt die Seite zu ihr.
   const [ziel, setZiel] = useState<{ kachelId?: string }>({});
+  // Gewählter Wettbewerb im Reiter Sport und ob am iPhone sein Detail offen ist (ADR 0015). Bleibt beim Reiterwechsel erhalten.
+  const [sportWahl, setSportWahl] = useState<{
+    id: string | null;
+    offen: boolean;
+  }>({ id: null, offen: false });
   const waehle = useCallback((reiter: string, kachelId?: string) => {
     setAktiv(reiter);
     setZiel({ kachelId });
+    setSportWahl((bisher) =>
+      kachelId ? { id: kachelId, offen: true } : { ...bisher, offen: false },
+    );
   }, []);
   useEffect(() => {
     if (ziel.kachelId) document.getElementById(ziel.kachelId)?.scrollIntoView();
@@ -151,7 +160,7 @@ export function Dashboard() {
         )}
         {gruppiere(kacheln.filter((kachel) => reiterVon(kachel) === aktiv)).map(
           ({ gruppe, kacheln: imBlock }) => {
-            const liste = imBlock.map((kachel) => (
+            const kachelMitInhalt = (kachel: KachelAnzeige) => (
               <Kachel
                 key={kachel.id}
                 kachel={kachel}
@@ -167,18 +176,20 @@ export function Dashboard() {
                   />
                 )}
               </Kachel>
-            ));
-            if (gruppe === null) return liste;
+            );
+            if (gruppe === null) return imBlock.map(kachelMitInhalt);
             return (
-              <section
+              <Sport
                 key={`gruppe-${imBlock[0].id}`}
-                aria-label={gruppe}
-                className="@container flex flex-col gap-3.5"
-              >
-                <div className="grid items-start gap-4 @[900px]:grid-cols-3">
-                  {liste}
-                </div>
-              </section>
+                name={gruppe}
+                kacheln={imBlock}
+                gewaehlt={sportWahl.id}
+                offen={sportWahl.offen}
+                waehle={(id) => setSportWahl({ id, offen: true })}
+                zurueck={() => setSportWahl((w) => ({ ...w, offen: false }))}
+                jetzt={jetzt}
+                detail={kachelMitInhalt}
+              />
             );
           },
         )}
