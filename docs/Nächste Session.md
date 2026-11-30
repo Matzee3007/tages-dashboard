@@ -1,18 +1,18 @@
 ---
 titel: Nächste Session
 status: aktiv
-erstellt: 2026-11-27
+erstellt: 2026-11-30
 tags: [session, übergabe]
 ---
 
 # Nächste Session
 
-Stand vom 2026-11-27. Gehört zu [[projects/tages-dashboard/docs/Projektvision|Projektvision]], letztes Journal:
+Stand vom 2026-11-30. Gehört zu [[projects/tages-dashboard/docs/Projektvision|Projektvision]], letztes Journal:
 [[projects/tages-dashboard/docs/journal/Lernjournal Phase 3 - Reiter, NFL und Formel 1|Lernjournal Phase 3 - Reiter, NFL und Formel 1]].
 
 ## Stand bei Sessionende
 
-- **Branch:** `main` (nach dem Merge von PR #102, Journal und Übergabe)
+- **Branch:** `main` (nach dem Merge von PR #104, Abnahme Aussehen H3 und Übergabe)
 - **Offene PRs:** keine
 - **Nicht committet:** nichts
 - **Supabase:** gehostet, kein lokaler Container (so gewollt)
@@ -49,11 +49,14 @@ Stand vom 2026-11-27. Gehört zu [[projects/tages-dashboard/docs/Projektvision|P
   - Ort: Dashboard in Production, So 29.11. ab 19:00 (Woche 12).
   - Erwartet: laufende Partie mit „Q2 3:41“ o. Ä., Scoring-Plays bei laufenden Partien und den Seahawks unter dem richtigen Team, in „Heute“
     unter „Jetzt live“. Ergebnis im [[projects/tages-dashboard/docs/plaene/2026-11-25-nfl|Plan NFL]] bei Aufgabe 7 nachtragen.
-- [ ] **Mac-App neu bauen**, damit sie beim Start den Grundton `#0F1318` zeigt (blockiert: nichts)
+- [ ] **Mac-App neu bauen**, damit sie das Aussehen H3 und beim Start den neuen Grundton `#0C0E12` zeigt (blockiert: nichts)
   - Befehl im eigenen Terminal: `npm run tauri -- build`
   - Erwartet: Beim Öffnen der App blitzt kein anderer Farbton mehr auf.
 
 ## Womit es weitergeht
+
+Seit 2026-11-30 hat das Dashboard das **Aussehen H3** (ADR 0015, PR #103): Neue Kacheln entstehen in diesem Stil, Sport-Kacheln brauchen
+eine Kurzzeile.
 
 **Phase 4 – Schritte** beginnt (Roadmap in der [[projects/tages-dashboard/docs/Projektvision|Projektvision]]): iPhone-Kurzbefehl schickt
 die Schritte aus Apple Health an die App, Kachel mit Tageswert, Tagesziel und Verlauf.
