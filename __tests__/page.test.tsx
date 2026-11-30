@@ -524,17 +524,25 @@ test("Mein Team zeigt Name, nächste Partie mit Anstoß und Chips je Wettbewerb 
   });
   render(<Page />);
 
-  const meinTeam = await screen.findByRole("region", { name: "Mein Team" });
-  expect(within(meinTeam).getByText("Bayern", { selector: "p" })).toBeDefined();
-  const cl = within(meinTeam).getByTestId("partie-cl-naechste");
-  expect(within(cl).getByTestId("feld").textContent).toBe("21:00");
-  expect(within(meinTeam).getByTestId("partie-bl-live")).toBeDefined();
+  // Aussehen H3: die nächste Partie unter „Später und demnächst“, Plätze je Wettbewerb unter „Mein Team“.
+  const demnaechst = await screen.findByRole("region", {
+    name: "Später und demnächst",
+  });
+  const cl = within(demnaechst).getByRole("button", {
+    name: /Bayern – Arsenal/,
+  });
+  expect(cl.textContent).toContain("Champions League");
+  expect(cl.textContent).toContain("21:00");
+  expect(cl.textContent).toContain("Mi 25. November");
+  const live = screen.getByRole("region", { name: "Jetzt live" });
+  expect(within(live).getByTestId("partie-bl-live")).toBeDefined();
+  const meinTeam = screen.getByRole("region", { name: "Mein Team" });
   expect(within(meinTeam).getAllByText("Platz 1 · 31 Pkt")).toHaveLength(2);
-  expect(within(meinTeam).getAllByText("BL").length).toBeGreaterThan(0);
-  expect(within(meinTeam).getAllByText("CL").length).toBeGreaterThan(0);
+  expect(within(meinTeam).getByText("Bundesliga")).toBeDefined();
+  expect(within(meinTeam).getByText("Champions League")).toBeDefined();
 });
 
-test("Neu in den KI-News zeigt die neueste groß und höchstens 6 weitere", async () => {
+test("Neu in den KI-News zeigt die neueste groß und höchstens 3 weitere", async () => {
   vi.useFakeTimers({ toFake: ["Date"], now: new Date(ZEIT) });
   const meldungen = Array.from({ length: 9 }, (_, i) => ({
     titel: `Meldung ${i + 1}`,
@@ -569,8 +577,8 @@ test("Neu in den KI-News zeigt die neueste groß und höchstens 6 weitere", asyn
 
   const neu = await screen.findByRole("region", { name: "Neu in den KI-News" });
   expect(within(neu).getByRole("heading", { name: "Meldung 1" })).toBeDefined();
-  expect(within(neu).getAllByRole("link")).toHaveLength(7);
-  expect(within(neu).queryByRole("link", { name: /Meldung 8/ })).toBeNull();
+  expect(within(neu).getAllByRole("link")).toHaveLength(4);
+  expect(within(neu).queryByRole("link", { name: /Meldung 5/ })).toBeNull();
 });
 
 test("ohne neue Meldung führt der Knopf trotzdem in den Reiter KI-News", async () => {
@@ -648,11 +656,10 @@ test("Heute zeigt eine laufende Session der Formel 1 unter Jetzt live", async ()
 
   const live = await screen.findByRole("region", { name: "Jetzt live" });
   expect(within(live).getByRole("button", { name: /Formel 1/ })).toBeDefined();
+  expect(within(live).getByText("Rennen läuft")).toBeDefined();
+  expect(within(live).getByText("Großer Preis von Katar")).toBeDefined();
   expect(
-    within(live).getByText("Rennen läuft · Großer Preis von Katar"),
-  ).toBeDefined();
-  expect(
-    within(live).getByRole("button", { name: /Alles im Reiter Sport/ }),
+    screen.getByRole("button", { name: /Alles im Reiter Sport/ }),
   ).toBeDefined();
 });
 

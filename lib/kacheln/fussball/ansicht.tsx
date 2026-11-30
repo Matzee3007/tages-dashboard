@@ -12,17 +12,24 @@ import { datum, tageText, uhrzeit } from "@/lib/zeit";
 export const MEIN_TEAM_GRUND = "bg-akzent/10";
 
 // Direkt von ESPN, ohne next/image (Projektvision: Logos lädt der Browser beim Anbieter). Fehlt das Bild, bleibt der Platz.
-export function Logo({ url }: { url: string | null }) {
-  if (!url) return <span aria-hidden className="size-5 shrink-0" />;
+export function Logo({
+  url,
+  gross = false,
+}: {
+  url: string | null;
+  gross?: boolean;
+}) {
+  const groesse = gross ? "size-10" : "size-5";
+  if (!url) return <span aria-hidden className={`${groesse} shrink-0`} />;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={url}
       alt=""
-      width={20}
-      height={20}
+      width={gross ? 40 : 20}
+      height={gross ? 40 : 20}
       loading="lazy"
-      className="size-5 shrink-0 object-contain"
+      className={`${groesse} shrink-0 object-contain`}
       onError={(ereignis) => {
         ereignis.currentTarget.style.visibility = "hidden";
       }}
