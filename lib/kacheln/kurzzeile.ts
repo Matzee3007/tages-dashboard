@@ -64,7 +64,10 @@ function formel1Zeile(daten: Formel1Daten): Kurzzeile {
 
 export function kurzzeile(kachel: KachelAnzeige): Kurzzeile | null {
   const { daten } = kachel;
-  if (!daten) return { text: "gerade nicht erreichbar", live: false };
+  // Auch mit alten Daten: Der letzte Abruf schlug fehl, eine alte Live-Zeile wäre falsch (Review von PR #103).
+  if (!daten || kachel.fehler) {
+    return { text: "gerade nicht erreichbar", live: false };
+  }
   switch (daten.art) {
     case "fussball":
     case "nfl":

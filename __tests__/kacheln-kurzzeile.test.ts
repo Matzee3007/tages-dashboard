@@ -236,3 +236,24 @@ test("Startwahl: Live zuerst, dann die nächste Partie von Mein Team, sonst der 
     "x",
   );
 });
+
+test("eine Kachel im Fehler mit alten Daten ist gerade nicht erreichbar, nicht live, und nicht die Startwahl", () => {
+  const alt: KachelAnzeige = {
+    ...fussball("bundesliga", [
+      partie(
+        "a",
+        "laeuft",
+        "2026-11-29T16:30:00Z",
+        ["132", "Bayern"],
+        ["9", "Paderborn"],
+        "11'",
+      ),
+    ]),
+    fehler: true,
+  };
+  expect(kurzzeile(alt)).toEqual({
+    text: "gerade nicht erreichbar",
+    live: false,
+  });
+  expect(startWettbewerb([alt, f1("laeuft")], JETZT)).toBe("formel-1");
+});
