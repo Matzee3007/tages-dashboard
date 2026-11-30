@@ -14,7 +14,7 @@ export function ReiterLeiste({
   return (
     <nav
       aria-label="Bereiche"
-      className="fixed inset-x-0 bottom-0 z-10 flex border-t border-rand bg-grund/95 px-1.5 pt-1.5 pb-[max(6px,env(safe-area-inset-bottom))] backdrop-blur min-[600px]:static min-[600px]:self-start min-[600px]:gap-1 min-[600px]:rounded-[14px] min-[600px]:border-0 min-[600px]:bg-karte min-[600px]:p-1 min-[600px]:backdrop-blur-none"
+      className="fixed inset-x-0 bottom-0 z-10 flex border-t border-rand bg-grund/95 px-1.5 pt-1.5 pb-[max(6px,env(safe-area-inset-bottom))] backdrop-blur min-[600px]:static min-[600px]:mx-auto min-[600px]:gap-0.5 min-[600px]:self-center min-[600px]:rounded-[12px] min-[600px]:border min-[600px]:border-rand min-[600px]:bg-karte min-[600px]:p-[3px]"
     >
       {reiter.map((name) => {
         const an = name === aktiv;
@@ -25,8 +25,8 @@ export function ReiterLeiste({
             type="button"
             onClick={() => waehle(name)}
             aria-current={an ? "page" : undefined}
-            className={`flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-4 text-[14.5px] font-semibold min-[600px]:flex-none ${
-              an ? "bg-flaeche text-text" : "text-gedaempft hover:text-text"
+            className={`flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[9px] px-[18px] text-[14px] font-semibold min-[600px]:min-h-9 min-[600px]:flex-none ${
+              an ? "bg-knopf text-text" : "text-gedaempft hover:text-text"
             }`}
           >
             {name}

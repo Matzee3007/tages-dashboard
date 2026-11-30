@@ -13,6 +13,8 @@ export type TeamKurz = {
   name: string;
   logo: string | null;
   partie: Partie | null;
+  // Die letzte beendete Partie, für „Zuletzt“ in „Heute“ (ADR 0015, Nachtrag).
+  letzte: Partie | null;
   platz: Platz | null;
 };
 
@@ -24,6 +26,20 @@ export function fussballKurz(daten: FussballDaten): FussballKurz {
     live: daten.partien.filter((partie) => partie.status === "laeuft"),
     meinTeam: daten.meinTeam.map((id) => teamKurz(daten, id)),
   };
+}
+
+// Die zuletzt beendete Partie eines Teams. Gilt auch für die NFL.
+export function letztePartie(partien: Partie[], id: string): Partie | null {
+  return (
+    partien
+      .filter(
+        (partie) =>
+          partie.status === "vorbei" &&
+          (partie.heim.id === id || partie.gast.id === id),
+      )
+      .sort((a, b) => Date.parse(a.anstoss) - Date.parse(b.anstoss))
+      .at(-1) ?? null
+  );
 }
 
 function teamKurz(daten: FussballDaten, id: string): TeamKurz {
@@ -41,6 +57,7 @@ function teamKurz(daten: FussballDaten, id: string): TeamKurz {
     name: stand?.name ?? zeile?.name ?? id,
     logo: stand?.logo ?? zeile?.logo ?? null,
     partie,
+    letzte: letztePartie(daten.partien, id),
     platz: zeile
       ? {
           text: `Platz ${zeile.platz} · ${zeile.punkte} Pkt`,

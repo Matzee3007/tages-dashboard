@@ -46,6 +46,12 @@ Variante D aus dem Mock `assets/mocks/2026-11-23-struktur.html`:
 - Ein Reiter hat keine eigene Adresse. Ein Lesezeichen auf „Sport“ ist nicht möglich.
 - Die Grundform der Seite (`app/dashboard.tsx`) ändert sich. Formel 1 (Phase 3, Schritt 4) baut danach auf den Reitern auf.
 
+## Nachtrag 2026-11-30: in Teilen abgelöst durch ADR 0015
+
+Aufbau von „Heute“ und des Reiters Sport legt seit 2026-11-30
+[[projects/tages-dashboard/docs/adr/0015-aussehen-h3|ADR 0015]] fest (Aussehen H3, Sport als Liste mit Detail). Die Reiter selbst und
+die Kurzfassung je Kachel-Art gelten weiter.
+
 ## Nachtrag 2026-11-27: Sessions der Formel 1 in „Jetzt live“
 
 „Jetzt live“ zeigt neben laufenden Partien auch laufende Sessions der Formel 1 („Rennen läuft · Großer Preis von Katar“), ohne

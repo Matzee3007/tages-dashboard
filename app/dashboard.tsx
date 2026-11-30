@@ -13,6 +13,7 @@ import { NflAnsicht } from "@/lib/kacheln/nfl/ansicht";
 import { Formel1Ansicht } from "@/lib/kacheln/formel-1/ansicht";
 import { HEUTE, reiterListe, reiterVon } from "@/lib/kacheln/reiter";
 import { ReiterLeiste } from "@/lib/kacheln/reiter-leiste";
+import { Sport } from "@/lib/kacheln/sport";
 import { neuerStand } from "@/lib/kacheln/stand";
 import { abzeichen, uebersicht } from "@/lib/kacheln/uebersicht";
 import type { KachelAnzeige, KachelDaten } from "@/lib/kacheln/typen";
@@ -34,14 +35,23 @@ function Datum({ zeit }: { zeit: string | null }) {
 }
 
 // ebene: die der Abschnitte, eine unter dem Kacheltitel.
-function KachelInhalt({ daten, ebene }: { daten: KachelDaten; ebene: 3 | 4 }) {
+// jetzt: dieselbe Uhr wie Liste, Startwahl und „Heute“ (Review von PR #103).
+function KachelInhalt({
+  daten,
+  ebene,
+  jetzt,
+}: {
+  daten: KachelDaten;
+  ebene: 3 | 4;
+  jetzt: Date;
+}) {
   switch (daten.art) {
     case "ki-news":
       return <KiNewsAnsicht daten={daten} />;
     case "fussball":
-      return <FussballAnsicht daten={daten} ebene={ebene} />;
+      return <FussballAnsicht daten={daten} ebene={ebene} jetzt={jetzt} />;
     case "nfl":
-      return <NflAnsicht daten={daten} ebene={ebene} />;
+      return <NflAnsicht daten={daten} ebene={ebene} jetzt={jetzt} />;
     case "formel-1":
       return <Formel1Ansicht daten={daten} ebene={ebene} />;
     // Eine seit dem letzten Deploy offene Seite kennt eine neue Kachel-Art noch nicht.
@@ -64,10 +74,27 @@ export function Dashboard() {
   const [aktiv, setAktiv] = useState(HEUTE);
   // Ein Tipp in „Heute“ führt zur Kachel: Der Reiter wechselt, nach dem Rendern scrollt die Seite zu ihr.
   const [ziel, setZiel] = useState<{ kachelId?: string }>({});
-  const waehle = useCallback((reiter: string, kachelId?: string) => {
-    setAktiv(reiter);
-    setZiel({ kachelId });
-  }, []);
+  // Gewählter Wettbewerb im Reiter Sport und ob am iPhone sein Detail offen ist (ADR 0015). Bleibt beim Reiterwechsel erhalten.
+  const [sportWahl, setSportWahl] = useState<{
+    id: string | null;
+    offen: boolean;
+  }>({ id: null, offen: false });
+  const waehle = useCallback(
+    (reiter: string, kachelId?: string) => {
+      setAktiv(reiter);
+      setZiel({ kachelId });
+      // Nur Kacheln einer Gruppe stehen im Reiter Sport, sonst ginge die Wahl dort verloren (Review von PR #103).
+      const inGruppe = kacheln.some(
+        (kachel) => kachel.id === kachelId && kachel.gruppe,
+      );
+      setSportWahl((bisher) =>
+        inGruppe && kachelId
+          ? { id: kachelId, offen: true }
+          : { ...bisher, offen: false },
+      );
+    },
+    [kacheln],
+  );
   useEffect(() => {
     if (ziel.kachelId) document.getElementById(ziel.kachelId)?.scrollIntoView();
     else document.documentElement.scrollTop = 0;
@@ -111,13 +138,19 @@ export function Dashboard() {
 
   return (
     <div className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-9 px-3.5 pt-[22px] pb-[calc(6rem+env(safe-area-inset-bottom))] min-[600px]:gap-11 min-[600px]:px-7 min-[600px]:pt-[30px] min-[600px]:pb-12">
-      <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2.5">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
         <h1
           aria-label={zeit ? datum(zeit) : "Heute"}
           className="text-[30px] leading-[1.05] font-[780] tracking-[-0.025em] min-[600px]:text-[34px]"
         >
           <Datum zeit={zeit} />
         </h1>
+        <ReiterLeiste
+          reiter={reiterListe(kacheln)}
+          aktiv={aktiv}
+          waehle={waehle}
+          abzeichen={abzeichen(stand)}
+        />
         <div className="flex items-center gap-3 text-[13.5px] text-gedaempft">
           {zeit && <span>Aktualisiert {uhrzeit(zeit)}</span>}
           <form action={abmelden}>
@@ -130,13 +163,6 @@ export function Dashboard() {
           </form>
         </div>
       </header>
-
-      <ReiterLeiste
-        reiter={reiterListe(kacheln)}
-        aktiv={aktiv}
-        waehle={waehle}
-        abzeichen={abzeichen(stand)}
-      />
 
       <main className="flex flex-col gap-9 min-[600px]:gap-11">
         {!geladen && <p className="text-gedaempft">Lädt …</p>}
@@ -152,7 +178,7 @@ export function Dashboard() {
         )}
         {gruppiere(kacheln.filter((kachel) => reiterVon(kachel) === aktiv)).map(
           ({ gruppe, kacheln: imBlock }) => {
-            const liste = imBlock.map((kachel) => (
+            const kachelMitInhalt = (kachel: KachelAnzeige) => (
               <Kachel
                 key={kachel.id}
                 kachel={kachel}
@@ -165,21 +191,28 @@ export function Dashboard() {
                   <KachelInhalt
                     daten={kachel.daten}
                     ebene={kachel.gruppe ? 4 : 3}
+                    jetzt={jetzt}
                   />
                 )}
               </Kachel>
-            ));
-            if (gruppe === null) return liste;
+            );
+            if (gruppe === null) return imBlock.map(kachelMitInhalt);
             return (
-              <section
+              <Sport
                 key={`gruppe-${imBlock[0].id}`}
-                aria-label={gruppe}
-                className="@container flex flex-col gap-3.5"
-              >
-                <div className="grid items-start gap-4 @[900px]:grid-cols-3">
-                  {liste}
-                </div>
-              </section>
+                name={gruppe}
+                kacheln={imBlock}
+                gewaehlt={sportWahl.id}
+                offen={sportWahl.offen}
+                waehle={(id, oeffnen) => {
+                  setSportWahl({ id, offen: oeffnen });
+                  // Am iPhone beginnt das Detail oben, nicht an der Stelle der Liste.
+                  if (oeffnen) document.documentElement.scrollTop = 0;
+                }}
+                zurueck={() => setSportWahl((w) => ({ ...w, offen: false }))}
+                jetzt={jetzt}
+                detail={kachelMitInhalt}
+              />
             );
           },
         )}

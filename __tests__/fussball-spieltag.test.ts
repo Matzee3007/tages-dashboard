@@ -4,7 +4,9 @@ import type { Partie, TabellenZeile } from "@/lib/kacheln/fussball/typen";
 import {
   sortierePartien,
   tabellenAusschnitt,
+  kurzerAusschnitt,
   spieltagTitel,
+  tagDerAuswahl,
   waehleSpieltag,
 } from "@/lib/kacheln/fussball/spieltag";
 
@@ -195,4 +197,80 @@ test("Ausschnitt um Mein Team", () => {
     18,
   ]);
   expect(plaetze(tabellenAusschnitt(TABELLE, []))).toEqual([1, 2, 3, 4, 5]);
+});
+
+test("tagDerAuswahl: heute, sonst der nächste Tag mit Partien, sonst der letzte", () => {
+  const p = (anstoss: string) => ({
+    id: anstoss,
+    anstoss,
+    status: "vorher" as const,
+    minute: null,
+    heim: { id: "1", name: "A", logo: null, tore: null },
+    gast: { id: "2", name: "B", logo: null, tore: null },
+    tore: [],
+  });
+  const partien = [
+    p("2026-11-27T19:30:00Z"),
+    p("2026-11-28T14:30:00Z"),
+    p("2026-11-29T16:30:00Z"),
+  ];
+  expect(tagDerAuswahl(partien, new Date("2026-11-28T10:00:00Z"))).toBe(
+    "2026-11-28",
+  );
+  expect(tagDerAuswahl(partien, new Date("2026-11-25T10:00:00Z"))).toBe(
+    "2026-11-27",
+  );
+  expect(tagDerAuswahl(partien, new Date("2026-12-02T10:00:00Z"))).toBe(
+    "2026-11-29",
+  );
+  expect(tagDerAuswahl([], new Date("2026-12-02T10:00:00Z"))).toBeNull();
+});
+
+test("kurzerAusschnitt: 4 Zeilen, Mein Team immer dabei", () => {
+  const z = (platz: number) => ({ platz, id: `t${platz}` });
+  const vorne = [z(1), z(2), z(3), z(4), z(5)];
+  expect(kurzerAusschnitt(vorne, ["t2"])).toEqual([z(1), z(2), z(3), z(4)]);
+  // Mein Team auf Platz 10: Platz 1, Lücke, dann Mein Team mit je einem Nachbarn.
+  const hinten = [z(1), null, z(8), z(9), z(10), z(11), z(12)];
+  expect(kurzerAusschnitt(hinten, ["t10"])).toEqual([
+    z(1),
+    null,
+    z(9),
+    z(10),
+    z(11),
+  ]);
+  expect(kurzerAusschnitt(hinten, [])).toEqual([z(1), null, z(8), z(9)]);
+});
+
+test("kurzerAusschnitt: zwei Teams unter Mein Team, beide mit Nachbarn", () => {
+  const z = (platz: number) => ({ platz, id: `t${platz}` });
+  const liste = Array.from({ length: 20 }, (_, i) => z(i + 1));
+  expect(kurzerAusschnitt(liste, ["t2", "t15"])).toEqual([
+    z(1),
+    z(2),
+    z(3),
+    null,
+    z(14),
+    z(15),
+    z(16),
+  ]);
+});
+
+test("tagDerAuswahl: ein Spiel, das über Mitternacht noch läuft, zeigt seinen Tag", () => {
+  const p = (anstoss: string, status: "vorher" | "laeuft") => ({
+    id: anstoss,
+    anstoss,
+    status,
+    minute: null,
+    heim: { id: "1", name: "A", logo: null, tore: null },
+    gast: { id: "2", name: "B", logo: null, tore: null },
+    tore: [],
+  });
+  const partien = [
+    p("2026-11-24T20:00:00Z", "laeuft"),
+    p("2026-11-25T17:45:00Z", "vorher"),
+  ];
+  expect(tagDerAuswahl(partien, new Date("2026-11-24T23:10:00Z"))).toBe(
+    "2026-11-24",
+  );
 });

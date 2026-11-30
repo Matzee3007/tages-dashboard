@@ -1,27 +1,41 @@
 @import "tailwindcss";
 
 /* Design-Token: Farben und Schriften nur hier ändern. Das Dashboard ist immer dunkel.
-   Variante G „Spielfeld + Zeitung“ (Mock vom 2026-11-17): Karten auf dunklem Grund, Farbe der Quellen als Akzent. */
+   Aussehen H3 (ADR 0015, Mock vom 2026-11-27): dunkler Grund mit Lichtschein, durchscheinende Flächen, Orange für Live, Mein Team
+   und „neu“. karte ist die Fläche einer Kachel, flaeche die stärkere Fläche darin. */
 @theme inline {
-  --color-grund: #0f1318;
-  --color-karte: #1a1f27;
-  --color-flaeche: #222831;
-  --color-rand: #2a313b;
-  --color-grenze: #4a5260;
-  --color-rand-stark: #434956;
-  --color-knopf: #2a313b;
-  --color-text: #e8ebf0;
-  --color-gedaempft: #939caa;
-  --color-lesetext: #c9d0da;
-  --color-rauch: #6c7583;
+  --color-grund: #0c0e12;
+  --color-karte: rgba(255, 255, 255, 0.055);
+  --color-flaeche: rgba(255, 255, 255, 0.09);
+  --color-rand: rgba(255, 255, 255, 0.07);
+  --color-grenze: rgba(255, 255, 255, 0.22);
+  --color-rand-stark: rgba(255, 255, 255, 0.14);
+  --color-knopf: rgba(255, 255, 255, 0.12);
+  --color-text: #f1f2f4;
+  --color-gedaempft: #959aa4;
+  --color-lesetext: #c9ced6;
+  --color-rauch: #676c75;
   --color-akzent: #ff8a3d;
   --color-info: #86abf5;
   --color-fehler: #f59a90;
   --font-sans: var(--font-commissioner);
 }
 
+/* Zwei Lichtscheine wie im Mock H3: blau oben links, schwach orange oben rechts. Fest, damit sie beim Scrollen stehen bleiben. */
 body {
-  background: var(--color-grund);
+  background:
+    radial-gradient(
+      90% 55% at 20% -10%,
+      rgba(80, 110, 200, 0.32),
+      transparent 65%
+    ),
+    radial-gradient(
+      60% 40% at 95% 0%,
+      rgba(255, 138, 61, 0.12),
+      transparent 70%
+    ),
+    var(--color-grund);
+  background-attachment: fixed;
   color: var(--color-text);
   font-family: var(--font-sans);
   font-weight: 380;

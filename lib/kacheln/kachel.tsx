@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Aussehen } from "@/lib/einstellungen";
+import { FLAECHE } from "@/lib/kacheln/flaeche";
 import type { KachelAnzeige } from "@/lib/kacheln/typen";
 import { standText } from "@/lib/zeit";
 
@@ -106,31 +107,28 @@ export function Kachel({
     );
   }
 
-  // In einer Gruppe ist die Kachel eine Karte unter der Überschrift der Gruppe (Mock G).
+  // In einer Gruppe ist die Kachel das Detail im Reiter (ADR 0015, Mock `.detailkopf`): großer Kopf, darunter bringt der
+  // Inhalt eigene Flächen mit.
   return (
     <section
       id={kachel.id}
       aria-label={kachel.titel}
       style={farbVariablen(kachel.aussehen)}
-      className="flex min-w-0 scroll-mt-4 flex-col overflow-hidden rounded-2xl bg-karte"
+      className="@container flex min-w-0 scroll-mt-4 flex-col gap-4"
     >
-      <div className="flex items-center gap-3 py-3 pr-1 pl-3.5">
+      <div className="mx-1 mt-1 flex items-center gap-3.5">
         <span
           aria-hidden
-          className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-(--marke) text-[12.5px] font-[800] tracking-[-0.01em] text-white"
+          className="grid size-10 shrink-0 place-items-center rounded-[12px] bg-(--marke) text-[13px] font-[800] tracking-[-0.01em] text-white"
         >
           {kachel.aussehen.kuerzel}
         </span>
-        <h3 className="min-w-0 flex-1 text-[16.5px] leading-[1.2] font-[740] tracking-[-0.01em]">
+        <h3 className="min-w-0 flex-1 text-[28px] leading-[1.05] font-[750] tracking-[-0.022em] min-[600px]:text-[30px]">
           {kachel.titel}
         </h3>
         {kopfRechts}
       </div>
-      {fehler && (
-        <div className="mx-3.5 mb-3.5 rounded-xl bg-flaeche p-3.5">
-          {fehler}
-        </div>
-      )}
+      {fehler && <div className={`${FLAECHE} p-[18px]`}>{fehler}</div>}
       {children}
     </section>
   );

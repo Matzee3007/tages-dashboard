@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { FLAECHE } from "@/lib/kacheln/flaeche";
 import { farbVariablen } from "@/lib/kacheln/kachel";
 import type { AbsenderStand } from "@/lib/kacheln/ki-news/laden";
 import type { Meldung } from "@/lib/kacheln/ki-news/feed";
@@ -17,7 +18,7 @@ const TITEL: Record<Rolle, string> = {
 };
 
 // Titel, darunter „Neu“ und das Alter (Mock G).
-export function MeldungsLink({
+function MeldungsLink({
   meldung,
   jetzt,
   rolle,
@@ -128,7 +129,8 @@ function ZeileMitZusammenfassung({
   );
 }
 
-// Mock G: eine Karte je Absender, der neueste ist groß (zwei Spalten breit, Schlagzeile groß, weitere Meldungen daneben).
+// Aussehen H3 (ADR 0015): eine ruhige Fläche je Absender, Name klein in Großbuchstaben mit Farbpunkt, der neueste ist groß
+// (ganze Breite, Schlagzeile groß, weitere Meldungen daneben).
 function AbsenderKarte({
   absender,
   gross,
@@ -142,16 +144,14 @@ function AbsenderKarte({
       aria-label={absender.name}
       data-gross={gross || undefined}
       style={farbVariablen(absender.aussehen)}
-      className={`flex min-w-0 flex-col rounded-2xl bg-karte ${
-        gross
-          ? "px-4 pt-3.5 pb-1.5 @[600px]:px-[22px] @[600px]:pt-5 @[600px]:pb-2.5 @[640px]:col-span-full @[900px]:col-span-2"
-          : "px-4 pt-3.5 pb-1.5 @[600px]:px-[18px] @[600px]:pt-4 @[600px]:pb-2"
+      className={`${FLAECHE} flex flex-col px-[18px] pt-3.5 pb-1.5 ${
+        gross ? "@[640px]:col-span-full @[600px]:px-[22px] @[600px]:pt-5" : ""
       }`}
     >
-      <h3 className="flex items-center gap-2 text-[15px] font-[780] tracking-[-0.012em] text-(--farbe)">
+      <h3 className="flex items-center gap-2 text-[11.5px] font-bold tracking-[.08em] text-gedaempft uppercase">
         <span
           aria-hidden
-          className="size-2.5 shrink-0 rounded-[3px] bg-(--marke)"
+          className="size-2 shrink-0 rounded-[2px] bg-(--marke)"
         />
         {absender.name}
       </h3>
@@ -188,8 +188,8 @@ function AbsenderKarte({
 
 function RuhigeZeile({ absender }: { absender: AbsenderStand }) {
   return (
-    <div className="col-span-full flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-2xl border border-dashed border-rand px-[18px] py-3.5 text-sm text-gedaempft">
-      <span className="text-[15px] font-[780]">{absender.name}</span>
+    <div className="col-span-full flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-[20px] border border-rand px-[18px] py-3 text-sm text-gedaempft">
+      <span className="text-[14px] font-[650]">{absender.name}</span>
       {!absender.erreichbar ? (
         <span className="text-fehler">nicht erreichbar</span>
       ) : absender.letzteMeldung ? (
@@ -209,7 +209,7 @@ export function KiNewsAnsicht({ daten }: { daten: KiNewsDaten }) {
   return (
     // Container ist das umschließende Element: Eine Container-Abfrage prüft nur Vorfahren, nie das Element selbst.
     <div className="@container">
-      <div className="grid items-start gap-4 @[640px]:grid-cols-2 @[900px]:grid-cols-3">
+      <div className="grid items-start gap-[22px] @[640px]:grid-cols-2">
         {aktiv.map((absender, index) => (
           <AbsenderKarte
             key={absender.name}

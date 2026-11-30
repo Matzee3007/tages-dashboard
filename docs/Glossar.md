@@ -60,6 +60,11 @@ Formel 1 selbst zählt.
 Der Platz eines NFL-Teams in seiner Conference (1–16) für die Playoffs. Seeds 1–4 sind die Division-Sieger, 5–7 die Wildcards.
 _Nicht verwenden_: Rang, Setzplatz
 
+**Kurzzeile**:
+Eine Zeile je Wettbewerb in der Liste des Reiters Sport: die laufende Partie von Mein Team, sonst die nächste, z. B. „Bayern 1:0
+Paderborn · 11′“ oder „Lusail · Rennen läuft“ ([[projects/tages-dashboard/docs/adr/0015-aussehen-h3|ADR 0015]]).
+_Nicht verwenden_: Vorschau, Teaser
+
 **Session**:
 Ein Teil eines Rennwochenendes der Formel 1: 1. bis 3. Training, Sprint-Qualifying, Sprint, Qualifying, Rennen. Während einer Session
 steht „läuft“, Zwischenstände gibt es nicht.

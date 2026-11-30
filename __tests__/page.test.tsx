@@ -48,8 +48,18 @@ const OK: DashboardAntwort = {
   ],
 };
 
+// Fensterbreite für den Reiter Sport (ADR 0015): ab 900 px Liste und Detail nebeneinander. Standard in den Tests: Mac.
+function fenster(breit: boolean) {
+  window.matchMedia = vi.fn().mockReturnValue({
+    matches: breit,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }) as unknown as typeof window.matchMedia;
+}
+
 beforeEach(() => {
   vi.mocked(holeDashboard).mockReset();
+  fenster(true);
 });
 
 afterEach(() => {
@@ -61,7 +71,10 @@ afterEach(() => {
 async function oeffne(reiter: string) {
   const bereiche = await screen.findByRole("navigation", { name: "Bereiche" });
   fireEvent.click(
-    await within(bereiche).findByRole("button", { name: reiter }),
+    // Abzeichen hängen sich an den Namen („Sport, live“), deshalb nur der Anfang.
+    await within(bereiche).findByRole("button", {
+      name: (name) => name === reiter || name.startsWith(`${reiter},`),
+    }),
   );
 }
 
@@ -256,8 +269,12 @@ test("die Fußball-Kacheln stehen unter Sport, die KI-News für sich", async () 
 
   await oeffne("Sport");
   const sport = await screen.findByRole("region", { name: "Sport" });
+  const wettbewerbe = within(sport).getByRole("navigation", {
+    name: "Wettbewerbe",
+  });
+  expect(within(wettbewerbe).getByRole("button", { name: /Bundesliga/ }));
+  expect(within(wettbewerbe).getByRole("button", { name: /Premier League/ }));
   expect(within(sport).getByRole("heading", { level: 3, name: "Bundesliga" }));
-  expect(within(sport).getByRole("heading", { name: "Premier League" }));
   expect(screen.queryByRole("heading", { name: "KI-News" })).toBeNull();
   await oeffne("KI-News");
   expect(screen.getByRole("heading", { level: 2, name: "KI-News" }));
@@ -280,8 +297,15 @@ test("Kacheln einer Gruppe stehen in einem Reiter, auch wenn sie getrennt einges
   await oeffne("Sport");
 
   const bereich = await screen.findByRole("region", { name: "Sport" });
-  expect(within(bereich).getByRole("heading", { name: "bl" })).toBeDefined();
-  expect(within(bereich).getByRole("heading", { name: "pl" })).toBeDefined();
+  const wettbewerbe = within(bereich).getByRole("navigation", {
+    name: "Wettbewerbe",
+  });
+  expect(
+    within(wettbewerbe).getByRole("button", { name: /^bl/ }),
+  ).toBeDefined();
+  expect(
+    within(wettbewerbe).getByRole("button", { name: /^pl/ }),
+  ).toBeDefined();
   expect(
     fehlerLog.mock.calls.some((aufruf) => String(aufruf[0]).includes("key")),
   ).toBe(false);
@@ -394,7 +418,7 @@ test("Heute ohne laufende Partie und ohne Neues: keine Karte Jetzt live, Hinweis
 
   const neu = await screen.findByRole("region", { name: "Neu in den KI-News" });
   expect(within(neu).getByText("Gerade nichts Neues")).toBeDefined();
-  expect(within(neu).getByText("Keine neue Meldung")).toBeDefined();
+  expect(within(neu).queryByText("Keine neue Meldung")).toBeNull();
   expect(screen.queryByRole("region", { name: "Jetzt live" })).toBeNull();
   vi.useRealTimers();
 });
@@ -500,17 +524,25 @@ test("Mein Team zeigt Name, nächste Partie mit Anstoß und Chips je Wettbewerb 
   });
   render(<Page />);
 
-  const meinTeam = await screen.findByRole("region", { name: "Mein Team" });
-  expect(within(meinTeam).getByText("Bayern", { selector: "p" })).toBeDefined();
-  const cl = within(meinTeam).getByTestId("partie-cl-naechste");
-  expect(within(cl).getByTestId("feld").textContent).toBe("21:00");
-  expect(within(meinTeam).getByTestId("partie-bl-live")).toBeDefined();
+  // Aussehen H3: die nächste Partie unter „Später und demnächst“, Plätze je Wettbewerb unter „Mein Team“.
+  const demnaechst = await screen.findByRole("region", {
+    name: "Später und demnächst",
+  });
+  const cl = within(demnaechst).getByRole("button", {
+    name: /Bayern – Arsenal/,
+  });
+  expect(cl.textContent).toContain("Champions League");
+  expect(cl.textContent).toContain("21:00");
+  expect(cl.textContent).toContain("Mi 25. November");
+  const live = screen.getByRole("region", { name: "Jetzt live" });
+  expect(within(live).getByTestId("partie-bl-live")).toBeDefined();
+  const meinTeam = screen.getByRole("region", { name: "Mein Team" });
   expect(within(meinTeam).getAllByText("Platz 1 · 31 Pkt")).toHaveLength(2);
-  expect(within(meinTeam).getAllByText("BL").length).toBeGreaterThan(0);
-  expect(within(meinTeam).getAllByText("CL").length).toBeGreaterThan(0);
+  expect(within(meinTeam).getByText("Bundesliga")).toBeDefined();
+  expect(within(meinTeam).getByText("Champions League")).toBeDefined();
 });
 
-test("Neu in den KI-News zeigt die neueste groß und höchstens 6 weitere", async () => {
+test("Neu in den KI-News zeigt die neueste groß und höchstens 3 weitere", async () => {
   vi.useFakeTimers({ toFake: ["Date"], now: new Date(ZEIT) });
   const meldungen = Array.from({ length: 9 }, (_, i) => ({
     titel: `Meldung ${i + 1}`,
@@ -545,8 +577,8 @@ test("Neu in den KI-News zeigt die neueste groß und höchstens 6 weitere", asyn
 
   const neu = await screen.findByRole("region", { name: "Neu in den KI-News" });
   expect(within(neu).getByRole("heading", { name: "Meldung 1" })).toBeDefined();
-  expect(within(neu).getAllByRole("link")).toHaveLength(7);
-  expect(within(neu).queryByRole("link", { name: /Meldung 8/ })).toBeNull();
+  expect(within(neu).getAllByRole("link")).toHaveLength(4);
+  expect(within(neu).queryByRole("link", { name: /Meldung 5/ })).toBeNull();
 });
 
 test("ohne neue Meldung führt der Knopf trotzdem in den Reiter KI-News", async () => {
@@ -624,10 +656,274 @@ test("Heute zeigt eine laufende Session der Formel 1 unter Jetzt live", async ()
 
   const live = await screen.findByRole("region", { name: "Jetzt live" });
   expect(within(live).getByRole("button", { name: /Formel 1/ })).toBeDefined();
+  expect(within(live).getByText("Rennen läuft")).toBeDefined();
+  expect(within(live).getByText("Großer Preis von Katar")).toBeDefined();
   expect(
-    within(live).getByText("Rennen läuft · Großer Preis von Katar"),
+    screen.getByRole("button", { name: /Alles im Reiter Sport/ }),
   ).toBeDefined();
+});
+
+test("die Reiter stehen im Kopf der Seite", async () => {
+  vi.mocked(holeDashboard).mockResolvedValue(OK);
+  render(<Page />);
+  const kopf = await screen.findByRole("banner");
   expect(
-    within(live).getByRole("button", { name: /Alles im Reiter Sport/ }),
+    within(kopf).getByRole("navigation", { name: "Bereiche" }),
   ).toBeDefined();
+});
+
+const SPORT_ZWEI: DashboardAntwort = {
+  zeit: ZEIT,
+  kacheln: [
+    BUNDESLIGA_LIVE,
+    {
+      id: "premier-league",
+      titel: "Premier League",
+      aussehen: { farbe: "#B061D1", kuerzel: "PL" },
+      gruppe: "Sport",
+      status: "fehler",
+    },
+    ...OK.kacheln,
+  ],
+};
+
+test("Sport am Mac: Liste und Detail nebeneinander, Live zuerst, Klick wechselt den Wettbewerb", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(ZEIT) });
+  vi.mocked(holeDashboard).mockResolvedValue(SPORT_ZWEI);
+  render(<Page />);
+  await oeffne("Sport");
+
+  const liste = await screen.findByRole("navigation", { name: "Wettbewerbe" });
+  const bl = within(liste).getByRole("button", { name: /Bundesliga/ });
+  expect(bl.getAttribute("aria-current")).toBe("true");
+  expect(bl.textContent).toContain("Bayern 1:0 Union · 35'");
+  expect(
+    within(liste).getByRole("button", { name: /Premier League/ }).textContent,
+  ).toContain("gerade nicht erreichbar");
+  expect(screen.getByRole("heading", { name: "Bundesliga" })).toBeDefined();
+
+  fireEvent.click(
+    within(liste).getByRole("button", { name: /Premier League/ }),
+  );
+  expect(screen.getByRole("heading", { name: "Premier League" })).toBeDefined();
+  expect(screen.queryByRole("heading", { name: "Bundesliga" })).toBeNull();
+  expect(screen.getByText("Neuer Versuch in 1 Minute.")).toBeDefined();
+
+  await oeffne("Heute");
+  await oeffne("Sport");
+  expect(screen.getByRole("heading", { name: "Premier League" })).toBeDefined();
+  expect(holeDashboard).toHaveBeenCalledTimes(1);
+});
+
+test("Sport am iPhone: erst die Liste, ein Tipp öffnet das Detail, „‹ Sport“ führt zurück", async () => {
+  fenster(false);
+  vi.mocked(holeDashboard).mockResolvedValue(SPORT_ZWEI);
+  render(<Page />);
+  await oeffne("Sport");
+
+  const liste = await screen.findByRole("navigation", { name: "Wettbewerbe" });
+  expect(screen.queryByRole("heading", { name: "Bundesliga" })).toBeNull();
+  fireEvent.click(within(liste).getByRole("button", { name: /Bundesliga/ }));
+  expect(screen.getByRole("heading", { name: "Bundesliga" })).toBeDefined();
+  expect(screen.queryByRole("navigation", { name: "Wettbewerbe" })).toBeNull();
+
+  fireEvent.click(screen.getByRole("button", { name: "‹ Sport" }));
+  expect(screen.getByRole("navigation", { name: "Wettbewerbe" })).toBeDefined();
+  expect(screen.queryByRole("heading", { name: "Bundesliga" })).toBeNull();
+});
+
+// Eine Fußball-Kachel aus Partien, Mein Team ist Bayern (132).
+function fussballKachel(
+  id: string,
+  titel: string,
+  kuerzel: string,
+  partien: {
+    id: string;
+    anstoss: string;
+    status: "vorher" | "laeuft" | "vorbei";
+    heim: string;
+    gast: string;
+  }[],
+): DashboardAntwort["kacheln"][number] {
+  const team = (name: string, vorher: boolean, tore: number) => ({
+    id: name === "Bayern" ? "132" : name,
+    name,
+    logo: null,
+    tore: vorher ? null : tore,
+  });
+  return {
+    id,
+    titel,
+    aussehen: { farbe: "#E3343F", kuerzel },
+    gruppe: "Sport",
+    status: "ok",
+    daten: {
+      art: "fussball",
+      titel: "Spieltag",
+      tage: [],
+      partien: partien.map((p) => ({
+        id: p.id,
+        anstoss: p.anstoss,
+        status: p.status,
+        minute: p.status === "laeuft" ? "35'" : null,
+        heim: team(p.heim, p.status === "vorher", 2),
+        gast: team(p.gast, p.status === "vorher", 1),
+        tore: [],
+      })),
+      tabelle: null,
+      meinTeam: ["132"],
+      zonen: [],
+    },
+    stand: ZEIT,
+  };
+}
+
+test("Heute: „Zuletzt“ zeigt das Ergebnis von gestern, „Später und demnächst“ höchstens 4 nach Anstoß", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(ZEIT) });
+  vi.mocked(holeDashboard).mockResolvedValue({
+    zeit: ZEIT,
+    kacheln: [
+      fussballKachel("bundesliga", "Bundesliga", "BL", [
+        {
+          id: "gestern",
+          anstoss: "2026-11-07T14:30:00Z",
+          status: "vorbei",
+          heim: "Bayern",
+          gast: "Freiburg",
+        },
+        {
+          id: "bl-n",
+          anstoss: "2026-11-14T14:30:00Z",
+          status: "vorher",
+          heim: "Bayern",
+          gast: "Mainz",
+        },
+      ]),
+      fussballKachel("champions-league", "Champions League", "CL", [
+        {
+          id: "cl-n",
+          anstoss: "2026-11-10T20:00:00Z",
+          status: "vorher",
+          heim: "Inter",
+          gast: "Bayern",
+        },
+        {
+          id: "uralt",
+          anstoss: "2026-11-01T20:00:00Z",
+          status: "vorbei",
+          heim: "Bayern",
+          gast: "Benfica",
+        },
+      ]),
+      fussballKachel("pokal", "Pokal", "PO", [
+        {
+          id: "po-n",
+          anstoss: "2026-11-09T18:00:00Z",
+          status: "vorher",
+          heim: "Bayern",
+          gast: "Kiel",
+        },
+      ]),
+      fussballKachel("supercup", "Supercup", "SC", [
+        {
+          id: "sc-n",
+          anstoss: "2026-11-20T18:00:00Z",
+          status: "vorher",
+          heim: "Bayern",
+          gast: "Wolfsburg",
+        },
+      ]),
+      fussballKachel("test", "Testspiel", "TS", [
+        {
+          id: "ts-n",
+          anstoss: "2026-11-25T18:00:00Z",
+          status: "vorher",
+          heim: "Bayern",
+          gast: "Ajax",
+        },
+      ]),
+    ],
+  });
+  render(<Page />);
+
+  const zuletzt = await screen.findByRole("region", { name: "Zuletzt" });
+  const ergebnisse = within(zuletzt).getAllByRole("button");
+  expect(ergebnisse).toHaveLength(1);
+  expect(ergebnisse[0].textContent).toContain("Bayern 2:1 Freiburg");
+  expect(ergebnisse[0].textContent).toContain("gestern");
+
+  const demnaechst = screen.getByRole("region", {
+    name: "Später und demnächst",
+  });
+  expect(
+    within(demnaechst)
+      .getAllByRole("button")
+      .map((knopf) => knopf.querySelector("b")?.textContent),
+  ).toEqual([
+    "Bayern – Kiel",
+    "Inter – Bayern",
+    "Bayern – Mainz",
+    "Bayern – Wolfsburg",
+  ]);
+});
+
+test("Heute: Live-Kachel mit Überschrift, „Alles im Reiter Sport“ direkt darunter", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(ZEIT) });
+  vi.mocked(holeDashboard).mockResolvedValue({
+    zeit: ZEIT,
+    kacheln: [BUNDESLIGA_LIVE, ...OK.kacheln],
+  });
+  render(<Page />);
+
+  const live = await screen.findByRole("region", { name: "Jetzt live" });
+  expect(
+    within(live).getByRole("heading", { name: /Bundesliga · live/ }),
+  ).toBeDefined();
+  const alles = screen.getByRole("button", { name: /Alles im Reiter Sport/ });
+  const ki = screen.getByRole("region", { name: "Neu in den KI-News" });
+  expect(
+    live.compareDocumentPosition(alles) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+  expect(
+    alles.compareDocumentPosition(ki) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+});
+
+test("Heute: spielen zwei Teams von Mein Team gegeneinander, steht die Partie nur einmal", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(ZEIT) });
+  const cl = fussballKachel("champions-league", "Champions League", "CL", [
+    {
+      id: "duell",
+      anstoss: "2026-11-10T20:00:00Z",
+      status: "vorher",
+      heim: "Bayern",
+      gast: "359",
+    },
+    {
+      id: "vorher",
+      anstoss: "2026-11-07T20:00:00Z",
+      status: "vorbei",
+      heim: "359",
+      gast: "Bayern",
+    },
+  ]);
+  if (cl.status !== "ok" || cl.daten.art !== "fussball")
+    throw new Error("Testdaten");
+  cl.daten.meinTeam = ["132", "359"];
+  const fehlerLog = vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.mocked(holeDashboard).mockResolvedValue({ zeit: ZEIT, kacheln: [cl] });
+  render(<Page />);
+
+  const demnaechst = await screen.findByRole("region", {
+    name: "Später und demnächst",
+  });
+  expect(within(demnaechst).getAllByRole("button")).toHaveLength(1);
+  const zuletzt = screen.getByRole("region", { name: "Zuletzt" });
+  expect(within(zuletzt).getAllByRole("button")).toHaveLength(1);
+  expect(
+    fehlerLog.mock.calls.some((aufruf) =>
+      String(aufruf[0]).includes("same key"),
+    ),
+  ).toBe(false);
+  fehlerLog.mockRestore();
 });

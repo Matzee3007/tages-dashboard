@@ -58,6 +58,10 @@ function zeile(platz: number, id: string, name: string): TabellenZeile {
   return { platz, id, name, logo: null, spiele: 9, differenz: 20, punkte: 21 };
 }
 
+// Sonntag, 8.11., 18 Uhr: Im Detail steht zunächst nur der Sonntag (ADR 0015).
+const SONNTAG = new Date("2026-11-08T17:00:00Z");
+const SAMSTAG = new Date("2026-11-07T17:00:00Z");
+
 const DATEN: FussballDaten = {
   art: "fussball",
   titel: "9. Spieltag",
@@ -83,7 +87,9 @@ test("Überschrift mit Nummer und Tagen", () => {
 });
 
 test("eine beendete Partie zeigt Ende, Teams und Ergebnis im Feld", () => {
-  render(<FussballAnsicht daten={DATEN} />);
+  render(<FussballAnsicht daten={DATEN} jetzt={SAMSTAG} />);
+  // Freiburg – Union läuft am Sonntag, deshalb steht der Sonntag vorn: erst den ganzen Spieltag öffnen.
+  fireEvent.click(screen.getByRole("button", { name: /Ganzer Spieltag/ }));
   const partie = screen.getByTestId("partie-1");
   expect(partie.textContent).toContain("Ende");
   expect(partie.textContent).toContain("Mainz");
@@ -103,8 +109,16 @@ test("eine offene Partie zeigt die Anstoßzeit im Feld", () => {
   expect(screen.getByTestId("feld").textContent).toBe("15:30");
 });
 
-test("Partien stehen unter ihrem Tag", () => {
-  render(<FussballAnsicht daten={DATEN} />);
+test("zunächst nur der Tag von heute, „Ganzer Spieltag“ zeigt alle Tage", () => {
+  render(<FussballAnsicht daten={DATEN} jetzt={SONNTAG} />);
+  expect(
+    screen.getAllByRole("group").map((tag) => tag.getAttribute("aria-label")),
+  ).toEqual(["Sonntag, 8. November"]);
+  expect(screen.queryByTestId("partie-1")).toBeNull();
+
+  fireEvent.click(
+    screen.getByRole("button", { name: /Ganzer Spieltag \(3\)/ }),
+  );
   const tage = screen.getAllByRole("group");
   expect(tage.map((tag) => tag.getAttribute("aria-label"))).toEqual([
     "Samstag, 7. November",
@@ -116,15 +130,17 @@ test("Partien stehen unter ihrem Tag", () => {
 });
 
 test("laufende Partie zeigt die Minute", () => {
-  render(<FussballAnsicht daten={DATEN} />);
+  render(<FussballAnsicht daten={DATEN} jetzt={SONNTAG} />);
   const partie = screen.getByTestId("partie-3");
   expect(partie.textContent).toContain("56'");
   expect(partie.querySelector('[aria-label="live"]')).not.toBeNull();
 });
 
-test("ein Tor steht unter seinem Team", () => {
-  render(<FussballAnsicht daten={DATEN} />);
+test("ein Tipp aufs Ergebnis zeigt die Tore unter ihrem Team", () => {
+  render(<FussballAnsicht daten={DATEN} jetzt={SONNTAG} />);
   const partie = screen.getByTestId("partie-2");
+  expect(partie.querySelector('[data-seite="heim"]')).toBeNull();
+  fireEvent.click(within(partie).getByTestId("feld"));
   const heim = partie.querySelector('[data-seite="heim"]')!;
   const gast = partie.querySelector('[data-seite="gast"]')!;
   expect(
@@ -140,7 +156,8 @@ test("ein Tor steht unter seinem Team", () => {
 });
 
 test("Mein Team ist markiert", () => {
-  render(<FussballAnsicht daten={DATEN} />);
+  render(<FussballAnsicht daten={DATEN} jetzt={SONNTAG} />);
+  fireEvent.click(screen.getByRole("button", { name: /Ganzer Spieltag/ }));
   expect(screen.getByTestId("partie-1").hasAttribute("data-mein-team")).toBe(
     true,
   );
@@ -165,6 +182,9 @@ function mitLinien(
   meinTeam: string[] = [],
 ) {
   render(<FussballAnsicht daten={{ ...DATEN, tabelle, zonen, meinTeam }} />);
+  // Linien und Legende gelten für den ganzen Ausschnitt, die kurze Tabelle zeigt nur 4 Zeilen (ADR 0015).
+  const mehr = screen.queryByRole("button", { name: /Mehr Plätze/ });
+  if (mehr) fireEvent.click(mehr);
   return screen
     .getAllByRole("row")
     .filter((reihe) => reihe.hasAttribute("data-linie"))
@@ -324,4 +344,32 @@ test("der Spielbericht erscheint als Text, nicht als HTML", () => {
   const partie = screen.getByTestId("partie-2");
   expect(partie.textContent).toContain("<b>fett</b>");
   expect(partie.querySelector("b")).toBeNull();
+});
+
+test("die Tabelle zeigt zunächst 4 Zeilen, „Mehr Plätze“ den ganzen Ausschnitt", () => {
+  const tabelle = [1, 2, 3, 4, 5, 6].map((platz) =>
+    zeile(platz, `t${platz}`, `Team ${platz}`),
+  );
+  render(<FussballAnsicht daten={{ ...DATEN, tabelle }} jetzt={SONNTAG} />);
+  expect(screen.getAllByRole("row")).toHaveLength(5);
+  fireEvent.click(screen.getByRole("button", { name: /Mehr Plätze/ }));
+  expect(screen.getAllByRole("row")).toHaveLength(7);
+});
+
+test("steht Mein Team weit hinten, zeigt die kurze Tabelle Platz 1 und Mein Team mit Nachbarn", () => {
+  const tabelle = [
+    zeile(1, "a", "Erster"),
+    null,
+    zeile(8, "h", "Acht"),
+    zeile(9, "i", "Neun"),
+    zeile(10, "132", "Bayern"),
+    zeile(11, "k", "Elf"),
+    zeile(12, "l", "Zwölf"),
+  ];
+  render(<FussballAnsicht daten={{ ...DATEN, tabelle }} jetzt={SONNTAG} />);
+  const reihen = screen
+    .getAllByRole("row")
+    .slice(1)
+    .map((reihe) => reihe.textContent?.match(/^\d+/)?.[0] ?? "···");
+  expect(reihen).toEqual(["1", "···", "9", "10", "11"]);
 });

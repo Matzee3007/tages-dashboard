@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Sport, Schritte und KI-News auf einen Blick",
     start_url: "/",
     display: "standalone",
-    background_color: "#0F1318",
-    theme_color: "#0F1318",
+    background_color: "#0C0E12",
+    theme_color: "#0C0E12",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },

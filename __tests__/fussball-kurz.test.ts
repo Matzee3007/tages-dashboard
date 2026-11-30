@@ -86,6 +86,7 @@ test("Mein Team: laufende Partie vor der nächsten, Platz mit Zone aus der Tabel
       name: "Team 132",
       logo: "https://logo/132.png",
       partie: expect.objectContaining({ id: "live" }),
+      letzte: null,
       platz: {
         text: "Platz 1 · 30 Pkt",
         zone: { von: 1, bis: 4, name: "Champions League", farbe: "#4C8DF6" },
@@ -145,6 +146,7 @@ test("Mein Team ohne Partie und ohne Tabelle: Name aus der Tabelle oder die id, 
     name: "7",
     logo: null,
     partie: null,
+    letzte: null,
     platz: null,
   });
 });
@@ -157,4 +159,20 @@ test("ein Platz außerhalb jeder Zone hat zone null, Lücken in der Tabelle stö
     text: "Platz 10 · 15 Pkt",
     zone: null,
   });
+});
+
+test("Mein Team trägt zusätzlich die letzte beendete Partie, auch wenn eine nächste ansteht", () => {
+  const kurz = fussballKurz(
+    daten(
+      [
+        partie("alt", "vorbei", "2026-11-21T14:30:00Z", "132", "8"),
+        partie("neu", "vorbei", "2026-11-22T14:30:00Z", "9", "132"),
+        partie("naechste", "vorher", "2026-11-28T14:30:00Z", "132", "5"),
+      ],
+      ["132"],
+    ),
+  );
+  expect(kurz.meinTeam[0].partie?.id).toBe("naechste");
+  expect(kurz.meinTeam[0].letzte?.id).toBe("neu");
+  expect(fussballKurz(daten([], ["132"])).meinTeam[0].letzte).toBeNull();
 });

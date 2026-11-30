@@ -9,8 +9,8 @@ vi.mock("next/font/google", () => ({
 
 test("globals.css legt die Design-Token fest", () => {
   const css = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
-  expect(css).toContain("--color-grund: #0f1318");
-  expect(css).toContain("--color-karte: #1a1f27");
+  expect(css).toContain("--color-grund: #0c0e12");
+  expect(css).toContain("--color-karte: rgba(255, 255, 255, 0.055)");
   expect(css).toContain("--color-akzent: #ff8a3d");
 });
 
@@ -24,7 +24,7 @@ test("meldet die App bei Apple-Geräten an", () => {
     icon: "/icons/favicon-32.png",
     apple: "/icons/icon-180.png",
   });
-  expect(viewport.themeColor).toBe("#0F1318");
+  expect(viewport.themeColor).toBe("#0C0E12");
 });
 
 // Die Breite steht in jeder PNG-Datei ab Byte 16, die Höhe ab Byte 20.
