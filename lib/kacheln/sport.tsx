@@ -99,7 +99,8 @@ export function Sport({
   kacheln: KachelAnzeige[];
   gewaehlt: string | null;
   offen: boolean;
-  waehle: (id: string) => void;
+  // oeffnen: nur in der schmalen Ansicht, sonst öffnete ein schmaler werdendes Fenster das Detail statt der Liste.
+  waehle: (id: string, oeffnen: boolean) => void;
   zurueck: () => void;
   jetzt: Date;
   detail: (kachel: KachelAnzeige) => ReactNode;
@@ -109,7 +110,11 @@ export function Sport({
     kacheln.find((kachel) => kachel.id === gewaehlt) ??
     kacheln.find((kachel) => kachel.id === startWettbewerb(kacheln, jetzt));
   const liste = (
-    <Liste kacheln={kacheln} aktiv={aktiv?.id ?? null} waehle={waehle} />
+    <Liste
+      kacheln={kacheln}
+      aktiv={aktiv?.id ?? null}
+      waehle={(id) => waehle(id, !breit)}
+    />
   );
 
   if (breit) {

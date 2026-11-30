@@ -18,7 +18,7 @@ const TITEL: Record<Rolle, string> = {
 };
 
 // Titel, darunter „Neu“ und das Alter (Mock G).
-export function MeldungsLink({
+function MeldungsLink({
   meldung,
   jetzt,
   rolle,

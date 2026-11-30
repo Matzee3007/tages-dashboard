@@ -35,14 +35,23 @@ function Datum({ zeit }: { zeit: string | null }) {
 }
 
 // ebene: die der Abschnitte, eine unter dem Kacheltitel.
-function KachelInhalt({ daten, ebene }: { daten: KachelDaten; ebene: 3 | 4 }) {
+// jetzt: dieselbe Uhr wie Liste, Startwahl und „Heute“ (Review von PR #103).
+function KachelInhalt({
+  daten,
+  ebene,
+  jetzt,
+}: {
+  daten: KachelDaten;
+  ebene: 3 | 4;
+  jetzt: Date;
+}) {
   switch (daten.art) {
     case "ki-news":
       return <KiNewsAnsicht daten={daten} />;
     case "fussball":
-      return <FussballAnsicht daten={daten} ebene={ebene} />;
+      return <FussballAnsicht daten={daten} ebene={ebene} jetzt={jetzt} />;
     case "nfl":
-      return <NflAnsicht daten={daten} ebene={ebene} />;
+      return <NflAnsicht daten={daten} ebene={ebene} jetzt={jetzt} />;
     case "formel-1":
       return <Formel1Ansicht daten={daten} ebene={ebene} />;
     // Eine seit dem letzten Deploy offene Seite kennt eine neue Kachel-Art noch nicht.
@@ -173,6 +182,7 @@ export function Dashboard() {
                   <KachelInhalt
                     daten={kachel.daten}
                     ebene={kachel.gruppe ? 4 : 3}
+                    jetzt={jetzt}
                   />
                 )}
               </Kachel>
@@ -185,7 +195,11 @@ export function Dashboard() {
                 kacheln={imBlock}
                 gewaehlt={sportWahl.id}
                 offen={sportWahl.offen}
-                waehle={(id) => setSportWahl({ id, offen: true })}
+                waehle={(id, oeffnen) => {
+                  setSportWahl({ id, offen: oeffnen });
+                  // Am iPhone beginnt das Detail oben, nicht an der Stelle der Liste.
+                  if (oeffnen) document.documentElement.scrollTop = 0;
+                }}
                 zurueck={() => setSportWahl((w) => ({ ...w, offen: false }))}
                 jetzt={jetzt}
                 detail={kachelMitInhalt}

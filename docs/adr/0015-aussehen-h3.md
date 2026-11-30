@@ -42,3 +42,8 @@ Reiter ein Zustand derselben Seite, keine eigene Route.
 - Den Reiter Sport sieht man nicht mehr auf einen Blick ganz. Ein zweiter Wettbewerb kostet einen Klick.
 - Die Flächen nutzen `backdrop-filter`. Ob das in Safari und der Mac-App (WebKit) gut aussieht, zeigt erst die Abnahme.
 - Neue Kacheln außerhalb der Gruppe Sport (z. B. Schritte in Phase 4) bekommen ihren eigenen Reiter wie bisher.
+
+## Nachtrag 2026-11-30: „Zuletzt“ in „Heute“
+
+„Heute“ zeigt neben „Später und demnächst“ die Liste „Zuletzt“ mit den Ergebnissen von Mein Team aus den letzten 2 Tagen. So bleibt das
+Ergebnis von gestern sichtbar, wie es ADR 0014 für Mein Team vorsah (Entscheidung des Entwicklers nach dem `plan-pruefer`).
