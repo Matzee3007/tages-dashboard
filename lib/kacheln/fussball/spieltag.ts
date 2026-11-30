@@ -122,3 +122,10 @@ export function tabellenAusschnitt<Zeile extends { id: string }>(
   });
   return ausschnitt;
 }
+
+// Der Tag, der im Detail vorn steht (ADR 0015, „weniger auf einmal“): heute, sonst der nächste Tag mit Partien, sonst der letzte.
+export function tagDerAuswahl(partien: Partie[], jetzt: Date): string | null {
+  const tage = [...new Set(partien.map(spieltagTag))].sort();
+  const tag = heute(jetzt);
+  return tage.find((einer) => einer >= tag) ?? tage.at(-1) ?? null;
+}

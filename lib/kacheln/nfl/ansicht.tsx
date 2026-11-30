@@ -2,15 +2,14 @@ import type { Zone } from "@/lib/einstellungen";
 import {
   Legende,
   MEIN_TEAM_GRUND,
-  nachTagen,
-  PartieZeile,
+  TageListe,
   Team,
   zoneVon,
 } from "@/lib/kacheln/fussball/ansicht";
 import type { TeamStand } from "@/lib/kacheln/fussball/typen";
 import { bilanz } from "@/lib/kacheln/nfl/kurz";
 import type { NflDaten, NflZeile } from "@/lib/kacheln/nfl/typen";
-import { datum, tageText } from "@/lib/zeit";
+import { tageText } from "@/lib/zeit";
 
 // Ist Mein Team spielfrei, steht die Zeile oben und orange, sonst klein am Ende (Mock NFL).
 function Spielfrei({ teams, mein }: { teams: TeamStand[]; mein: boolean }) {
@@ -118,9 +117,11 @@ function Tabelle({
 export function NflAnsicht({
   daten,
   ebene = 4,
+  jetzt = new Date(),
 }: {
   daten: NflDaten;
   ebene?: 3 | 4;
+  jetzt?: Date;
 }) {
   const Ueberschrift = ebene === 3 ? "h3" : "h4";
   const tage = daten.tage.length > 0 ? ` · ${tageText(daten.tage)}` : "";
@@ -136,23 +137,12 @@ export function NflAnsicht({
           {tage}
         </Ueberschrift>
         {meinSpielfrei && spielfrei}
-        {nachTagen(daten.partien).map(({ tag, partien }) => (
-          <div key={tag} role="group" aria-label={datum(partien[0].anstoss)}>
-            <div
-              aria-hidden
-              className="bg-flaeche px-3.5 py-1.5 text-[12.5px] font-[650] text-gedaempft"
-            >
-              {datum(partien[0].anstoss)}
-            </div>
-            {partien.map((partie) => (
-              <PartieZeile
-                key={partie.id}
-                partie={partie}
-                meinTeam={daten.meinTeam}
-              />
-            ))}
-          </div>
-        ))}
+        <TageListe
+          partien={daten.partien}
+          meinTeam={daten.meinTeam}
+          jetzt={jetzt}
+          ganzText="Ganze Woche"
+        />
         {!meinSpielfrei && spielfrei}
       </div>
       <div className="flex flex-col gap-3 border-t border-rand px-3.5 pt-3 pb-3.5">

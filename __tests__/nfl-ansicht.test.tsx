@@ -1,4 +1,10 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import {
   sortierePartien,
@@ -11,6 +17,9 @@ import tabelle from "@/__tests__/fixtures/nfl-tabelle.json";
 import woche from "@/__tests__/fixtures/nfl-woche.json";
 
 afterEach(cleanup);
+
+// Di 24.11., 3 Uhr deutscher Zeit: Im Detail steht zunächst der Dienstag (ADR 0015).
+const DIENSTAG = new Date("2026-11-24T02:00:00Z");
 
 const ZONEN = [
   { von: 1, bis: 4, name: "Division-Sieger", farbe: "#4C8DF6" },
@@ -42,7 +51,7 @@ function daten(meinTeam: string[], mitTabelle = true): NflDaten {
 }
 
 test("Überschrift mit Woche und Tagen, Partien unter dem deutschen Tag", () => {
-  render(<NflAnsicht daten={daten(["26"])} />);
+  render(<NflAnsicht daten={daten(["26"])} jetzt={DIENSTAG} />);
   expect(
     screen.getByRole("heading", {
       name: "Woche 11 · Fr 20. – Di 24. November",
@@ -58,7 +67,9 @@ test("Überschrift mit Woche und Tagen, Partien unter dem deutschen Tag", () => 
 });
 
 test("spielfreie Teams am Ende, ist Mein Team spielfrei, steht die Zeile oben und hervorgehoben", () => {
-  const { container, rerender } = render(<NflAnsicht daten={daten([])} />);
+  const { container, rerender } = render(
+    <NflAnsicht daten={daten([])} jetzt={DIENSTAG} />,
+  );
   let zeile = screen.getByText(/^Spielfrei:/);
   expect(zeile.textContent).toBe(
     "Spielfrei: Falcons, Browns, Packers, Rams, Patriots, Seahawks",
@@ -70,7 +81,7 @@ test("spielfreie Teams am Ende, ist Mein Team spielfrei, steht die Zeile oben un
       Node.DOCUMENT_POSITION_PRECEDING,
   ).toBeTruthy();
 
-  rerender(<NflAnsicht daten={daten(["26"])} />);
+  rerender(<NflAnsicht daten={daten(["26"])} jetzt={DIENSTAG} />);
   zeile = screen.getByText(/^Spielfrei:/);
   expect(zeile.closest("[data-mein-team]")).not.toBeNull();
   expect(
@@ -80,7 +91,7 @@ test("spielfreie Teams am Ende, ist Mein Team spielfrei, steht die Zeile oben un
 });
 
 test("Tabelle der Division mit Bilanz und Seed, darunter die Conference mit Linie nach Seed 7 und Legende", () => {
-  render(<NflAnsicht daten={daten(["26"])} />);
+  render(<NflAnsicht daten={daten(["26"])} jetzt={DIENSTAG} />);
   const division = screen.getByRole("table", { name: "NFC West" });
   const zeilen = within(division).getAllByRole("row").slice(1);
   expect(zeilen).toHaveLength(4);
@@ -99,7 +110,7 @@ test("Tabelle der Division mit Bilanz und Seed, darunter die Conference mit Lini
 });
 
 test("ohne Tabelle steht ein Hinweis", () => {
-  render(<NflAnsicht daten={daten(["26"], false)} />);
+  render(<NflAnsicht daten={daten(["26"], false)} jetzt={DIENSTAG} />);
   expect(screen.getByText("Tabelle gerade nicht erreichbar")).toBeDefined();
   expect(screen.queryByRole("table")).toBeNull();
 });
@@ -126,7 +137,7 @@ test("ein Spiel nach Mitternacht steht unter dem deutschen Tag mit deutscher Uhr
 });
 
 test("Linien nur nach Seed 7 der Conference, nicht in der Division", () => {
-  render(<NflAnsicht daten={daten(["26"])} />);
+  render(<NflAnsicht daten={daten(["26"])} jetzt={DIENSTAG} />);
   const division = screen.getByRole("table", { name: "NFC West" });
   expect(division.querySelectorAll("[data-linie]")).toHaveLength(0);
   const conference = screen.getByRole("table", { name: "NFC" });
@@ -135,4 +146,18 @@ test("Linien nur nach Seed 7 der Conference, nicht in der Division", () => {
       zeile.getAttribute("data-seed"),
     ),
   ).toEqual(["7"]);
+});
+
+test("zunächst nur der Tag von heute, „Ganze Woche“ zeigt alle Tage", () => {
+  render(<NflAnsicht daten={daten(["26"])} jetzt={DIENSTAG} />);
+  expect(screen.getAllByRole("group")).toHaveLength(1);
+  fireEvent.click(screen.getByRole("button", { name: /Ganze Woche \(13\)/ }));
+  expect(
+    screen.getAllByRole("group").map((g) => g.getAttribute("aria-label")),
+  ).toEqual([
+    "Freitag, 20. November",
+    "Sonntag, 22. November",
+    "Montag, 23. November",
+    "Dienstag, 24. November",
+  ]);
 });

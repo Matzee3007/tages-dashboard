@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import type { Zone } from "@/lib/einstellungen";
 import type {
   FussballDaten,
@@ -6,7 +6,7 @@ import type {
   TabellenZeile,
   TeamStand,
 } from "@/lib/kacheln/fussball/typen";
-import { spieltagTag } from "@/lib/kacheln/fussball/spieltag";
+import { spieltagTag, tagDerAuswahl } from "@/lib/kacheln/fussball/spieltag";
 import { datum, tageText, uhrzeit } from "@/lib/zeit";
 
 export const MEIN_TEAM_GRUND = "bg-akzent/10";
@@ -59,7 +59,14 @@ export function Team({
   );
 }
 
-function Feld({ partie }: { partie: Partie }) {
+function Feld({
+  partie,
+  tore,
+}: {
+  partie: Partie;
+  // Hat die Partie Tore, ist das Feld ein Knopf, der die Torschützen aufklappt (ADR 0015).
+  tore?: { offen: boolean; umschalten: () => void };
+}) {
   const live = partie.status === "laeuft";
   const text =
     partie.status === "abgesagt"
@@ -75,11 +82,23 @@ function Feld({ partie }: { partie: Partie }) {
         : live
           ? "bg-akzent/10 text-[15.5px] font-[760] text-akzent ring-1 ring-akzent/45 ring-inset"
           : "bg-flaeche text-[15.5px] font-[760]";
+  const form = `grid h-[30px] min-w-[54px] place-items-center justify-self-center rounded-lg px-1.5 whitespace-nowrap ${art}`;
+  if (tore) {
+    return (
+      <button
+        type="button"
+        data-testid="feld"
+        onClick={tore.umschalten}
+        aria-expanded={tore.offen}
+        aria-label={`${text}, Torschützen ${tore.offen ? "ausblenden" : "zeigen"}`}
+        className={`${form} cursor-pointer`}
+      >
+        {text}
+      </button>
+    );
+  }
   return (
-    <span
-      data-testid="feld"
-      className={`grid h-[30px] min-w-[54px] place-items-center justify-self-center rounded-lg px-1.5 whitespace-nowrap ${art}`}
-    >
+    <span data-testid="feld" className={form}>
       {text}
     </span>
   );
@@ -171,6 +190,8 @@ export function PartieZeile({
   const mein =
     meinTeam.includes(partie.heim.id) || meinTeam.includes(partie.gast.id);
   const live = partie.status === "laeuft";
+  const [toreOffen, setToreOffen] = useState(false);
+  const mitToren = partie.tore.length > 0;
   return (
     <div
       data-testid={`partie-${partie.id}`}
@@ -196,9 +217,16 @@ export function PartieZeile({
         ) : null}
       </span>
       <Team team={partie.heim} mein={meinTeam.includes(partie.heim.id)} heim />
-      <Feld partie={partie} />
+      <Feld
+        partie={partie}
+        tore={
+          mitToren
+            ? { offen: toreOffen, umschalten: () => setToreOffen((o) => !o) }
+            : undefined
+        }
+      />
       <Team team={partie.gast} mein={meinTeam.includes(partie.gast.id)} />
-      {partie.tore.length > 0 && (
+      {mitToren && toreOffen && (
         <>
           <ToreListe partie={partie} seite="heim" />
           <ToreListe partie={partie} seite="gast" />
@@ -326,13 +354,86 @@ function TabellenZeilen({
   );
 }
 
+// „Ganzer Spieltag (14) ›“: klappt auf, was im Detail zunächst fehlt (ADR 0015).
+export function AufklappKnopf({
+  text,
+  offen,
+  umschalten,
+}: {
+  text: string;
+  offen: boolean;
+  umschalten: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={umschalten}
+      aria-expanded={offen}
+      className="flex min-h-[46px] w-full cursor-pointer items-center justify-between border-t border-rand px-[18px] text-[14px] font-semibold text-gedaempft hover:text-text"
+    >
+      {offen ? "Weniger" : text}
+      <span aria-hidden>{offen ? "‹" : "›"}</span>
+    </button>
+  );
+}
+
+// Partien nach Tag. Zunächst nur der Tag aus tagDerAuswahl, der Rest hinter „Ganzer Spieltag (n) ›“ (ADR 0015).
+export function TageListe({
+  partien,
+  meinTeam,
+  jetzt,
+  ganzText,
+  vorne,
+}: {
+  partien: Partie[];
+  meinTeam: string[];
+  jetzt: Date;
+  ganzText: string;
+  vorne?: ReactNode;
+}) {
+  const [ganz, setGanz] = useState(false);
+  const tag = tagDerAuswahl(partien, jetzt);
+  const alle = nachTagen(partien);
+  const sichtbar = ganz ? alle : alle.filter((gruppe) => gruppe.tag === tag);
+  return (
+    <>
+      {vorne}
+      {sichtbar.map(({ tag: einer, partien: amTag }) => (
+        <div key={einer} role="group" aria-label={datum(amTag[0].anstoss)}>
+          <div
+            aria-hidden
+            className="px-[18px] pt-3 pb-0.5 text-[11.5px] font-bold tracking-[.08em] text-gedaempft uppercase"
+          >
+            {datum(amTag[0].anstoss)}
+          </div>
+          {amTag.map((partie) => (
+            <PartieZeile key={partie.id} partie={partie} meinTeam={meinTeam} />
+          ))}
+        </div>
+      ))}
+      {alle.length > 1 && (
+        <AufklappKnopf
+          text={`${ganzText} (${partien.length})`}
+          offen={ganz}
+          umschalten={() => setGanz((g) => !g)}
+        />
+      )}
+    </>
+  );
+}
+
+const TABELLE_KURZ = 4;
+
 export function FussballAnsicht({
   daten,
   ebene = 4,
+  jetzt = new Date(),
 }: {
   daten: FussballDaten;
   ebene?: 3 | 4;
+  jetzt?: Date;
 }) {
+  const [ganzeTabelle, setGanzeTabelle] = useState(false);
   const tage = daten.tage.length > 0 ? tageText(daten.tage) : "";
   const ueberschrift = [daten.titel, tage].filter(Boolean).join(" · ");
   const Ueberschrift = ebene === 3 ? "h3" : "h4";
@@ -342,23 +443,12 @@ export function FussballAnsicht({
         <Ueberschrift className="-mt-2.5 pr-3.5 pb-2.5 pl-[62px] text-[12.5px] text-gedaempft">
           {ueberschrift || "Spieltag"}
         </Ueberschrift>
-        {nachTagen(daten.partien).map(({ tag, partien }) => (
-          <div key={tag} role="group" aria-label={datum(partien[0].anstoss)}>
-            <div
-              aria-hidden
-              className="bg-flaeche px-3.5 py-1.5 text-[12.5px] font-[650] text-gedaempft"
-            >
-              {datum(partien[0].anstoss)}
-            </div>
-            {partien.map((partie) => (
-              <PartieZeile
-                key={partie.id}
-                partie={partie}
-                meinTeam={daten.meinTeam}
-              />
-            ))}
-          </div>
-        ))}
+        <TageListe
+          partien={daten.partien}
+          meinTeam={daten.meinTeam}
+          jetzt={jetzt}
+          ganzText="Ganzer Spieltag"
+        />
       </div>
       <div className="border-t border-rand px-3.5 pt-3 pb-3.5">
         <Ueberschrift className="mb-1.5 text-[13.5px] font-[720]">
@@ -381,19 +471,32 @@ export function FussballAnsicht({
                 </tr>
               </thead>
               <tbody>
-                {daten.tabelle.map((zeile, index, alle) => (
+                {(ganzeTabelle
+                  ? daten.tabelle
+                  : daten.tabelle.slice(0, TABELLE_KURZ)
+                ).map((zeile, index) => (
                   <TabellenZeilen
                     key={zeile?.id ?? `luecke-${index}`}
                     zeile={zeile}
                     meinTeam={daten.meinTeam}
                     zone={zeile ? zoneVon(daten.zonen, zeile.platz) : undefined}
                     linie={
-                      !!zeile && grenzeNach(daten.zonen, zeile, alle[index + 1])
+                      !!zeile &&
+                      grenzeNach(daten.zonen, zeile, daten.tabelle?.[index + 1])
                     }
                   />
                 ))}
               </tbody>
             </table>
+            {daten.tabelle.length > TABELLE_KURZ && (
+              <div className="-mx-3.5 mt-1.5">
+                <AufklappKnopf
+                  text="Ganze Tabelle"
+                  offen={ganzeTabelle}
+                  umschalten={() => setGanzeTabelle((g) => !g)}
+                />
+              </div>
+            )}
             <Legende
               zonen={daten.zonen.filter((zone) =>
                 daten.tabelle?.some(

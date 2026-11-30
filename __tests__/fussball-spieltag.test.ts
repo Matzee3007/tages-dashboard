@@ -5,6 +5,7 @@ import {
   sortierePartien,
   tabellenAusschnitt,
   spieltagTitel,
+  tagDerAuswahl,
   waehleSpieltag,
 } from "@/lib/kacheln/fussball/spieltag";
 
@@ -195,4 +196,31 @@ test("Ausschnitt um Mein Team", () => {
     18,
   ]);
   expect(plaetze(tabellenAusschnitt(TABELLE, []))).toEqual([1, 2, 3, 4, 5]);
+});
+
+test("tagDerAuswahl: heute, sonst der nächste Tag mit Partien, sonst der letzte", () => {
+  const p = (anstoss: string) => ({
+    id: anstoss,
+    anstoss,
+    status: "vorher" as const,
+    minute: null,
+    heim: { id: "1", name: "A", logo: null, tore: null },
+    gast: { id: "2", name: "B", logo: null, tore: null },
+    tore: [],
+  });
+  const partien = [
+    p("2026-11-27T19:30:00Z"),
+    p("2026-11-28T14:30:00Z"),
+    p("2026-11-29T16:30:00Z"),
+  ];
+  expect(tagDerAuswahl(partien, new Date("2026-11-28T10:00:00Z"))).toBe(
+    "2026-11-28",
+  );
+  expect(tagDerAuswahl(partien, new Date("2026-11-25T10:00:00Z"))).toBe(
+    "2026-11-27",
+  );
+  expect(tagDerAuswahl(partien, new Date("2026-12-02T10:00:00Z"))).toBe(
+    "2026-11-29",
+  );
+  expect(tagDerAuswahl([], new Date("2026-12-02T10:00:00Z"))).toBeNull();
 });
