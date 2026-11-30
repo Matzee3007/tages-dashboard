@@ -374,6 +374,11 @@ Entscheidungen zu Schritt 4 (Formel 1) vom 2026-11-25/27, Mock `assets/mocks/202
 - **Winterpause:** letztes Rennen und Endstand bleiben, dazu „Saisonstart: …“, sobald Jolpica die neue Saison kennt.
 - **Aussehen:** Marke Petrol `#0E8F82`, die nächste Session mit blauem Randstreifen, Formel 1 ohne Mein Team.
 
+Nachtrag 2026-11-30, Aussehen H3 ([[projects/tages-dashboard/docs/adr/0015-aussehen-h3|ADR 0015]], PR #103, siehe
+[[projects/tages-dashboard/docs/plaene/2026-11-30-aussehen-h3|Plan]]): Die UI wirkte „zu voll“. Seither dunkler Grund mit Lichtschein und
+durchscheinenden Flächen, der Reiter Sport als Liste der Wettbewerbe mit einem im Detail, „Heute“ mit großen Live-Kacheln, „Später und
+demnächst“, „Zuletzt“ und Mein Team. Vorbilder: Apple Sports und die Wetter-App.
+
 ## Stolpersteine
 
 - **Arsenal und Champions League nur verzögert:** football-data.org liefert im Gratis-Tarif verzögerte
