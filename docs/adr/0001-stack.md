@@ -27,7 +27,8 @@ Kurzbefehle.
 - **Live:** Die Seite fragt jede Minute neu, solange sie offen ist. Der Server speichert Antworten kurz zwischen.
 - **Datenquellen:** OpenLigaDB, football-data.org, ESPN (inoffiziell), Jolpica und OpenF1, RSS-Feeds,
   iPhone-Kurzbefehl. Die Bundesliga kommt seit 2026-11-08 von ESPN statt OpenLigaDB
-  ([[projects/tages-dashboard/docs/adr/0009-bundesliga-von-espn|ADR 0009]]).
+  ([[projects/tages-dashboard/docs/adr/0009-bundesliga-von-espn|ADR 0009]]). Die Schritte holt seit 2026-12-01 der Server über die
+  Google Health API statt eines Kurzbefehls ([[projects/tages-dashboard/docs/adr/0016-schritte-ueber-google-health-api|ADR 0016]]).
 
 ## Alternativen
 

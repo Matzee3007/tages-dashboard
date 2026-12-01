@@ -14,7 +14,7 @@ auf einen Blick, was heute wichtig ist, in Kacheln, die sich später erweitern l
 
 - **Sport live:** Bundesliga (FC Bayern), Premier League (Arsenal), Champions League, NFL (Seattle Seahawks),
   Formel 1
-- **Schritte:** aus Apple Health, per iPhone-Kurzbefehl an die App geschickt
+- **Schritte:** von der Fitbit oder Pixel Watch, der Server holt sie über die Google Health API ([[projects/tages-dashboard/docs/adr/0016-schritte-ueber-google-health-api|ADR 0016]])
 - **KI-News:** von Anthropic, Claude Updates, OpenAI, Google DeepMind, Andrej Karpathy, Matt Pocock und Fachseiten, über
   RSS-Feeds und selbst ausgelesene Seiten
 
@@ -39,7 +39,7 @@ Weitere Notizen: [[projects/tages-dashboard/docs/Arbeitsumgebung|Arbeitsumgebung
 - **Login** mit Supabase Auth für genau einen Nutzer
 - mehrere **fremde APIs** zusammenführen, mit Zwischenspeicher und Gratis-Grenzen umgehen
 - **RSS-Feeds** auslesen und zusammenführen
-- Daten vom **iPhone per Kurzbefehl** an die eigene App schicken
+- **OAuth:** die App einmal bei Google anmelden und Daten im Namen des Nutzers abholen
 - ein **Kachel-System**, in das neue Bereiche einfach hineinpassen
 - ein **lokales Sprachmodell** einbinden und prüfen (Evaluation, Structured Output)
 
@@ -63,14 +63,14 @@ Begründung und Alternativen: [[projects/tages-dashboard/docs/adr/0001-stack|ADR
 | Tests und Qualität | Vitest, Testing Library, ESLint, Prettier |
 | Sportdaten | ESPN (inoffiziell, Bundesliga, Premier League, Champions League und NFL), football-data.org (Spieltag und Tabelle von PL und CL), Jolpica (Formel 1, OpenF1 seit 2026-11-27 nicht genutzt) |
 | News | RSS- und Atom-Feeds (`fast-xml-parser`), selbst ausgelesene Seiten |
-| Schritte | iPhone-Kurzbefehl → eigene Schnittstelle der App |
+| Schritte | Google Health API, Server holt mit OAuth ([[projects/tages-dashboard/docs/adr/0016-schritte-ueber-google-health-api\|ADR 0016]]) |
 | Zusammenfassungen | lokales Sprachmodell auf dem Mac über Docker Model Runner, Skript in Docker Compose ([[projects/tages-dashboard/docs/adr/0010-zusammenfassungen-vom-mac\|ADR 0010]]) |
 
 ## Architekturentscheidungen
 
 1. **Web-App statt iOS-App:** ein Code für Mac, iPhone und iPad, kostenlos, ohne App Store und ohne
-   Neuinstallieren alle 7 Tage. Schritte kommen per Kurzbefehl statt über HealthKit.
-2. **Nur ein Nutzer:** alles hinter dem Login. Der Eingang für den Kurzbefehl hat einen eigenen geheimen Schlüssel.
+   Neuinstallieren alle 7 Tage. Schritte holt der Server über die Google Health API ([[projects/tages-dashboard/docs/adr/0016-schritte-ueber-google-health-api|ADR 0016]]).
+2. **Nur ein Nutzer:** alles hinter dem Login, auch die Rücksprungadresse von OAuth.
 3. **Kacheln:** jeder Bereich eigenständig, neue Bereiche ohne Umbau der anderen. Eine Kachel besteht aus
    Abschnitten.
 4. **Daten holt der Server** und speichert sie kurz zwischen. Die Seite fragt jede Minute neu, solange sie offen ist.
@@ -113,7 +113,7 @@ abgeschlossen (Regel „Phasenwechsel“ in der globalen `CLAUDE.md`).
 - [x] **Einschub – KI-Feature:** Zusammenfassung je Meldung der KI-News mit einem lokalen Sprachmodell
   ([[projects/tages-dashboard/docs/adr/0010-zusammenfassungen-vom-mac|ADR 0010]]), in drei Stufen: erster Modellaufruf, Evaluation mit
   Testsatz, Structured Output. Phase 3, Schritt 2 ruht so lange.
-- [ ] **Phase 4 – Schritte:** iPhone-Kurzbefehl schickt die Schritte aus Apple Health an die App, Kachel mit
+- [ ] **Phase 4 – Schritte:** Server holt die Schritte über die Google Health API, Kachel mit
   Tageswert, Tagesziel und Verlauf
 - [ ] **Später:** X-API (Kosten), weitere Wettbewerbe (z. B. DFB-Pokal, FA Cup), Push-Benachrichtigungen,
   „als gelesen markieren“, Offline-Daten, Einstellungsseite, weitere Kacheln
@@ -393,8 +393,9 @@ demnächst“, „Zuletzt“ und Mein Team. Vorbilder: Apple Sports und die Wett
 - **Ausgelesene Seiten:** Sie können ohne Vorwarnung brechen, sobald der Anbieter ihren Aufbau ändert.
 - **Abruf vom Server:** Die Feeds wurden bisher nur vom Mac aus abgerufen. Ob Anbieter wie YouTube Server-Adressen von Vercel gleich
   behandeln, zeigt erst der erste Deploy.
-- **Kurzbefehl-Automationen:** Ob sie auf dem iPhone zuverlässig ohne Nachfrage laufen, ist in Phase 4 zu prüfen.
-- **Sicherheit:** Die App ist öffentlich erreichbar. Login und der geheime Schlüssel für den Kurzbefehl sind Pflicht.
+- **Google Health API:** Ob die OAuth-App ohne Verifizierung auf „In Production“ gehen darf, ist vor dem Plan von Phase 4 zu prüfen.
+  Sonst laufen Anmeldungen nach 7 Tagen ab, und ADR 0016 wird neu aufgerollt.
+- **Sicherheit:** Die App ist öffentlich erreichbar. Login ist Pflicht, der Refresh-Token von Google bleibt geheim auf dem Server.
 
 ## Offene Fragen
 

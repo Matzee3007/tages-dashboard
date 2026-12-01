@@ -9,9 +9,9 @@ stehen in der globalen `~/.claude/CLAUDE.md` (Repo `claude-ecosystem`, `config/C
 
 ## Projektziel
 
-Ein persönliches Live-Dashboard als Web-App (PWA), das nur ich auf Mac, iPhone und iPad nutze. Es zeigt in erweiterbaren Kacheln Sport live, meine Schritte aus Apple Health und KI-News.
+Ein persönliches Live-Dashboard als Web-App (PWA), das nur ich auf Mac, iPhone und iPad nutze. Es zeigt in erweiterbaren Kacheln Sport live, meine Schritte (Fitbit/Pixel Watch über die Google Health API) und KI-News.
 
-Gleichwertiges Ziel ist das **Lernen**: PWA, Login mit Supabase Auth, mehrere fremde APIs und RSS-Feeds zusammenführen, Daten per iPhone-Kurzbefehl schicken, ein erweiterbares Kachel-System.
+Gleichwertiges Ziel ist das **Lernen**: PWA, Login mit Supabase Auth, mehrere fremde APIs und RSS-Feeds zusammenführen, Anmeldung bei Google über OAuth, ein erweiterbares Kachel-System.
 
 ## Stack
 
@@ -23,16 +23,15 @@ Gleichwertiges Ziel ist das **Lernen**: PWA, Login mit Supabase Auth, mehrere fr
 - **Tests und Qualität:** Vitest, Testing Library, ESLint, Prettier
 - **Datenquellen:** ESPN (Partien von Bundesliga, Premier League, Champions League und NFL, inoffiziell, ADR 0009),
   OpenLigaDB (Spielplan der Bundesliga), football-data.org (Spieltag und Tabelle von Premier League und Champions League,
-  ADR 0011), Jolpica (Formel 1), RSS-Feeds (KI-News), iPhone-Kurzbefehl (Schritte aus Apple Health)
+  ADR 0011), Jolpica (Formel 1), RSS-Feeds (KI-News), Google Health API (Schritte, ADR 0016)
 - **Zusammenfassungen der KI-News:** lokales Sprachmodell über Docker Model Runner, Skript im Container per Docker Compose
   auf dem Mac (ADR 0010)
 
 ## Architekturprinzipien
 
 1. **Kontext liegt in Dateien** (`CLAUDE.md`, `docs/`), nicht im Chatverlauf.
-2. **Nur für mich:** genau ein Nutzer, jede Seite und jede Schnittstelle hinter dem Login. Ausnahmen: der Eingang
-   für den Kurzbefehl, der mit einem eigenen geheimen Schlüssel geschützt ist, sowie Manifest und Symbole der PWA
-   (ADR 0002).
+2. **Nur für mich:** genau ein Nutzer, jede Seite und jede Schnittstelle hinter dem Login. Ausnahmen: Manifest und Symbole
+   der PWA (ADR 0002). Den früher geplanten Eingang für einen Kurzbefehl gibt es nicht (ADR 0016).
 3. **Kacheln:** Jede Kachel (je Wettbewerb, Schritte, KI-News …) ist eigenständig, mit eigener Art von Datenquelle,
    und besteht aus Abschnitten. Eine neue Kachel kommt dazu, ohne die anderen zu ändern. Begriffe: `docs/Glossar.md`.
 4. **Daten holt der Server**, nicht der Browser: API-Schlüssel bleiben auf dem Server, Antworten werden kurz

@@ -50,4 +50,5 @@ installierte Web-App auf dem iPhone, die eigene Cookies hat, getrennt von Safari
   Ein fremdes Konto ließe sich zwar anlegen, käme aber nicht durch den Proxy.
 - Wird das Konto neu angelegt, muss `BESITZER_ID` mit. Sonst sperrt der Proxy auch den Besitzer aus.
 - Echtzeit-Funktionen von Supabase im Browser bräuchten später ein neues ADR.
-- Der Eingang für den Kurzbefehl (Phase 4) muss ausdrücklich vom Proxy ausgenommen werden und hat seinen eigenen Schlüssel.
+- Der Eingang für den Kurzbefehl (Phase 4) muss ausdrücklich vom Proxy ausgenommen werden und hat seinen eigenen Schlüssel. Seit
+  2026-12-01 entfällt er: Die Schritte holt der Server über die Google Health API ([[projects/tages-dashboard/docs/adr/0016-schritte-ueber-google-health-api|ADR 0016]]).
