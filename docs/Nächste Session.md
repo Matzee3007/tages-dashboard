@@ -49,9 +49,6 @@ Stand vom 2026-11-30. Gehört zu [[projects/tages-dashboard/docs/Projektvision|P
   - Ort: Dashboard in Production, So 29.11. ab 19:00 (Woche 12).
   - Erwartet: laufende Partie mit „Q2 3:41“ o. Ä., Scoring-Plays bei laufenden Partien und den Seahawks unter dem richtigen Team, in „Heute“
     unter „Jetzt live“. Ergebnis im [[projects/tages-dashboard/docs/plaene/2026-11-25-nfl|Plan NFL]] bei Aufgabe 7 nachtragen.
-- [ ] **Mac-App neu bauen**, damit sie das Aussehen H3 und beim Start den neuen Grundton `#0C0E12` zeigt (blockiert: nichts)
-  - Befehl im eigenen Terminal: `npm run tauri -- build`
-  - Erwartet: Beim Öffnen der App blitzt kein anderer Farbton mehr auf.
 
 ## Womit es weitergeht
 

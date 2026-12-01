@@ -23,7 +23,7 @@ Gehört zu [[projects/tages-dashboard/docs/Projektvision|Projektvision]]. Sessio
 - [x] „Heute“ mit großen Live-Kacheln, „Später und demnächst“, „Zuletzt“, „Mein Team · Tabellen“, höchstens 4 KI-News.
 - [x] Detail mit großem Kopf und eigenen Flächen, nur der Tag von heute, kurze Tabelle mit Mein Team, Torschützen per Tipp.
 - [x] `plan-pruefer` (NICHT ERFÜLLT, nachgebessert) und zwei Reviews auf Stufe `medium`, alle Funde behoben. 502 Tests grün.
-- [ ] Mac-App neu bauen, damit sie H3 und den neuen Grundton zeigt.
+- [x] Mac-App neu gebaut und in `/Applications` ersetzt (2026-12-01), Aussehen laut Entwickler „passt“.
 
 ## Entscheidungen
 
@@ -90,10 +90,9 @@ So passen Spieltag und Tabelle nebeneinander, sobald das Detail breit genug ist.
 
 ## Offene Fragen
 
-- Wie wirken die Flächen in der Mac-App nach dem neuen Build?
+-
 
 ## Nächste Schritte
 
-1. Mac-App neu bauen (`npm run tauri -- build`).
-2. Live-Abnahmen nachtragen: Formel 1 in Katar, NFL mit laufender Partie (Pläne Formel 1 und NFL).
-3. Phase 4 – Schritte beginnen, vorher fragen, ob etwas anderes ansteht.
+1. Live-Abnahmen nachtragen: Formel 1 in Katar, NFL mit laufender Partie (Pläne Formel 1 und NFL).
+2. Phase 4 – Schritte beginnen, vorher fragen, ob etwas anderes ansteht.
