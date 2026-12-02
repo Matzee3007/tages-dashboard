@@ -89,6 +89,21 @@ Bekannte offene Punkte, ohne Eile:
 - Fund 6 aus dem Review von PR #81 (Tag je Partie beim Sortieren nur einmal berechnen) bewusst nicht behoben.
 - Fehlversuche bei Spielberichten begrenzen: geparkt (Journal vom 2026-11-27).
 
+### Aus dem Ecosystem (2026-12-02): Stack-Pakete und `checks.sh`
+
+Eigener kleiner PR, gern vor dem nächsten Schritt der Phase ([[0032-stack-pakete-als-lokaler-marktplatz|ADR 0032]], Plan [[docs/plaene/2026-12-02-stack-pakete|Stack-Pakete]]).
+
+- [ ] In `.claude/settings.json` die Pakete einschalten (Block `enabledPlugins` anlegen oder ergänzen):
+
+  ```json
+  "enabledPlugins": {
+    "web-ts@ecosystem-stacks": true,
+      "supabase@ecosystem-stacks": true
+  }
+  ```
+- [ ] Hinweis `supabase`: Die SQL-Dateien liegen in `supabase/*.sql`, nicht in `supabase/migrations/`. Den Agent `supabase:rls-pruefer` deshalb mit Dateinamen aufrufen.
+- [ ] Prüfen: neue Session im Projekt starten, eine `.ts`-Datei ändern lassen, die Statusmeldung „Prettier und ESLint prüfen die Datei …“ erscheint.
+
 ## Passende Skills
 
 - `grill-with-docs`: Phase 4 klären, bevor ein Plan entsteht
