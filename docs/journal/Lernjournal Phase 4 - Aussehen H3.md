@@ -33,11 +33,11 @@ Gehört zu [[projects/tages-dashboard/docs/Projektvision|Projektvision]]. Sessio
 | Design | Orange wie bisher für Live, Mein Team und „neu“ | im Mock nicht zu viel | Entwickler |
 | Design | iPhone: Liste → Detail mit „‹ Sport“, Startwahl „Live zuerst“ | wie in Apple-Apps üblich | Entwickler |
 | Produkt | „Zuletzt“ in „Heute“ mit Ergebnissen der letzten 2 Tage | das Ergebnis von gestern fehlte sonst ([[projects/tages-dashboard/docs/adr/0015-aussehen-h3\|ADR 0015]], Nachtrag) | Entwickler |
-| Technik | Vorhandene Farb-Token auf H3-Werte setzen statt neue Token | alle Ansichten übernehmen den Grundton sofort | ungefragt |
-| Design | Torschützen per Tipp aufs Ergebnisfeld, nicht auf die ganze Zeile | der Knopf „Bericht“ steckt in der Zeile, ein Knopf im Knopf wäre ungültig | ungefragt |
-| Design | KI-News behalten die Gliederung je Absender, am Mac zwei Spalten | der Mock zeigte diesen Reiter nicht | ungefragt |
-| Design | Kurze Tabelle mit Platz 1 und Mein Team mit Nachbarn, Knopf „Mehr Plätze“ | Mein Team fehlte sonst (Review von PR #103) | ungefragt |
-| Prüfen | Nach einem Review auf Stufe `low`, das nur 2 KB des Diffs sah, ein zweites auf `medium` | sonst wäre der nachgebesserte Stand ungeprüft gemergt worden | ungefragt |
+| Technik | Vorhandene Farb-Token auf H3-Werte setzen statt neue Token | alle Ansichten übernehmen den Grundton sofort | ungefragt, bestätigt 2026-12-03 |
+| Design | Torschützen per Tipp aufs Ergebnisfeld, nicht auf die ganze Zeile | der Knopf „Bericht“ steckt in der Zeile, ein Knopf im Knopf wäre ungültig | ungefragt, bestätigt 2026-12-03 |
+| Design | KI-News behalten die Gliederung je Absender, am Mac zwei Spalten | der Mock zeigte diesen Reiter nicht | ungefragt, bestätigt 2026-12-03 |
+| Design | Kurze Tabelle mit Platz 1 und Mein Team mit Nachbarn, Knopf „Mehr Plätze“ | Mein Team fehlte sonst (Review von PR #103) | ungefragt, bestätigt 2026-12-03 |
+| Prüfen | Nach einem Review auf Stufe `low`, das nur 2 KB des Diffs sah, ein zweites auf `medium` | sonst wäre der nachgebesserte Stand ungeprüft gemergt worden | ungefragt, bestätigt 2026-12-03 |
 
 ## Befehle: Gegenproben
 
