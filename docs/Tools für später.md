@@ -30,5 +30,5 @@ Aufbau je Eintrag:
   ohne die echte Datenbank anzufassen. Ein eigenes Dockerfile braucht es dafür nicht.
 - **Warum noch nicht:** Das Projekt hat noch keine eigenen Tabellen. Vercel betreibt die App ohne Container, die Mac-App wird direkt auf
   macOS gebaut, und `npm ci` hält die Umgebung gleich (entschieden am 2026-11-04).
-- **Wann prüfen:** am Start von Phase 4, sobald die Schritte eigene Tabellen brauchen. Der Fahrplan sieht eine lokale Supabase ohnehin
+- **Wann prüfen:** sobald die Schritte eigene Tabellen brauchen (seit 2026-12-03 nach „Später“ verschoben, ADR 0016). Der Fahrplan sieht eine lokale Supabase ohnehin
   nicht vor Phase 4 vor.

@@ -59,3 +59,15 @@ Er wird vor dem Plan von Phase 4 in der Google Cloud Console geprüft. Geht er n
   Tagessummen.
 - Die Google Health API ist neu (v4, Abschaltung der Vorgängerin erst seit November 2026). Änderungen sind wahrscheinlich, die
   Tool-Notiz muss sie nachhalten.
+
+## Nachtrag 2026-12-03: zurückgestellt
+
+Der Test in der Google Cloud Console (2026-12-02) zeigt: Für „In Production“ verlangt Google einen App-Namen, eine Support-E-Mail und
+Links zu Startseite und Datenschutzerklärung. Deren Domain muss autorisiert sein, und `tages-dashboard-iota.vercel.app` lehnt Google ab
+(„muss eine private Top-Level-Domain sein“), weil `vercel.app` auf der Public Suffix List steht. Eine Brücken-App von Fitbit nach Apple
+Health gibt es laut Entwickler nicht mehr.
+
+Der Entwickler will vorerst keine eigene Domain kaufen (Domains gibt es nur zur Miete, höchstens 10 Jahre im Voraus). Die Schritte
+wandern deshalb in der Roadmap nach „Später“. Die Entscheidung für die Google Health API bleibt bestehen. Wieder aufgreifen, sobald eine
+eigene Domain in Frage kommt (dann eigenes ADR, Ausnahme von „Erst gratis“). Das Google-Cloud-Projekt `tages-dashboard` bleibt im
+Testmodus angelegt.
