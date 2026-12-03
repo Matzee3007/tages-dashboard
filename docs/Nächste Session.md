@@ -50,6 +50,10 @@ Stand vom 2026-11-30. Gehört zu [[projects/tages-dashboard/docs/Projektvision|P
   - Erwartet: laufende Partie mit „Q2 3:41“ o. Ä., Scoring-Plays bei laufenden Partien und den Seahawks unter dem richtigen Team, in „Heute“
     unter „Jetzt live“. Ergebnis im [[projects/tages-dashboard/docs/plaene/2026-11-25-nfl|Plan NFL]] bei Aufgabe 7 nachtragen.
 
+## KI-Radar
+
+- [ ] 2026-12-03 Neue Feeds für die KI-News-Kachel: Der Radar im Ecosystem liest seit ADR 0033 zusätzlich Anthropic News/Engineering/Research (Olshansk/rss-feeds), heise KI, TLDR AI, Ben's Bites und GitHub Trending; entscheiden, ob die Kachel sie auch zeigen soll (https://github.com/Matzee3007/claude-ecosystem/pull/290)
+
 ## Womit es weitergeht
 
 Seit 2026-11-30 hat das Dashboard das **Aussehen H3** (ADR 0015, PR #103): Neue Kacheln entstehen in diesem Stil, Sport-Kacheln brauchen
