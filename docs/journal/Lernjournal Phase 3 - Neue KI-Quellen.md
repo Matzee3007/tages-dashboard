@@ -80,6 +80,10 @@ Thema KI (404).
   sieht nach wackeligen Tests unter Last aus.
 - **Lösung:** keine, `checks.sh` erneut laufen lassen.
 - **Prüfen:** `bash checks.sh` mehrmals laufen lassen und auf Fehlschläge achten.
+- **Nachtrag 2026-12-03:** mit `fehler-diagnose` nicht nachstellbar. 59 Läufe von `npx vitest run` waren grün: 20 hintereinander, 15
+  mit 3 gleichzeitig, 24 mit 8 gleichzeitig und leerem Vite-Cache. Der langsamste Test brauchte unter Last 0,86 s (Grenze 5 s), die
+  Tests zu `leseArtikel` nutzen weder Netz noch Uhrzeit. Punkt geschlossen. **Regel:** Wird ein Test wieder zufällig rot, vor dem
+  nächsten Lauf Testname und Fehlermeldung aus der Ausgabe von `checks.sh` sichern.
 
 ## Aus dem Chat
 
