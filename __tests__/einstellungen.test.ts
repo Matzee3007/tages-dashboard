@@ -4,6 +4,7 @@ import {
   KACHELN,
   TEAMS_CHAMPIONS_LEAGUE,
   type FussballEinstellung,
+  type KachelEinstellung,
 } from "@/lib/einstellungen";
 import { HEUTE, reiterVon } from "@/lib/kacheln/reiter";
 
@@ -71,17 +72,27 @@ test("die Formel 1 steht nach der NFL im Reiter Sport, ohne Mein Team", () => {
 
 // Wächter für drei Grenzen aus dem Review von PR #95. Der Code der Reiter und der Übersicht verlässt sich darauf.
 // Wird einer dieser Tests rot, zuerst entscheiden, wie sich die Oberfläche verhalten soll, dann den Code anpassen.
-// Diese Arten liefern Einträge unter „Jetzt live“ (lib/kacheln/uebersicht.ts).
-const LIVE_ARTEN = ["fussball", "nfl", "formel-1"];
+// Diese Arten liefern Einträge unter „Jetzt live“: mit dem switch in uebersicht() (lib/kacheln/uebersicht.ts) abgleichen.
+// Der Typ macht Tippfehler und umbenannte Arten zum Fehler in npm run typecheck.
+const LIVE_ARTEN: readonly KachelEinstellung["art"][] = [
+  "fussball",
+  "nfl",
+  "formel-1",
+];
 
 test("jede Kachel ohne Gruppe hat einen eigenen Reiter, keiner heißt wie Heute oder eine Gruppe", () => {
-  const gruppen = new Set(KACHELN.flatMap((k) => (k.gruppe ? [k.gruppe] : [])));
-  const ohneGruppe = KACHELN.filter((k) => !k.gruppe).map((k) => k.titel);
+  const gruppen = new Set(
+    KACHELN.flatMap((k) => (k.gruppe != null ? [k.gruppe] : [])),
+  );
+  const ohneGruppe = KACHELN.filter((k) => k.gruppe == null).map(
+    (k) => k.titel,
+  );
   expect(new Set(ohneGruppe).size).toBe(ohneGruppe.length);
   expect([...gruppen, ...ohneGruppe]).not.toContain(HEUTE);
   for (const titel of ohneGruppe) expect(gruppen).not.toContain(titel);
 });
 
+// Der Link „Alles im Reiter …“ führt zu live[0].reiter (lib/kacheln/heute.tsx).
 test("Live kommt aus genau einem Reiter, denn „Alles im Reiter …“ führt nur zu einem", () => {
   const reiter = KACHELN.filter((k) => LIVE_ARTEN.includes(k.art)).map(
     reiterVon,
