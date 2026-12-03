@@ -4,7 +4,9 @@ import {
   KACHELN,
   TEAMS_CHAMPIONS_LEAGUE,
   type FussballEinstellung,
+  type KachelEinstellung,
 } from "@/lib/einstellungen";
+import { HEUTE, reiterVon } from "@/lib/kacheln/reiter";
 
 test("eine Tabelle von football-data.org verlangt die ids von football-data.org", () => {
   // npm run typecheck wird rot, wenn der Typ ein Team ohne footballData erlaubt.
@@ -66,4 +68,40 @@ test("die Formel 1 steht nach der NFL im Reiter Sport, ohne Mein Team", () => {
     aussehen: { farbe: "#0E8F82", kuerzel: "F1" },
     gruppe: "Sport",
   });
+});
+
+// Wächter für drei Grenzen aus dem Review von PR #95. Der Code der Reiter und der Übersicht verlässt sich darauf.
+// Wird einer dieser Tests rot, zuerst entscheiden, wie sich die Oberfläche verhalten soll, dann den Code anpassen.
+// Diese Arten liefern Einträge unter „Jetzt live“: mit dem switch in uebersicht() (lib/kacheln/uebersicht.ts) abgleichen.
+// Der Typ macht Tippfehler und umbenannte Arten zum Fehler in npm run typecheck.
+const LIVE_ARTEN: readonly KachelEinstellung["art"][] = [
+  "fussball",
+  "nfl",
+  "formel-1",
+];
+
+test("jede Kachel ohne Gruppe hat einen eigenen Reiter, keiner heißt wie Heute oder eine Gruppe", () => {
+  const gruppen = new Set(
+    KACHELN.flatMap((k) => (k.gruppe != null ? [k.gruppe] : [])),
+  );
+  const ohneGruppe = KACHELN.filter((k) => k.gruppe == null).map(
+    (k) => k.titel,
+  );
+  expect(new Set(ohneGruppe).size).toBe(ohneGruppe.length);
+  expect([...gruppen, ...ohneGruppe]).not.toContain(HEUTE);
+  for (const titel of ohneGruppe) expect(gruppen).not.toContain(titel);
+});
+
+// Der Link „Alles im Reiter …“ führt zu live[0].reiter (lib/kacheln/heute.tsx).
+test("Live kommt aus genau einem Reiter, denn „Alles im Reiter …“ führt nur zu einem", () => {
+  const reiter = KACHELN.filter((k) => LIVE_ARTEN.includes(k.art)).map(
+    reiterVon,
+  );
+  expect(new Set(reiter).size).toBeLessThanOrEqual(1);
+});
+
+test("Live und Neu stehen nie im selben Reiter, denn die Zahl der neuen Meldungen verdeckt den Live-Punkt", () => {
+  const live = KACHELN.filter((k) => LIVE_ARTEN.includes(k.art)).map(reiterVon);
+  const neu = KACHELN.filter((k) => k.art === "ki-news").map(reiterVon);
+  for (const reiter of neu) expect(live).not.toContain(reiter);
 });
