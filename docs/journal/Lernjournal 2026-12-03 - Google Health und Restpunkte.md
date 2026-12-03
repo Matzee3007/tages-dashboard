@@ -37,10 +37,10 @@ Phase 4 – Schritte, daraus wurde eine Klärung der Datenquelle und das Abarbei
 | Produkt | Vorerst keine eigene Domain, Schritte nach „Später“ | ADR 0016, Nachtrag 2026-12-03 | Entwickler |
 | Prüfen | Schlafende Funde aus PR #95 mit Wächter-Tests absichern statt umbauen | heute tritt keiner auf, der Test erzwingt die Entscheidung, wenn es so weit ist | Entwickler |
 | Prüfen | Wackelige Tests als „nicht nachstellbar“ schließen, beim nächsten Mal Ausgabe sichern | 59 Läufe grün, ohne Signal kein Fix | Entwickler |
-| Technik | Neben `jsdom` auch `tsx` nach `dependencies` | der Container startet mit `npx tsx`, gleicher Grund | ungefragt |
-| Bauen | README sagt, dass Inhalte fremder Quellen nicht unter die MIT-Lizenz fallen | sie gehören nicht dem Entwickler | ungefragt |
-| Prüfen | Bei PR #118 nach `low` ein zweites Review auf `medium` | `low` lässt Testdateien aus und hatte nichts geprüft | ungefragt |
-| Betrieb | Dependabot-Warnungen sofort mit `npm audit fix` schließen | 1 Warnung critical, nur Werkzeuge zum Entwickeln betroffen | ungefragt |
+| Technik | Neben `jsdom` auch `tsx` nach `dependencies` | der Container startet mit `npx tsx`, gleicher Grund | Entwickler (bestätigt 2026-12-03) |
+| Bauen | README sagt, dass Inhalte fremder Quellen nicht unter die MIT-Lizenz fallen | sie gehören nicht dem Entwickler | Entwickler (bestätigt 2026-12-03) |
+| Prüfen | Bei PR #118 nach `low` ein zweites Review auf `medium` | `low` lässt Testdateien aus und hatte nichts geprüft | Entwickler (bestätigt 2026-12-03) |
+| Betrieb | Dependabot-Warnungen sofort mit `npm audit fix` schließen | 1 Warnung critical, nur Werkzeuge zum Entwickeln betroffen | Entwickler (bestätigt 2026-12-03) |
 
 ## Befehle: Google-Doku holen und auswerten
 
@@ -135,7 +135,8 @@ die Annahme sichtbar und wird rot, sobald sie bricht. Eine Gegenprobe (Einstellu
 ### Dependabot-Warnungen
 
 GitHub vergleicht die Sperrdatei mit bekannten Lücken. `scope: development` heißt, das Paket steckt nur in Werkzeugen zum Entwickeln,
-nicht in der ausgelieferten App. Nach dem Merge zeigt GitHub die Warnung noch eine Weile als offen, bis es neu gescannt hat.
+nicht in der ausgelieferten App. Nach dem Merge zeigt GitHub die Warnung noch eine Weile als offen, bis es neu gescannt hat. Hier waren beide wenige Minuten nach
+PR #119 geschlossen (0 offene Warnungen).
 
 ### Sperrdatei und `--locked`
 
@@ -184,6 +185,5 @@ nicht passt. In Rust können mehrere Hauptversionen eines Pakets (hier `syn` 1, 
 
 ## Nächste Schritte
 
-1. Live-Abnahme NFL am Sonntag, Ergebnis im Plan NFL bei Aufgabe 7 nachtragen. Formel 1 beim nächsten Rennen.
-2. Fragen, was als neue Phase ansteht (Kandidaten unter „Später“ in der Projektvision).
-3. Prüfen, ob GitHub die Dependabot-Warnungen #5 und #6 nach dem Merge von PR #119 geschlossen hat.
+1. Fragen, was als neue Phase ansteht (Kandidaten unter „Später“ in der Projektvision). Die Live-Abnahmen Formel 1 und NFL sind laut
+   Entwickler erledigt (in den Plänen nachgetragen).
