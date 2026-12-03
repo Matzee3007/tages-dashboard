@@ -113,9 +113,8 @@ abgeschlossen (Regel „Phasenwechsel“ in der globalen `CLAUDE.md`).
 - [x] **Einschub – KI-Feature:** Zusammenfassung je Meldung der KI-News mit einem lokalen Sprachmodell
   ([[projects/tages-dashboard/docs/adr/0010-zusammenfassungen-vom-mac|ADR 0010]]), in drei Stufen: erster Modellaufruf, Evaluation mit
   Testsatz, Structured Output. Phase 3, Schritt 2 ruht so lange.
-- [ ] **Phase 4 – Schritte:** Server holt die Schritte über die Google Health API, Kachel mit
-  Tageswert, Tagesziel und Verlauf
-- [ ] **Später:** X-API (Kosten), weitere Wettbewerbe (z. B. DFB-Pokal, FA Cup), Push-Benachrichtigungen,
+- [ ] **Später:** Schritte (zurückgestellt am 2026-12-03, [[projects/tages-dashboard/docs/adr/0016-schritte-ueber-google-health-api|ADR 0016]]: Server holt sie über die Google Health API, Kachel mit Tageswert,
+  Tagesziel und Verlauf; braucht zuerst eine eigene Domain), X-API (Kosten), weitere Wettbewerbe (z. B. DFB-Pokal, FA Cup), Push-Benachrichtigungen,
   „als gelesen markieren“, Offline-Daten, Einstellungsseite, weitere Kacheln
 
 ### Fahrplan Phasen 1 bis 3
@@ -393,8 +392,8 @@ demnächst“, „Zuletzt“ und Mein Team. Vorbilder: Apple Sports und die Wett
 - **Ausgelesene Seiten:** Sie können ohne Vorwarnung brechen, sobald der Anbieter ihren Aufbau ändert.
 - **Abruf vom Server:** Die Feeds wurden bisher nur vom Mac aus abgerufen. Ob Anbieter wie YouTube Server-Adressen von Vercel gleich
   behandeln, zeigt erst der erste Deploy.
-- **Google Health API:** Ob die OAuth-App ohne Verifizierung auf „In Production“ gehen darf, ist vor dem Plan von Phase 4 zu prüfen.
-  Sonst laufen Anmeldungen nach 7 Tagen ab, und ADR 0016 wird neu aufgerollt.
+- **Google Health API:** „In Production“ verlangt Startseite und Datenschutzerklärung auf einer autorisierten Domain, `vercel.app`
+  lehnt Google ab (geprüft 2026-12-02). Ohne eigene Domain laufen Anmeldungen nach 7 Tagen ab (ADR 0016).
 - **Sicherheit:** Die App ist öffentlich erreichbar. Login ist Pflicht, der Refresh-Token von Google bleibt geheim auf dem Server.
 
 ## Offene Fragen
