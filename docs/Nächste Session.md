@@ -1,25 +1,25 @@
 ---
 titel: Nächste Session
 status: aktiv
-erstellt: 2026-11-30
+erstellt: 2026-12-03
 tags: [session, übergabe]
 ---
 
 # Nächste Session
 
-Stand vom 2026-11-30. Gehört zu [[projects/tages-dashboard/docs/Projektvision|Projektvision]], letztes Journal:
-[[projects/tages-dashboard/docs/journal/Lernjournal Phase 4 - Aussehen H3|Lernjournal Phase 4 - Aussehen H3]].
+Stand vom 2026-12-03. Gehört zu [[projects/tages-dashboard/docs/Projektvision|Projektvision]], letztes Journal:
+[[projects/tages-dashboard/docs/journal/Lernjournal 2026-12-03 - Google Health und Restpunkte|Lernjournal 2026-12-03 - Google Health und Restpunkte]].
 
 ## Stand bei Sessionende
 
-- **Branch:** `main` (nach dem Merge von PR #105, Journal und Übergabe)
+- **Branch:** `main` (nach dem Merge von PR #120, Journal und Übergabe)
 - **Offene PRs:** keine
 - **Nicht committet:** nichts
 - **Supabase:** gehostet, kein lokaler Container (so gewollt)
-- **Docker Desktop:** beendet (so gewollt). Damit läuft auch der Container `zusammenfassen` nicht: keine neuen Zusammenfassungen und
-  Spielberichte, bis Docker wieder läuft.
-- **Phase 3 – Sport:** abgeschlossen am 2026-11-27 (Bundesliga, Premier League, Champions League, Spielberichte, NFL, Formel 1, dazu
-  Reiter mit Übersicht „Heute“, ADR 0014)
+- **Docker Desktop:** läuft nicht. Damit läuft auch der Container `zusammenfassen` nicht: keine neuen Zusammenfassungen und Spielberichte,
+  bis Docker wieder läuft.
+- **Phase:** keine aktive. Phase 4 – Schritte ist nach „Später“ verschoben, weil Google für die Health API eine eigene Domain verlangt
+  ([[projects/tages-dashboard/docs/adr/0016-schritte-ueber-google-health-api|ADR 0016]], Nachtrag 2026-12-03).
 
 ## Vor dem Start
 
@@ -38,60 +38,39 @@ Stand vom 2026-11-30. Gehört zu [[projects/tages-dashboard/docs/Projektvision|P
 
    startet den Container `zusammenfassen` wieder, der alle 15 Minuten KI-News und Spielberichte erzeugt (ADR 0010, ADR 0013).
 
-## Wartet auf dich
-
-- [ ] **Live-Abnahme Formel 1 in Katar** (blockiert: nichts, Plan ist abgeschlossen)
-  - Ort: Dashboard in Production, Reiter „Sport“ und „Heute“. Qualifying Sa 28.11. 19:00, Rennen So 29.11. 17:00.
-  - Erwartet: Während der Session an ihr „läuft“ mit orangem Punkt, in „Heute“ unter „Jetzt live“ die Zeile „Qualifying läuft · Großer
-    Preis von Katar“ und am Reiter Sport ein Punkt. Nach dem Qualifying die Tabelle „Qualifying“, nach dem Rennen (Jolpica braucht etwas)
-    das „Rennergebnis“. Ergebnis im [[projects/tages-dashboard/docs/plaene/2026-11-27-formel-1|Plan Formel 1]] bei Aufgabe 6 nachtragen.
-- [ ] **Live-Abnahme NFL** (blockiert: nichts)
-  - Ort: Dashboard in Production, So 29.11. ab 19:00 (Woche 12).
-  - Erwartet: laufende Partie mit „Q2 3:41“ o. Ä., Scoring-Plays bei laufenden Partien und den Seahawks unter dem richtigen Team, in „Heute“
-    unter „Jetzt live“. Ergebnis im [[projects/tages-dashboard/docs/plaene/2026-11-25-nfl|Plan NFL]] bei Aufgabe 7 nachtragen.
-
 ## KI-Radar
 
 - [ ] 2026-12-03 Neue Feeds für die KI-News-Kachel: Der Radar im Ecosystem liest seit ADR 0033 zusätzlich Anthropic News/Engineering/Research (Olshansk/rss-feeds), heise KI, TLDR AI, Ben's Bites und GitHub Trending; entscheiden, ob die Kachel sie auch zeigen soll (https://github.com/Matzee3007/claude-ecosystem/pull/290)
 
 ## Womit es weitergeht
 
-Seit 2026-11-30 hat das Dashboard das **Aussehen H3** (ADR 0015, PR #103): Neue Kacheln entstehen in diesem Stil, Sport-Kacheln brauchen
-eine Kurzzeile.
+Alle Restpunkte der letzten Übergabe sind erledigt (Lizenz, Entscheidungen, wackelige Tests, Abhängigkeiten, Wächter für PR #95), die
+Live-Abnahmen von Formel 1 und NFL ebenso.
 
-**Phase 4 – Schritte** beginnt (Roadmap in der [[projects/tages-dashboard/docs/Projektvision|Projektvision]]): iPhone-Kurzbefehl schickt
-die Schritte aus Apple Health an die App, Kachel mit Tageswert, Tagesziel und Verlauf.
-
-1. **Zuerst fragen, ob vorher etwas anderes ansteht.** Vorschläge:
-   - **MIT-Lizenz** (aus dem Ecosystem, 2026-11-17): `LICENSE` im Wurzelordner, Rechteinhaber `Matzee3007` (kein Klarname), in der README
-     ein Abschnitt „Lizenz“. Eigener kleiner PR.
-   - **Software-Factory-Pilot** (aus dem Ecosystem, ADR 0027 dort): Plan `~/claude-ecosystem/docs/plaene/2026-11-23-software-factory.md`,
-     mit dem Versuch im Kopf beginnen. Koordinator ist eine Session in diesem Ordner, höchstens 2 Orca-Worker, Merge nur durch dich.
-   - Kleine offene Funde: `@types/jsdom` noch auf 30 (es gibt keine 31), jsdom unter `devDependencies`, obwohl der Container es zur Laufzeit
-     braucht; aus dem Review von PR #95 Reiternamen können kollidieren, „Alles im Reiter …“ führt nur zu einem Reiter, Abzeichen live und neu
-     im selben Reiter.
+1. **Zuerst fragen, was als Nächstes ansteht.** Es gibt keine geplante nächste Phase. Vorschläge:
+   - **Stack-Pakete einschalten** (aus dem Ecosystem, Block unten): eigener kleiner PR.
+   - **Neue Phase 4 aus „Später“** in der Projektvision wählen, z. B. weitere Wettbewerbe (DFB-Pokal, FA Cup), „als gelesen markieren“
+     bei den KI-News, Push-Benachrichtigungen, Offline-Daten, Einstellungsseite. Dann mit `/grill-with-docs` klären.
+   - **Schritte wieder aufnehmen**, falls eine eigene Domain in Frage kommt (eigenes ADR, Ausnahme von „Erst gratis“). Das Google-Cloud-
+     Projekt `tages-dashboard` liegt im Testmodus bereit.
+   - **Software-Factory-Pilot** (aus dem Ecosystem, ADR 0027 dort): Plan `~/claude-ecosystem/docs/plaene/2026-11-23-software-factory.md`.
+     Koordinator ist eine Session in diesem Ordner, höchstens 2 Orca-Worker, Merge nur durch dich.
    - Grenzen und Nutzungsbedingungen von Jolpica nachlesen (Annahme 4/s, 500/Std.), z. B. mit dem Agent `quellen-leser`.
-2. **`docs/Tools für später.md` prüfen:** Dort ist für den Start von Phase 4 die **lokale Supabase über Docker** vorgemerkt, sobald die
-   Schritte eigene Tabellen brauchen. Daran erinnern.
-3. Phase 4 mit `/grill-with-docs` klären (Kurzbefehl, eigener geheimer Schlüssel für den Eingang laut Prinzip 2, Tabelle, Tagesziel), dann
-   Mock und Plan.
-
-Anstehende Entscheidungen, am Anfang der Session: die 5 Zeilen „ungefragt“ im
-[[projects/tages-dashboard/docs/journal/Lernjournal Phase 4 - Aussehen H3|Journal vom 2026-11-30]] bestätigen oder umdrehen (Farb-Token,
-Torschützen per Tipp aufs Ergebnis, KI-News je Absender, kurze Tabelle mit „Mehr Plätze“, zweites Review auf `medium`).
+2. Am Start einer neuen Phase `docs/Tools für später.md` prüfen (lokale Supabase über Docker ist an die Schritte gebunden).
 
 Parkplätze mit Termin:
 
 - **NFL-Playoffs** (Projektvision, Offene Fragen): Anfang Januar 2027 aufgreifen, vor dem Ende der Regular Season.
+- **K.-o.-Phase der Champions League** (Projektvision, Offene Fragen): aufgreifen, wenn die Ligaphase endet (27. Januar 2027).
 
 Bekannte offene Punkte, ohne Eile:
 
-- Wackelige Tests: Beim ersten Lauf von `checks.sh` am 2026-11-19 waren 2 Tests rot (einer zu `leseArtikel`), danach grün. Mit
-  `fehler-diagnose` eingrenzen.
 - Beobachten, ob die KI-News-Kachel mit 14 Absendern unter 8 Sekunden bleibt.
 - Hausfarben und Zonenfarben sind nicht mit den offiziellen Farben abgeglichen.
 - Fund 6 aus dem Review von PR #81 (Tag je Partie beim Sortieren nur einmal berechnen) bewusst nicht behoben.
 - Fehlversuche bei Spielberichten begrenzen: geparkt (Journal vom 2026-11-27).
+- Wird ein Test wieder zufällig rot: vor dem nächsten Lauf Testname und Fehlermeldung aus `checks.sh` sichern (Journal vom 2026-11-19,
+  Nachtrag).
 
 ### Aus dem Ecosystem (2026-12-02): Stack-Pakete und `checks.sh`
 
@@ -110,6 +89,5 @@ Eigener kleiner PR, gern vor dem nächsten Schritt der Phase ([[0032-stack-paket
 
 ## Passende Skills
 
-- `grill-with-docs`: Phase 4 klären, bevor ein Plan entsteht
-- `plan-schreiben`: Plan der Schritte nach Mock und Befragung
-- `assistent-bauen`: geheimen Schlüssel für den Eingang des Kurzbefehls in `.env` und bei Vercel eintragen
+- `grill-with-docs`: eine neue Phase klären, bevor ein Plan entsteht
+- `plan-schreiben`: Plan der neuen Phase nach Mock und Befragung
