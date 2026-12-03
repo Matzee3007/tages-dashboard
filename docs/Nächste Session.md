@@ -38,6 +38,10 @@ Stand vom 2026-12-03. Gehört zu [[projects/tages-dashboard/docs/Projektvision|P
 
    startet den Container `zusammenfassen` wieder, der alle 15 Minuten KI-News und Spielberichte erzeugt (ADR 0010, ADR 0013).
 
+## KI-Radar
+
+- [ ] 2026-12-03 Neue Feeds für die KI-News-Kachel: Der Radar im Ecosystem liest seit ADR 0033 zusätzlich Anthropic News/Engineering/Research (Olshansk/rss-feeds), heise KI, TLDR AI, Ben's Bites und GitHub Trending; entscheiden, ob die Kachel sie auch zeigen soll (https://github.com/Matzee3007/claude-ecosystem/pull/290)
+
 ## Womit es weitergeht
 
 Alle Restpunkte der letzten Übergabe sind erledigt (Lizenz, Entscheidungen, wackelige Tests, Abhängigkeiten, Wächter für PR #95), die
