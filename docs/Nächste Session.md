@@ -41,6 +41,7 @@ Stand vom 2026-12-03. Gehört zu [[projects/tages-dashboard/docs/Projektvision|P
 ## KI-Radar
 
 - [ ] 2026-12-03 Neue Feeds für die KI-News-Kachel: Der Radar im Ecosystem liest seit ADR 0033 zusätzlich Anthropic News/Engineering/Research (Olshansk/rss-feeds), heise KI, TLDR AI, Ben's Bites und GitHub Trending; entscheiden, ob die Kachel sie auch zeigen soll (https://github.com/Matzee3007/claude-ecosystem/pull/290)
+- [ ] 2026-12-06 chrome-devtools-mcp einrichten: Claude sieht in der laufenden Web-App Konsole, Netzwerk, Performance-Traces und Barrierefreiheit; nur hier in `.mcp.json` mit fester Version statt `@latest` und `--isolated --no-usage-statistics --no-performance-crux` (Nutzungsdaten gehen sonst an Google), vorher im Repo von chrome-devtools-mcp `docs/configuration.md` lesen, ob `--isolated` wirklich ohne deine Anmeldungen läuft, und gegen Claude in Chrome und Playwright abgrenzen (https://github.com/ChromeDevTools/chrome-devtools-mcp)
 
 ## Womit es weitergeht
 
