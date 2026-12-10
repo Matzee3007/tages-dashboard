@@ -55,7 +55,8 @@ Live-Abnahmen von Formel 1 und NFL ebenso.
    - **Schritte wieder aufnehmen**, falls eine eigene Domain in Frage kommt (eigenes ADR, Ausnahme von „Erst gratis“). Das Google-Cloud-
      Projekt `tages-dashboard` liegt im Testmodus bereit.
    - **Software-Factory-Pilot** (aus dem Ecosystem, ADR 0027 dort): Plan `~/claude-ecosystem/docs/plaene/2026-11-23-software-factory.md`.
-     Koordinator ist eine Session in diesem Ordner, höchstens 2 Orca-Worker, Merge nur durch dich.
+     Koordinator ist eine Session in diesem Ordner, höchstens 2 Orca-Worker, Merge nur durch dich. Seit 2026-12-08 der erste
+     Bauabschnitt des Orchestrators (ADR 0036 im Ecosystem): Mit Aufgabe 1 beginnen (Label `factory`, Issue-Vorlage, drei Pilot-Issues).
    - Grenzen und Nutzungsbedingungen von Jolpica nachlesen (Annahme 4/s, 500/Std.), z. B. mit dem Agent `quellen-leser`.
 2. Am Start einer neuen Phase `docs/Tools für später.md` prüfen (lokale Supabase über Docker ist an die Schritte gebunden).
 
