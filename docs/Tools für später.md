@@ -32,3 +32,15 @@ Aufbau je Eintrag:
   macOS gebaut, und `npm ci` hält die Umgebung gleich (entschieden am 2026-11-04).
 - **Wann prüfen:** sobald die Schritte eigene Tabellen brauchen (seit 2026-12-03 nach „Später“ verschoben, ADR 0016). Der Fahrplan sieht eine lokale Supabase ohnehin
   nicht vor Phase 4 vor.
+
+## chrome-devtools-mcp
+
+- **Link:** https://github.com/ChromeDevTools/chrome-devtools-mcp, BSD-3-Clause (npm, Version 1.17.0). Allgemeine Notiz:
+  [[chrome-devtools-mcp]], Vorlage für `.mcp.json`:
+  [[projects/musik-app/docs/tools/chrome-devtools-mcp - Einrichtung|chrome-devtools-mcp - Einrichtung (musik-app)]].
+- **Was:** MCP-Server von Google. Er startet ein eigenes Chrome und misst Ladezeiten (Performance-Trace), prüft mit Lighthouse z. B. die
+  Barrierefreiheit und untersucht den Speicher.
+- **Warum noch nicht:** Fast alle Seiten liegen hinter dem Login. Mit `--isolated` startet Chrome laut Doku mit einem leeren Profil, der
+  Entwickler müsste sich in jeder Sitzung neu anmelden. Konsole und Netzwerk liest auch Claude in Chrome (geprüft am 2026-12-28).
+- **Wann prüfen:** wenn Ladezeit oder Barrierefreiheit gezielt besser werden soll. Dann mit fester Version, `--isolated`,
+  `--no-usage-statistics` und `--no-performance-crux`, sonst gehen Nutzungsdaten und Adressen an Google.
