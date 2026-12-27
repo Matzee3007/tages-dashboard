@@ -350,6 +350,11 @@ export const ABSENDER: AbsenderEinstellung[] = [
     feeds: ["https://www.latent.space/feed"],
   },
   {
+    name: "TLDR AI",
+    aussehen: { farbe: "#C4D45A" },
+    feeds: ["https://tldr.tech/api/rss/ai"],
+  },
+  {
     name: "Hacker News",
     aussehen: { farbe: "#B5B5AA", marke: "#FF6600" },
     feeds: ["https://hnrss.org/newest?q=AI&points=100"],
