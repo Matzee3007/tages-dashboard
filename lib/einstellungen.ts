@@ -279,12 +279,9 @@ export const ABSENDER: AbsenderEinstellung[] = [
   {
     name: "Claude Updates",
     aussehen: { farbe: "#9AAE7E", marke: "#C15F3C" },
-    feeds: ["https://platform.claude.com/docs/en/release-notes/feed.xml"],
-    seiten: [
-      {
-        url: "https://support.claude.com/en/articles/12138966-release-notes",
-        art: "versionshinweise",
-      },
+    feeds: [
+      "https://platform.claude.com/docs/en/release-notes/feed.xml",
+      "https://claude.com/changelog/rss.xml",
     ],
   },
   {

@@ -1,7 +1,7 @@
 import { parse, type HTMLElement } from "node-html-parser";
 import { istWebLink, type Meldung } from "@/lib/kacheln/ki-news/feed";
 
-export type SeitenArt = "anthropic" | "claude-artikel" | "versionshinweise";
+export type SeitenArt = "anthropic" | "claude-artikel";
 
 const MONATE = [
   "january",
@@ -96,50 +96,12 @@ function leseClaudeArtikel(wurzel: HTMLElement, url: string): Meldung[] {
   });
 }
 
-// Hilfe-Center: Jede <h3> beginnt einen Tag, jeder ganz fette Absatz danach ist ein Eintrag. Eine <h2> (Monat)
-// beendet den laufenden Tag.
-// Alle Einträge eines Tages zeigen auf denselben Anker und werden eine Meldung.
-function leseVersionshinweise(wurzel: HTMLElement, url: string): Meldung[] {
-  const tage: { id: string; zeit: string | null; titel: string[] }[] = [];
-  for (const element of wurzel.querySelectorAll(
-    "article h2, article h3, article p",
-  )) {
-    if (element.tagName === "H2") {
-      tage.push({ id: "", zeit: null, titel: [] });
-      continue;
-    }
-    if (element.tagName === "H3") {
-      const id = element.getAttribute("id") ?? "";
-      tage.push({ id, zeit: datumAusText(element.text), titel: [] });
-      continue;
-    }
-    // Ganz fett: Ohne Leerraum ist der Absatz genau der Text seiner <b>-Teile.
-    const ohneLeerraum = (text: string) => text.replace(/\s/g, "");
-    const fett = element
-      .querySelectorAll("b")
-      .map((teil) => teil.text)
-      .join("");
-    const titel = titelAus(element);
-    if (titel && ohneLeerraum(titel) === ohneLeerraum(fett)) {
-      tage.at(-1)?.titel.push(titel);
-    }
-  }
-  return tage.flatMap((tag) =>
-    meldung(
-      tag.titel.join(" · "),
-      tag.id ? absoluterLink(`#${tag.id}`, url) : null,
-      tag.zeit,
-    ),
-  );
-}
-
 const LESER: Record<
   SeitenArt,
   (wurzel: HTMLElement, url: string) => Meldung[]
 > = {
   anthropic: leseAnthropic,
   "claude-artikel": leseClaudeArtikel,
-  versionshinweise: leseVersionshinweise,
 };
 
 export function leseSeite(

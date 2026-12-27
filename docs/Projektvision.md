@@ -183,7 +183,7 @@ Absender und Kanäle (am 2026-11-04 von diesem Rechner aus abgerufen, die Seiten
 | Absender | Feeds | Seiten zum Auslesen |
 |---|---|---|
 | Anthropic | YouTube `UCrDwWp7EBBv4NwvScIpBDOA`, `transformer-circuits.pub/feed.xml` | `anthropic.com/news`, `/research`, `/engineering`, `/research/team/frontier-red-team` (Ziel von `red.anthropic.com`), `claude.com/resources/articles` (Ziel von `claude.com/blog`) |
-| Claude Updates | `platform.claude.com/docs/en/release-notes/feed.xml` | `support.claude.com/en/articles/12138966-release-notes` |
+| Claude Updates | `platform.claude.com/docs/en/release-notes/feed.xml`, `claude.com/changelog/rss.xml` | |
 | OpenAI | `openai.com/news/rss.xml` | |
 | Google DeepMind | `deepmind.google/blog/rss.xml` | |
 | Andrej Karpathy | `karpathy.bearblog.dev/feed/`, `karpathy.github.io/feed.xml`, YouTube `UCXUPKJO5MZQN11PqgIvyuvQ` | |

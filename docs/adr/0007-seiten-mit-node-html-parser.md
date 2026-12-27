@@ -41,3 +41,13 @@ das auf allen drei Websites (geprüft 2026-11-07). Das vorhandene `fast-xml-pars
 
 Dependabot hat node-html-parser mit PR #56 von 9.0.5 auf 9.0.7 gehoben. Ab 9.0.6 entschlüsselt `getAttribute` Attributwerte nach den
 HTML-Regeln für Attribute. Links mit `&amp;` werden damit so gelesen wie im Browser. Ein Test hält das fest (`__tests__/ki-news-seiten.test.ts`).
+
+## Nachtrag 2026-12-28: Versionshinweise über einen Feed
+
+Anthropic hat die Versionshinweise vom Hilfe-Center nach `claude.com/changelog` verschoben und bietet dort einen eigenen Feed an
+(`claude.com/changelog/rss.xml`). Vom Entwickler gewählt: Claude Updates liest den Feed, der Leser `versionshinweise` entfällt.
+
+- **Jeder Eintrag ist eine eigene Meldung.** Das ersetzt „eine Meldung pro Tag“ vom 2026-11-07: Damals hatten alle Einträge eines Tages
+  denselben Link, jetzt hat jeder einen eigenen, dazu eine Uhrzeit.
+- **Verworfen:** weiter eine Zeile pro Tag. An Tagen mit über 10 Einträgen würde sie sehr lang und könnte nur auf einen Link zeigen.
+- **Folge:** An vollen Tagen zeigt die Kachel nur die 3 neuesten Einträge.
