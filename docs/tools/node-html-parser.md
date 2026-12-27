@@ -17,8 +17,8 @@ Node.js hat dafür nichts eingebaut, `fast-xml-parser` versteht nur sauberes XML
 
 ## Wofür nutzen wir es?
 
-Zum Auslesen der Kanäle ohne Feed in `lib/kacheln/ki-news/seiten.ts`: die Seiten von Anthropic, die Artikel auf `claude.com` und die
-Versionshinweise im Hilfe-Center. Vom Entwickler am 2026-11-07 gewählt. `cheerio` ginge auch, bringt aber 11 Unterpakete mit statt 2, und
+Zum Auslesen der Kanäle ohne Feed in `lib/kacheln/ki-news/seiten.ts`: die Seiten von Anthropic und die Artikel auf
+`claude.com` (bis 2026-12-28 auch die Versionshinweise im Hilfe-Center). Vom Entwickler am 2026-11-07 gewählt. `cheerio` ginge auch, bringt aber 11 Unterpakete mit statt 2, und
 reguläre Ausdrücke direkt auf dem Text wären schwerer zu lesen.
 
 ## Wichtige Begriffe
@@ -40,7 +40,6 @@ Ab 9.0.6 entschlüsselt `getAttribute` Werte nach den HTML-Regeln für Attribute
 |---|---|
 | `anthropic` | jedes `[data-listing-row]`: Titel aus `<h3>`, Link vom `<a>` um oder in der `<h3>`, Datum aus `<time>` |
 | `claude-artikel` | jedes `<a href>` mit einer `<h3>` darin, Datum aus dem ersten Element mit Text wie `Nov 5, 2026` |
-| `versionshinweise` | `article h3, article p` der Reihe nach: `<h3>` mit Datum beginnt einen Tag, ganz fette Absätze sind Einträge |
 
 ## Alle benutzten Befehle
 
@@ -51,4 +50,8 @@ npm view node-html-parser time --json             # Veröffentlichungsdaten alle
 
 ## Fehler
 
-Noch keine.
+**`Kanal https://support.claude.com/… ließ sich nicht laden: Keine Meldung auf der Seite gefunden`** (2026-12-28):
+
+- Ursache: Anthropic hat die Versionshinweise nach `claude.com/changelog` verschoben (Weiterleitung 302) und die Seite neu aufgebaut.
+- Lösung: Die neue Seite bietet einen Feed an, der Leser `versionshinweise` ist entfernt (ADR 0007, Nachtrag 2026-12-28). Bei einem
+  Umbau zuerst im HTML nach `application/rss+xml` suchen, bevor ein Leser angepasst wird.
