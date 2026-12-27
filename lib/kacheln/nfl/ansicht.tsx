@@ -30,6 +30,18 @@ function Spielfrei({ teams, mein }: { teams: TeamStand[]; mein: boolean }) {
   );
 }
 
+// Playoffs: Partien, deren Teams noch nicht feststehen, als ein Satz statt als Zeilen mit Platzhaltern (Plan NFL-Playoffs).
+function OffenePartien({ anzahl }: { anzahl: number }) {
+  if (anzahl === 0) return null;
+  return (
+    <p className="border-t border-rand px-[18px] py-2 text-[12.5px] text-gedaempft">
+      {anzahl === 1
+        ? "1 Partie steht noch nicht fest"
+        : `${anzahl} Partien stehen noch nicht fest`}
+    </p>
+  );
+}
+
 // Die Linie steht nur in der Conference nach Seed 7: Bis dorthin reicht es für die Playoffs (Plan NFL, Mock).
 const PLAYOFF_SEEDS = 7;
 
@@ -157,6 +169,7 @@ export function NflAnsicht({
           jetzt={jetzt}
           ganzText="Ganze Woche"
         />
+        <OffenePartien anzahl={daten.offen} />
         {!meinSpielfrei && spielfrei}
       </Flaeche>
       <Flaeche>

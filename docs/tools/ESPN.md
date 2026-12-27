@@ -58,6 +58,14 @@ Felder `wins`, `losses`, `ties`, `playoffSeed`; 15 Min., live frisch), Scoring-P
 `period.number`, `clock.displayValue`, `type.abbreviation`, `text`, `team.id`; nur laufende Partien und Mein Team, beendet 24 Std.). Der
 Kalender wechselt die Woche schon am Mittwoch 08:00 UTC, die Kachel hält die alte Woche nach der Regel aller Wettbewerbe bis Mitternacht.
 
+**NFL-Playoffs** (Plan NFL-Playoffs, geprüft am 2026-12-28): dieselbe Adresse mit `seasontype=3`, `week` ist die Runde (2026/27: 1 Wild Card,
+2 Divisional Round, 3 Conference Championships, 4 Super Bowl). Die Runden stehen im Kalender unter `Postseason`, der Name in `label`. In der
+Vorsaison war Runde 4 der Pro Bowl und der Super Bowl Runde 5, deshalb kommen Nummer und Name immer aus dem Kalender. Platzhalter:
+
+- **Team steht nicht fest:** `team.id` ist `-1` (Heim) oder `-2` (Gast), Name `TBD`. Die Kachel zählt solche Partien nur.
+- **Uhrzeit steht nicht fest:** `competitions[0].timeValid` ist `false`, `date` trägt den richtigen Tag mit 05:00 UTC. Gilt auch in der Regular
+  Season: Am 2026-12-28 traf das alle 16 Partien der Woche 18. Die Kachel zeigt dann „offen“ (`zeitOffen`).
+
 Zum Ausprobieren im Terminal:
 
 ```bash

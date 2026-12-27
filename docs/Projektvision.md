@@ -366,6 +366,9 @@ Entscheidungen zu Schritt 5 (NFL) vom 2026-11-24/25, Mock `assets/mocks/2026-11-
   Mein Team, damit die Karte kurz bleibt und es weniger Abrufe gibt.
 - **Tabelle:** die Division von Mein Team (NFC West) und darunter die Conference als Ausschnitt mit Seed und Linie nach Seed 7.
 - **Breite:** eine Spalte wie die anderen Kacheln. **In „Heute“:** Chip „6–4 · Seed 8“.
+- **Nachtrag 2026-12-28, Playoffs** (Plan [[projects/tages-dashboard/docs/plaene/2026-12-28-nfl-playoffs|NFL-Playoffs]]): Nach Woche 18 zeigt die
+  Kachel die Runden von Wild Card bis Super Bowl. Die Tabellen bleiben stehen, einen Turnierbaum gibt es vorerst nicht. Partien ohne feste
+  Teams ersetzt ein Satz („6 Partien stehen noch nicht fest“), eine fehlende Uhrzeit heißt „offen“.
 
 Entscheidungen zu Schritt 4 (Formel 1) vom 2026-11-25/27, Mock `assets/mocks/2026-11-26-formel-1.html`, Plan
 [[projects/tages-dashboard/docs/plaene/2026-11-27-formel-1|Formel 1]]:
@@ -406,7 +409,5 @@ demnächst“, „Zuletzt“ und Mein Team. Vorbilder: Apple Sports und die Wett
 - Parkplatz: RAG „Frag meine News“ (erst passende Zusammenfassungen suchen, dann antworten lassen). Wieder aufgreifen, wenn Stufe 3 des
   KI-Features zwei Wochen im Alltag läuft.
 - Parkplatz: Agent mit Werkzeugen für die KI-News. Wieder aufgreifen, wenn Stufe 3 des KI-Features zwei Wochen im Alltag läuft.
-- Parkplatz: Playoffs der NFL (Wild Card bis Super Bowl, `seasontype=3`). Die Kachel liest nur die Regular Season und bleibt danach auf
-  Woche 18 stehen (Review von PR #98). Wieder aufgreifen Anfang Januar 2027, vor dem Ende der Regular Season.
 - Parkplatz: K.-o.-Phase der Champions League (Hin- und Rückspiel, keine Tabelle). Wieder aufgreifen, wenn die Ligaphase endet
   (27. Januar 2027).

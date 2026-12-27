@@ -199,3 +199,57 @@ test("Scoring-Plays erscheinen nach einem Tipp aufs Ergebnis unter dem Team", ()
   const gast = zeile.querySelector('[data-seite="gast"]') as HTMLElement;
   expect(within(gast).getByText("Q2 1:55 TD Higgins 31 Yd pass")).toBeDefined();
 });
+
+test.each([
+  [6, "6 Partien stehen noch nicht fest"],
+  [1, "1 Partie steht noch nicht fest"],
+])("Playoffs: %i offene Partien stehen als Satz da", (offen, satz) => {
+  render(
+    <NflAnsicht
+      daten={{
+        ...daten(["26"]),
+        titel: "Wild Card",
+        tage: ["2027-01-16", "2027-01-17", "2027-01-18"],
+        partien: [],
+        spielfrei: [],
+        offen,
+      }}
+    />,
+  );
+  expect(
+    screen.getByRole("heading", { name: "Wild Card · Sa 16. – Mo 18. Januar" }),
+  ).toBeDefined();
+  expect(screen.getByText(satz)).toBeDefined();
+});
+
+test("ohne offene Partien kein Satz", () => {
+  render(<NflAnsicht daten={daten(["26"])} jetzt={DIENSTAG} />);
+  expect(screen.queryByText(/noch nicht fest/)).toBeNull();
+});
+
+test("Steht nur der Tag fest, zeigt die Partie „offen“ statt der Uhrzeit", () => {
+  const team = { logo: null, tore: null };
+  render(
+    <NflAnsicht
+      daten={{
+        ...daten(["26"]),
+        spielfrei: [],
+        partien: [
+          {
+            id: "w18",
+            anstoss: "2027-01-10T05:00Z",
+            zeitOffen: true,
+            status: "vorher",
+            minute: null,
+            heim: { ...team, id: "14", name: "Rams" },
+            gast: { ...team, id: "26", name: "Seahawks" },
+            tore: [],
+          },
+        ],
+      }}
+      jetzt={new Date("2027-01-08T12:00:00Z")}
+    />,
+  );
+  const tag = screen.getByRole("group", { name: "Sonntag, 10. Januar" });
+  expect(within(tag).getByTestId("feld").textContent).toBe("offen");
+});

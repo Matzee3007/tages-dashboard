@@ -127,3 +127,18 @@ test("ohne Seed zeigt der Chip nur die Bilanz", () => {
   ohne.division = [{ ...ohne.division![1], seed: null }];
   expect(nflKurz(ohne).meinTeam[0].platz).toEqual({ text: "6–4", zone: null });
 });
+
+test("ausgeschieden oder Freilos in den Playoffs: keine Partie, der Chip bleibt", () => {
+  const andere = partie(
+    "wc",
+    "vorher",
+    "2027-01-16T21:30Z",
+    ["8", "Lions"],
+    ["9", "Packers"],
+  );
+  expect(nflKurz(daten([andere])).meinTeam[0]).toMatchObject({
+    name: "Seahawks",
+    partie: null,
+    platz: { text: "6–4 · Seed 8" },
+  });
+});

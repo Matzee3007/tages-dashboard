@@ -123,21 +123,21 @@ export function waehleWoche(wochen: Woche[], tageJeWoche: (woche: Woche) => stri
 
 **Schnittstellen:** Nutzt `NflDaten.offen` und `Partie.zeitOffen`.
 
-- [ ] **Schritt 1: Fehlschlagende Tests**
+- [x] **Schritt 1: Fehlschlagende Tests**
   - Überschrift `Wild Card · …` mit den Tagen; bei `offen: 6` und ohne Partien der Satz `6 Partien stehen noch nicht fest`, bei `offen: 1`
     `1 Partie steht noch nicht fest`, bei `offen: 0` kein Satz.
   - Partie mit `zeitOffen`: In der Kachel, in „Heute“ und in der Kurzzeile steht keine Uhrzeit `06:00`, in Kachel und „Heute“ dafür `offen`,
     der Tag bleibt.
   - `nflKurz` ohne Partie der Seahawks und ohne Bye: `partie: null`, der Chip bleibt.
-- [ ] **Schritt 2:** `npx vitest run __tests__/nfl-ansicht.test.tsx __tests__/nfl-kurz.test.ts` → rot
-- [ ] **Schritt 3:** umsetzen. Der Satz sieht aus wie die Zeile „Spielfrei“ (klein, gedämpft), keine neue Oberfläche.
-- [ ] **Schritt 4:** derselbe Befehl → grün
-- [ ] **Schritt 5:** `bash checks.sh`, Commit „Show open NFL games and times“
+- [x] **Schritt 2:** `npx vitest run __tests__/nfl-ansicht.test.tsx __tests__/nfl-kurz.test.ts` → rot
+- [x] **Schritt 3:** umsetzen. Der Satz sieht aus wie die Zeile „Spielfrei“ (klein, gedämpft), keine neue Oberfläche.
+- [x] **Schritt 4:** derselbe Befehl → grün
+- [x] **Schritt 5:** `bash checks.sh`, Commit „Show open NFL games and times“
 
 ### Aufgabe 4: Doku, Prüfung, PR und Abnahme
 
-- [ ] **Schritt 1:** `docs/tools/ESPN.md` (Playoffs, `timeValid`, Platzhalter-Teams, Pro Bowl), Glossar (Runde), Projektvision (Parkplatz auflösen,
+- [x] **Schritt 1:** `docs/tools/ESPN.md` (Playoffs, `timeValid`, Platzhalter-Teams, Pro Bowl), Glossar (Runde), Projektvision (Parkplatz auflösen,
       Entscheidungen vom 2026-12-28).
-- [ ] **Schritt 2:** gegen ESPN laden: `ladeNfl` für den 7. und den 14. Januar 2027, Ausgabe im PR nennen.
+- [x] **Schritt 2:** gegen ESPN laden: `ladeNfl` für den 7. und den 14. Januar 2027, Ausgabe im PR nennen.
 - [ ] **Schritt 3:** `plan-pruefer`, PR, `/code-review low`, Funde mit dem Entwickler, Merge.
 - [ ] **Schritt 4: Abnahme durch den Entwickler** live ab dem 13. Januar (Wild Card), Ergebnis hier eintragen, dann `status: abgeschlossen`.

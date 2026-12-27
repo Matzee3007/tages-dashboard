@@ -316,3 +316,20 @@ test("die Startwahl überspringt Wettbewerbe, deren Abruf fehlschlug", () => {
   );
   expect(startWettbewerb([pl, bl], JETZT)).toBe("bundesliga");
 });
+
+test("Steht nur der Tag der nächsten Partie fest, nennt die Kurzzeile keine Uhrzeit", () => {
+  const w18: Partie = {
+    ...partie(
+      "w18",
+      "vorher",
+      "2027-01-10T05:00Z",
+      ["14", "Rams"],
+      ["26", "Seahawks"],
+    ),
+    zeitOffen: true,
+  };
+  expect(kurzzeile(fussball("nfl", [w18], ["26"]))).toEqual({
+    text: "Rams – Seahawks · So 10. Januar",
+    live: false,
+  });
+});
