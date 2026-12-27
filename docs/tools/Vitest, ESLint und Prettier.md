@@ -17,6 +17,9 @@ von musik-app: [[projects/musik-app/docs/tools/Vitest, ESLint und Prettier|Vites
   „The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively …“.
 - **Prettier 3.9.10**, fest eingetragen (`--save-exact`), damit die Formatierung nicht mit einem Update wechselt.
 
+- **Stack-Paket `web-ts`** (seit 2026-12-28, eingeschaltet in `.claude/settings.json`): Ein Hook formatiert jede von Claude mit `Edit` oder
+  `Write` geänderte Code-Datei mit Prettier und prüft sie mit ESLint. Änderungen über die Shell sieht er nicht, `checks.sh` bleibt nötig.
+
 ## Erster Test
 
 `__tests__/page.test.tsx`: Die Startseite zeigt die Überschrift „Tages-Dashboard“. Erst rot gegen die

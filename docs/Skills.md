@@ -20,6 +20,7 @@ Die Skills des Ecosystems (`journal`, `naechste-session`, `grill-with-docs`, `pl
 
 | Skill | Quelle | Seit | Wofür | Aufruf |
 |---|---|---|---|---|
+| `supabase-postgres-best-practices` | Stack-Paket `supabase` (Ecosystem, ADR 0032 dort) | 2026-12-28 | Regeln für SQL, Indizes und Rechte in Postgres | `supabase:supabase-postgres-best-practices` |
 
 ## Geplant
 

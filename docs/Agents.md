@@ -19,6 +19,7 @@ stehen im [[docs/Agents|Agents-Katalog]] (`~/claude-ecosystem/docs/Agents.md`).
 
 | Agent | Seit | Wofür | Werkzeuge | Aufruf |
 |---|---|---|---|---|
+| `rls-pruefer` (Stack-Paket `supabase`, liegt im Ecosystem) | 2026-12-28 | prüft die Zugriffsregeln (RLS) der Datenbank | Read, Grep, Glob | `supabase:rls-pruefer` mit Dateinamen aufrufen: Das SQL liegt in `supabase/*.sql`, nicht in `supabase/migrations/` |
 
 ## Neuen Agent einführen
 
