@@ -195,6 +195,7 @@ Absender und Kanäle (am 2026-11-04 von diesem Rechner aus abgerufen, die Seiten
 | Hugging Face | `huggingface.co/blog/feed.xml` | |
 | Import AI | `jack-clark.net/feed/` | |
 | Latent Space | `latent.space/feed` | |
+| TLDR AI | `tldr.tech/api/rss/ai` | |
 | Hacker News | `hnrss.org/newest?q=AI&points=100` | |
 
 YouTube-Feeds haben die Form `youtube.com/feeds/videos.xml?channel_id=<ID>`.
@@ -211,6 +212,9 @@ Entscheidungen aus der Befragung vom 2026-11-04:
 - **Neue Quellen am 2026-11-19:** The Verge ist raus, weil die Artikel hinter einer Bezahlschranke liegen. Neu sind t3n, Ars Technica,
   Simon Willison (nur der KI-Feed, der Gesamt-Feed hat auch andere Themen), Hugging Face, Import AI und Latent Space. Bei t3n
   (t3n Pro) und Latent Space ist ein Teil der Beiträge kostenpflichtig, das ist bewusst hingenommen. TechCrunch blockt Abrufe (403).
+- **Neue Quelle am 2026-12-28:** TLDR AI, eine Newsletter-Ausgabe pro Werktag. Der Feed nennt nur den Tag (00:00 UTC), das angezeigte
+  Alter ist deshalb etwas zu hoch. heise bleibt draußen, auch der KI-Themen-Feed: Nur 28 der 45 neuesten Titel hatten KI-Bezug, dazu
+  Werbung und Bezahlartikel. Aus dem KI-Radar ebenfalls nicht aufgenommen: Ben's Bites und GitHub Trending (Einträge ohne Datum).
 - **Doppelte Meldungen:** Gleicher Link innerhalb eines Absenders erscheint einmal. Zwischen Absendern bleiben Dopplungen stehen.
 - **Ausfälle:** Ein Kanal von mehreren fällt aus: Der Abschnitt zeigt still den Rest, der Fehler steht im Server-Log. Alle Kanäle eines
   Absenders fallen aus: eine Zeile `Anthropic · gerade nicht erreichbar`. Alle Absender fallen aus: Fehlerzustand der Kachel, der letzte
