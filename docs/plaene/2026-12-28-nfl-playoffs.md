@@ -79,7 +79,7 @@ export function leseWoche(json: unknown, jetzt: Date): { partien: Partie[]; spie
 NFL_ADRESSEN.woche: (woche: Pick<Woche, "nummer" | "art">) => string;
 ```
 
-- [ ] **Schritt 1: Fehlschlagende Tests**
+- [x] **Schritt 1: Fehlschlagende Tests**
   - `leseWochen(playoffs)` hat 22 Einträge, `[17]` hat `titel: "Woche 18"`, `[18]` ist
     `{ nummer: 1, art: 3, titel: "Wild Card", start: "2027-01-13T08:00Z", ende: "2027-01-20T07:59Z" }`, `[21].titel` ist `"Super Bowl"`.
   - Kalender ohne `Postseason` liefert nur die Regular Season.
@@ -87,10 +87,10 @@ NFL_ADRESSEN.woche: (woche: Pick<Woche, "nummer" | "art">) => string;
   - Nur ein Team offen (`id: "-2"`): Die Partie steht in `offen`, nicht in `partien`.
   - Beide Teams bekannt, `timeValid: false`, `state: "pre"`, `jetzt` zwei Stunden nach dem Platzhalter: `status: "vorher"`, `zeitOffen: true`.
     Mit `timeValid: true` fehlt `zeitOffen`, und der Status ist wie bisher `"laeuft"`.
-- [ ] **Schritt 2:** `npx vitest run __tests__/nfl-espn.test.ts` → rot
-- [ ] **Schritt 3:** umsetzen
-- [ ] **Schritt 4:** derselbe Befehl → grün
-- [ ] **Schritt 5:** `bash checks.sh`, Commit „Read NFL playoff rounds from ESPN“ (mit den Anpassungen aus Aufgabe 2, falls die Typen sonst nicht passen)
+- [x] **Schritt 2:** `npx vitest run __tests__/nfl-espn.test.ts` → rot
+- [x] **Schritt 3:** umsetzen
+- [x] **Schritt 4:** derselbe Befehl → grün
+- [x] **Schritt 5:** `bash checks.sh`, Commit „Read NFL playoff rounds from ESPN“ (mit den Anpassungen aus Aufgabe 2, falls die Typen sonst nicht passen)
 
 ### Aufgabe 2: Runde wählen und laden
 
@@ -104,17 +104,17 @@ export function waehleWoche(wochen: Woche[], tageJeWoche: (woche: Woche) => stri
 // NflDaten zusätzlich: offen: number; titel ist woche.titel
 ```
 
-- [ ] **Schritt 1: Fehlschlagende Tests** (Liste: 18 Wochen und 4 Runden, letzter Spieltag Woche 18 `2027-01-11`, Wild Card
+- [x] **Schritt 1: Fehlschlagende Tests** (Liste: 18 Wochen und 4 Runden, letzter Spieltag Woche 18 `2027-01-11`, Wild Card
       `2027-01-16` bis `2027-01-19`, Divisional Round ab `2027-01-23`)
   - `2027-01-13T11:00:00Z` → Wild Card; `2027-01-20T11:00:00Z` → Wild Card; `2027-01-20T23:30:00Z` → Divisional Round;
     `2027-02-20T12:00:00Z` → Super Bowl. Die bestehenden Fälle der Regular Season bleiben, jetzt mit `Woche` als Ergebnis.
   - `ladeNfl` am `2027-01-14T12:00:00Z` mit dem Fixture: `titel: "Wild Card"`, `partien: []`, `offen: 6`,
     `tage: ["2027-01-16", "2027-01-17", "2027-01-18"]`, Tabellen vorhanden, abgerufen wird `week=1&seasontype=3`.
   - `ladeNfl` am `2027-01-20T11:00:00Z`, Divisional Round nur mit Platzhaltern: `titel` ist `"Wild Card"`.
-- [ ] **Schritt 2:** `npx vitest run __tests__/nfl-woche.test.ts __tests__/nfl-laden.test.ts` → rot
-- [ ] **Schritt 3:** umsetzen. Die Tage einer Runde zählen offene Partien mit, sonst greift die Mitternachts-Regel bei Platzhaltern nicht.
-- [ ] **Schritt 4:** derselbe Befehl → grün
-- [ ] **Schritt 5:** `bash checks.sh`, Commit „Show NFL playoff rounds“
+- [x] **Schritt 2:** `npx vitest run __tests__/nfl-woche.test.ts __tests__/nfl-laden.test.ts` → rot
+- [x] **Schritt 3:** umsetzen. Die Tage einer Runde zählen offene Partien mit, sonst greift die Mitternachts-Regel bei Platzhaltern nicht.
+- [x] **Schritt 4:** derselbe Befehl → grün
+- [x] **Schritt 5:** `bash checks.sh`, Commit „Show NFL playoff rounds“
 
 ### Aufgabe 3: Anzeige
 

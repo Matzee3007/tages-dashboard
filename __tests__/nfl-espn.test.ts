@@ -6,6 +6,7 @@ import {
   leseWoche,
   leseWochen,
 } from "@/lib/kacheln/nfl/espn";
+import playoffs from "@/__tests__/fixtures/nfl-playoffs.json";
 import summary from "@/__tests__/fixtures/nfl-summary.json";
 import tabelle from "@/__tests__/fixtures/nfl-tabelle.json";
 import woche from "@/__tests__/fixtures/nfl-woche.json";
@@ -17,9 +18,11 @@ const JETZT = new Date("2026-11-24T02:00:00Z");
 
 test("leseWochen: die 18 Wochen der Regular Season mit Beginn und Ende", () => {
   const wochen = leseWochen(woche);
-  expect(wochen).toHaveLength(18);
+  expect(wochen.filter(({ art }) => art === 2)).toHaveLength(18);
   expect(wochen[11]).toEqual({
     nummer: 12,
+    art: 2,
+    titel: "Woche 12",
     start: "2026-11-25T08:00Z",
     ende: "2026-12-02T07:59Z",
   });
@@ -233,4 +236,83 @@ test("ein leerer Kalender ist eine falsche Form", () => {
       leagues: [{ calendar: [{ label: "Regular Season", entries: [] }] }],
     }),
   ).toThrow("Unerwartete Antwort von ESPN");
+});
+
+// Echte Antworten vom 2026-12-28: Kalender der Saison, Wild Card noch ganz ohne Teams und Uhrzeiten.
+test("leseWochen: nach Woche 18 folgen die Runden der Playoffs mit ihrem Namen", () => {
+  const wochen = leseWochen(playoffs);
+  expect(wochen).toHaveLength(22);
+  expect(wochen[17].titel).toBe("Woche 18");
+  expect(wochen[18]).toEqual({
+    nummer: 1,
+    art: 3,
+    titel: "Wild Card",
+    start: "2027-01-13T08:00Z",
+    ende: "2027-01-20T07:59Z",
+  });
+  expect(wochen[21].titel).toBe("Super Bowl");
+});
+
+test("leseWochen: ohne Playoffs im Kalender bleibt die Regular Season", () => {
+  const nurSaison = playoffs.leagues[0].calendar.filter(
+    ({ label }) => label !== "Postseason",
+  );
+  expect(leseWochen({ leagues: [{ calendar: nurSaison }] })).toHaveLength(18);
+});
+
+test("leseWoche: Partien ohne feste Teams stehen nur mit ihrem Datum in offen", () => {
+  const { partien, offen } = leseWoche(
+    playoffs,
+    new Date("2027-01-14T12:00:00Z"),
+  );
+  expect(partien).toEqual([]);
+  expect(offen).toHaveLength(6);
+  expect(offen[0]).toBe("2027-01-16T05:00Z");
+});
+
+// Eine angesetzte Partie. heim und gast: ids der Teams, negativ heißt bei ESPN „steht noch nicht fest“.
+const angesetzt = (heim: string, gast: string, timeValid: boolean) => ({
+  events: [
+    {
+      id: "p1",
+      date: "2027-01-10T05:00Z",
+      status: { period: 0, type: { name: "STATUS_SCHEDULED", state: "pre" } },
+      competitions: [
+        {
+          timeValid,
+          competitors: [
+            { homeAway: "home", score: "0", team: { id: heim } },
+            { homeAway: "away", score: "0", team: { id: gast } },
+          ],
+        },
+      ],
+    },
+  ],
+});
+
+test.each([
+  ["26", "-2"],
+  ["-1", "26"],
+])(
+  "leseWoche: Schon ein offenes Team macht die Partie offen (%s, %s)",
+  (heim, gast) => {
+    const { partien, offen } = leseWoche(
+      angesetzt(heim, gast, true),
+      new Date("2027-01-09T12:00:00Z"),
+    );
+    expect(partien).toEqual([]);
+    expect(offen).toEqual(["2027-01-10T05:00Z"]);
+  },
+);
+
+test("leseWoche: Eine Partie ohne feste Uhrzeit gilt nach dem Platzhalter nicht als laufend", () => {
+  const zweiStundenDanach = new Date("2027-01-10T07:00:00Z");
+  const ohneZeit = leseWoche(angesetzt("14", "26", false), zweiStundenDanach);
+  expect(ohneZeit.partien[0]).toMatchObject({
+    status: "vorher",
+    zeitOffen: true,
+  });
+  const mitZeit = leseWoche(angesetzt("14", "26", true), zweiStundenDanach);
+  expect(mitZeit.partien[0].status).toBe("laeuft");
+  expect(mitZeit.partien[0].zeitOffen).toBeUndefined();
 });

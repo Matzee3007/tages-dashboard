@@ -43,6 +43,7 @@ beforeEach(() => {
     tage: [],
     partien: [],
     spielfrei: [],
+    offen: 0,
     divisionName: "NFC West",
     division: null,
     conference: null,

@@ -42,6 +42,7 @@ function daten(meinTeam: string[], mitTabelle = true): NflDaten {
     tage: ["2026-11-20", "2026-11-22", "2026-11-23", "2026-11-24"],
     partien: sortierePartien(partien, meinTeam),
     spielfrei,
+    offen: 0,
     divisionName: "NFC West",
     division: mitTabelle ? division : null,
     conference: mitTabelle ? tabellenAusschnitt(conference, ["26"]) : null,

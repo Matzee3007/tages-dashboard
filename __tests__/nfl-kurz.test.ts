@@ -57,6 +57,7 @@ const daten = (
   tage: [],
   partien,
   spielfrei,
+  offen: 0,
   divisionName: "NFC West",
   division: [
     zeile(1, "25", "49ers", 9, 1),

@@ -10,16 +10,17 @@ import {
   spieltagTag,
   tabellenAusschnitt,
 } from "@/lib/kacheln/fussball/spieltag";
-import type { Partie, TeamStand } from "@/lib/kacheln/fussball/typen";
+import type { Partie } from "@/lib/kacheln/fussball/typen";
 import {
   leseScoringPlays,
   leseTabellen,
   leseWoche,
   leseWochen,
   NFL_ADRESSEN,
+  type Woche,
 } from "@/lib/kacheln/nfl/espn";
 import type { NflDaten } from "@/lib/kacheln/nfl/typen";
-import { waehleWoche } from "@/lib/kacheln/nfl/woche";
+import { vorwoche, waehleWoche } from "@/lib/kacheln/nfl/woche";
 import { heute } from "@/lib/zeit";
 
 // Bis zu vier Abrufe laufen nacheinander (Kalender, Woche, Woche frisch, Plays). Mit je 2 Sekunden bleiben sie unter dem
@@ -29,21 +30,27 @@ const NFL_ZEITLIMIT_MS = 2000;
 const hole = (url: string, speicher: Speicher, jetzt: Date) =>
   holeJson(url, speicher, jetzt, {}, NFL_ZEITLIMIT_MS);
 
-type WochenStand = { partien: Partie[]; spielfrei: TeamStand[] };
+type WochenStand = ReturnType<typeof leseWoche>;
 
 const laeuftEine = (partien: Partie[]) =>
   partien.some((partie) => partie.status === "laeuft");
 
-const tageVon = (partien: Partie[]) =>
-  [...new Set(partien.map(spieltagTag))].sort();
+// Offene Partien zählen mit: Ihr Tag steht fest, auch wenn Teams und Uhrzeit fehlen.
+const tageVon = ({ partien, offen }: WochenStand) =>
+  [
+    ...new Set([
+      ...partien.map(spieltagTag),
+      ...offen.map((datum) => heute(new Date(datum))),
+    ]),
+  ].sort();
 
 // Wie beim Fußball: erst aus dem Speicher, läuft eine Partie, frisch nachholen.
 async function ladeWoche(
-  nummer: number,
+  woche: Woche,
   etikett: string,
   jetzt: Date,
 ): Promise<WochenStand> {
-  const url = NFL_ADRESSEN.woche(nummer);
+  const url = NFL_ADRESSEN.woche(woche);
   const stand = leseWoche(
     await hole(url, { sekunden: NORMAL_SEKUNDEN, etikett }, jetzt),
     jetzt,
@@ -56,7 +63,7 @@ async function ladeWoche(
 async function ladeGewaehlteWoche(
   einstellung: NflEinstellung,
   jetzt: Date,
-): Promise<{ nummer: number; stand: WochenStand }> {
+): Promise<{ woche: Woche; stand: WochenStand }> {
   const wochen = leseWochen(
     await hole(
       NFL_ADRESSEN.kalender,
@@ -64,25 +71,23 @@ async function ladeGewaehlteWoche(
       jetzt,
     ),
   );
-  const geladen = new Map<number, WochenStand>();
+  const geladen = new Map<Woche, WochenStand>();
   const imKalender = waehleWoche(wochen, () => undefined, jetzt);
   geladen.set(imKalender, await ladeWoche(imKalender, einstellung.id, jetzt));
-  const ersterTag = tageVon(geladen.get(imKalender)!.partien)[0];
-  if (imKalender > 1 && ersterTag !== undefined && heute(jetzt) < ersterTag) {
-    geladen.set(
-      imKalender - 1,
-      await ladeWoche(imKalender - 1, einstellung.id, jetzt),
-    );
+  const ersterTag = tageVon(geladen.get(imKalender)!)[0];
+  const vorige = vorwoche(wochen, imKalender);
+  if (vorige && ersterTag !== undefined && heute(jetzt) < ersterTag) {
+    geladen.set(vorige, await ladeWoche(vorige, einstellung.id, jetzt));
   }
-  const nummer = waehleWoche(
+  const woche = waehleWoche(
     wochen,
     (woche) => {
       const stand = geladen.get(woche);
-      return stand && tageVon(stand.partien);
+      return stand && tageVon(stand);
     },
     jetzt,
   );
-  return { nummer, stand: geladen.get(nummer)! };
+  return { woche, stand: geladen.get(woche)! };
 }
 
 // Scoring-Plays nur bei laufenden Partien und bei Mein Team (Entscheidung vom 2026-11-25). Ein Fehler trifft nur diese Partie.
@@ -143,7 +148,7 @@ export async function ladeNfl(
   einstellung: NflEinstellung,
   jetzt: Date,
 ): Promise<NflDaten> {
-  const { nummer, stand } = await ladeGewaehlteWoche(einstellung, jetzt);
+  const { woche, stand } = await ladeGewaehlteWoche(einstellung, jetzt);
   const [partien, tabellen] = await Promise.all([
     Promise.all(
       stand.partien.map((partie) => mitPlays(partie, einstellung, jetzt)),
@@ -152,10 +157,11 @@ export async function ladeNfl(
   ]);
   return {
     art: "nfl",
-    titel: `Woche ${nummer}`,
-    tage: tageVon(partien),
+    titel: woche.titel,
+    tage: tageVon(stand),
     partien: sortierePartien(partien, einstellung.meinTeam),
     spielfrei: stand.spielfrei,
+    offen: stand.offen.length,
     divisionName: einstellung.division,
     ...tabellen,
     meinTeam: einstellung.meinTeam,

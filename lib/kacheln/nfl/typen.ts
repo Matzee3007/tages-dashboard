@@ -22,6 +22,8 @@ export type NflDaten = {
   tage: string[];
   partien: Partie[];
   spielfrei: TeamStand[];
+  // Anzahl der Partien, deren Teams noch nicht feststehen (Playoffs). Ihre Tage stehen in tage.
+  offen: number;
   // Name der Division von Mein Team wie bei ESPN, z. B. „NFC West“. Die Conference heißt nach seinem ersten Wort.
   divisionName: string;
   division: NflZeile[] | null;
