@@ -97,3 +97,19 @@ test("derselbe Artikel bei zwei Absendern zählt einmal, beim neueren Eintrag", 
   );
   expect(neu.map((eintrag) => eintrag.absender)).toEqual(["Hugging Face"]);
 });
+
+test("eine gelesene Meldung zählt nicht als neu", () => {
+  const neu = kiNewsKurz(
+    {
+      art: "ki-news",
+      absender: [
+        absender("Anthropic", [
+          { ...meldung("gelesen", "2026-11-23T11:00:00Z"), gelesen: true },
+          meldung("ungelesen", "2026-11-23T10:00:00Z"),
+        ]),
+      ],
+    },
+    JETZT,
+  );
+  expect(neu.map((eintrag) => eintrag.meldung.titel)).toEqual(["ungelesen"]);
+});

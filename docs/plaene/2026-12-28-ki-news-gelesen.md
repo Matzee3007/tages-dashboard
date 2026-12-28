@@ -70,10 +70,10 @@ export async function setzeGelesen(client: SupabaseClient, link: string, gelesen
 // PUT /api/gelesen, Body { link: string, gelesen: boolean } → 204, 400 (ungültig), 503 (Supabase scheitert)
 ```
 
-- [ ] **Schritt 1: `supabase/gelesen.sql`** nach dem Muster von `zusammenfassungen.sql`: `link text primary key`,
+- [x] **Schritt 1: `supabase/gelesen.sql`** nach dem Muster von `zusammenfassungen.sql`: `link text primary key`,
   `erstellt timestamptz not null default now()`, RLS an, Policies für `select`, `insert` und `delete`. Kein `update`.
   Mit dem Agent `supabase:rls-pruefer` prüfen.
-- [ ] **Schritt 2: Fehlschlagende Tests**
+- [x] **Schritt 2: Fehlschlagende Tests**
   - `setzeGelesen(…, true)` ruft `upsert({ link }, { onConflict: "link", ignoreDuplicates: true })`, `false` löscht mit `eq("link", link)`.
     Ein Fehler von Supabase wird geworfen.
   - Schnittstelle: gültig → 204. 400 ohne Schreiben bei kaputtem JSON, `gelesen: "ja"`, `link: "javascript:alert(1)"` und Link über
@@ -81,13 +81,14 @@ export async function setzeGelesen(client: SupabaseClient, link: string, gelesen
   - Kachel: Link in `gelesen` → Meldung hat `gelesen: true`, andere haben das Feld nicht. Scheitert nur `gelesen`, bleiben die
     Zusammenfassungen, und umgekehrt. Beide hängen → Kachel nach 2 s da.
   - Proxy: `/api/gelesen` ohne Sitzung und mit fremdem Konto → 401.
-- [ ] **Schritt 3:** `npx vitest run gelesen ki-news-kachel proxy` → die neuen Tests rot (die zum Proxy sind sofort grün, sie sichern
+- [x] **Schritt 3:** `npx vitest run gelesen ki-news-kachel proxy` → die neuen Tests rot (die zum Proxy sind sofort grün, sie sichern
   den bestehenden Schutz)
-- [ ] **Schritt 4: Umsetzen.** `kachel.ts` liest beide Tabellen gleichzeitig, jede mit eigenem Fehlerfang.
-- [ ] **Schritt 5:** derselbe Befehl → grün, dann `bash checks.sh`, Commit „Store read news items“
+- [x] **Schritt 4: Umsetzen.** `kachel.ts` liest beide Tabellen gleichzeitig, jede mit eigenem Fehlerfang.
+- [x] **Schritt 5:** derselbe Befehl → grün, dann `bash checks.sh`, Commit „Store read news items“
 - [ ] **Schritt 6: Tabelle anlegen (nach Freigabe durch den Entwickler).** Er führt `supabase login` im eigenen Terminal aus, danach
-  `supabase db query --linked --project-ref imebsydcnchziitgccxs -f supabase/gelesen.sql`. Als Fremder prüfen: `select` liefert `[]`,
-  `insert` scheitert mit `42501`.
+  `supabase db query --linked --project-ref imebsydcnchziitgccxs -f supabase/gelesen.sql`. Als Fremder prüfen: `select` und
+  `insert` scheitern mit `42501` (die Datei gibt `anon` keine Rechte, Fund des `rls-pruefer`). Weil auch ein fehlendes Recht des
+  Besitzers so aussähe, als Besitzer anlegen, erneut anlegen, lesen und löschen.
 
 ### Aufgabe 2: Klicks sofort zeigen, Gelesenes nicht mehr zählen
 
@@ -101,14 +102,14 @@ export function mitKlicks(kacheln: KachelAnzeige[], klicks: Klicks): KachelAnzei
 export function offeneKlicks(kacheln: KachelAnzeige[], klicks: Klicks): Klicks; // ohne die, deren Stand der Server schon liefert
 ```
 
-- [ ] **Schritt 1: Fehlschlagende Tests**
+- [x] **Schritt 1: Fehlschlagende Tests**
   - `mitKlicks`: `{ [link]: true }` setzt `gelesen: true` bei beiden Absendern mit diesem Link, `false` entfernt das Feld. Andere
     Kachel-Arten und Kacheln ohne Daten bleiben gleich.
   - `offeneKlicks`: Server liefert denselben Stand → Klick entfällt. Server liefert den alten Stand → Klick bleibt.
   - `kiNewsKurz`: eine frische Meldung mit `gelesen: true` fehlt.
-- [ ] **Schritt 2:** `npx vitest run gelesen-stand ki-news-kurz` → rot
-- [ ] **Schritt 3: Umsetzen**
-- [ ] **Schritt 4:** derselbe Befehl → grün, `bash checks.sh`, Commit „Track read state in browser“
+- [x] **Schritt 2:** `npx vitest run gelesen-stand ki-news-kurz` → rot
+- [x] **Schritt 3: Umsetzen**
+- [x] **Schritt 4:** derselbe Befehl → grün, `bash checks.sh`, Commit „Track read state in browser“
 
 ### Aufgabe 3: Kreis und blasse Meldungen
 
