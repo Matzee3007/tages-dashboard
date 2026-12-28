@@ -85,10 +85,12 @@ export async function setzeGelesen(client: SupabaseClient, link: string, gelesen
   den bestehenden Schutz)
 - [x] **Schritt 4: Umsetzen.** `kachel.ts` liest beide Tabellen gleichzeitig, jede mit eigenem Fehlerfang.
 - [x] **Schritt 5:** derselbe Befehl → grün, dann `bash checks.sh`, Commit „Store read news items“
-- [ ] **Schritt 6: Tabelle anlegen (nach Freigabe durch den Entwickler).** Er führt `supabase login` im eigenen Terminal aus, danach
+- [x] **Schritt 6: Tabelle anlegen (nach Freigabe durch den Entwickler).** Er führt `supabase login` im eigenen Terminal aus, danach
   `supabase db query --linked --project-ref imebsydcnchziitgccxs -f supabase/gelesen.sql`. Als Fremder prüfen: `select` und
   `insert` scheitern mit `42501` (die Datei gibt `anon` keine Rechte, Fund des `rls-pruefer`). Weil auch ein fehlendes Recht des
   Besitzers so aussähe, als Besitzer anlegen, erneut anlegen, lesen und löschen.
+  Erledigt am 2026-12-28, als Rollen in der Datenbank geprüft (`anon`, fremdes Konto, Besitzer), nicht über die REST-Schnittstelle:
+  Den Schlüssel dafür sperrt der Geheimnisschutz.
 
 ### Aufgabe 2: Klicks sofort zeigen, Gelesenes nicht mehr zählen
 
