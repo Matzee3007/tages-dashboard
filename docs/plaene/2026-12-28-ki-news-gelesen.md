@@ -1,6 +1,6 @@
 ---
 titel: "Plan: KI-News als gelesen markieren"
-status: aktiv
+status: abgeschlossen
 erstellt: 2026-12-28
 tags: [plan, ki-news, supabase]
 ---
@@ -143,5 +143,5 @@ export type Markiere = (link: string, gelesen: boolean) => void; // in gelesen-s
 - [x] **Schritt 2:** PR #141, `/code-review medium` (Datenbankrechte), Agent `plan-pruefer`. Sechs Funde, alle behoben:
   `offeneKlicks` aus Aufgabe 2 ist ersetzt durch `useGelesen` (`use-gelesen.ts`, eine Speicherung je Meldung) und `behalteGelesen` (Stand
   bei Ausfall), die Logik aus `app/dashboard.tsx` liegt jetzt dort. In „Heute“ zählt der zweite Klick eines Doppelklicks nicht.
-- [ ] **Schritt 3: Abnahme durch den Entwickler** auf Mac-App und iPhone: Meldung in „Heute“ öffnen → Artikel geht auf, Eintrag
+- [x] **Schritt 3: Abnahme durch den Entwickler** auf Mac-App und iPhone: Meldung in „Heute“ öffnen → Artikel geht auf, Eintrag
   verschwindet. Auf dem anderen Gerät ist sie nach höchstens einer Minute blasser. Kreis antippen → wieder „Neu“.

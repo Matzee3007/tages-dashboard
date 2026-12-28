@@ -1,6 +1,6 @@
 ---
 titel: Lernjournal Phase 4 - Aussehen H3
-status: aktiv
+status: abgeschlossen
 phase: 4
 erstellt: 2026-11-30
 tags: [lernjournal, phase-4, aussehen, nextjs, tailwind, code-review, plan-pruefer, mock-bauer]

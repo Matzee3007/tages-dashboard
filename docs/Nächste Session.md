@@ -12,13 +12,13 @@ Stand vom 2026-12-28. Gehört zu [[projects/tages-dashboard/docs/Projektvision|P
 
 ## Stand bei Sessionende
 
-- **Branch:** `main` (nach dem Merge von PR #140, Journal und Übergabe)
+- **Branch:** `main` (nach dem Merge von PR #142, Journal und Übergabe)
 - **Offene PRs:** keine
 - **Nicht committet:** nichts
 - **Supabase:** gehostet, kein lokaler Container (so gewollt)
 - **Docker Desktop:** läuft nicht. Damit läuft auch der Container `zusammenfassen` nicht: keine neuen Zusammenfassungen und Spielberichte,
   bis Docker wieder läuft.
-- **Phase:** keine aktive.
+- **Phase:** keine aktive. Phase 4 „KI-News als gelesen markieren“ ist abgeschlossen (PR #141).
 
 ## Vor dem Start
 
@@ -28,8 +28,6 @@ Stand vom 2026-12-28. Gehört zu [[projects/tages-dashboard/docs/Projektvision|P
    cd ~/claude-ecosystem/projects/tages-dashboard
    claude
    ```
-
-   Erst eine neue Session lädt die Stack-Pakete `web-ts` und `supabase` (PR #137).
 
 2. Sollen Zusammenfassungen und Spielberichte laufen: Docker Desktop öffnen, dann
 
@@ -54,9 +52,11 @@ Stand vom 2026-12-28. Gehört zu [[projects/tages-dashboard/docs/Projektvision|P
 
 ## Womit es weitergeht
 
-1. **Zuerst fragen, was als Nächstes ansteht.** Es gibt keine geplante nächste Phase. Vorschläge:
-   - **Neue Phase 4 aus „Später“** in der Projektvision wählen, z. B. weitere Wettbewerbe (DFB-Pokal, FA Cup), „als gelesen markieren“
-     bei den KI-News, Push-Benachrichtigungen, Offline-Daten, Einstellungsseite. Dann mit `/grill-with-docs` klären.
+1. **Zuerst fragen, was als Nächstes ansteht.** Phase 4 ist fertig, eine Phase 5 ist nicht geplant. Vorschläge:
+   - **Neue Phase 5 aus „Später“** in der Projektvision wählen, z. B. weitere Wettbewerbe (DFB-Pokal, FA Cup),
+     Push-Benachrichtigungen, Offline-Daten, Einstellungsseite.
+   - **Geparkte KI-Ideen** (Projektvision, Offene Fragen): „Frag meine News“ und ein Agent für die KI-News, falls die Zusammenfassungen
+     zwei Wochen im Alltag gelaufen sind.
    - **Schritte wieder aufnehmen**, falls eine eigene Domain in Frage kommt (eigenes ADR, Ausnahme von „Erst gratis“). Das Google-Cloud-
      Projekt `tages-dashboard` liegt im Testmodus bereit.
    - **Software-Factory-Pilot** (ADR 0027 im Ecosystem): Plan `~/claude-ecosystem/docs/plaene/2026-11-23-software-factory.md`.
@@ -64,9 +64,7 @@ Stand vom 2026-12-28. Gehört zu [[projects/tages-dashboard/docs/Projektvision|P
      Bauabschnitt des Orchestrators (ADR 0036 im Ecosystem): Mit Aufgabe 1 beginnen (Label `factory`, Issue-Vorlage, drei Pilot-Issues).
    - Grenzen und Nutzungsbedingungen von Jolpica nachlesen (Annahme 4/s, 500/Std.), z. B. mit dem Agent `quellen-leser`.
 2. **Stack-Pakete prüfen:** Bei der ersten Änderung an einer `.ts`-Datei muss „Prettier und ESLint prüfen die Datei …“ erscheinen.
-3. **Ungefragte Entscheidungen bestätigen** (Journal vom 2026-12-28): Farbe von TLDR AI, Text der Kurzzeile und Knopf „Ganze Runde“,
-   Review von #137 auf `low`.
-4. Am Start einer neuen Phase `docs/Tools für später.md` prüfen.
+3. Am Start einer neuen Phase `docs/Tools für später.md` prüfen.
 
 Parkplatz mit Termin:
 
@@ -83,5 +81,4 @@ Bekannte offene Punkte, ohne Eile:
 
 ## Passende Skills
 
-- `grill-with-docs`: eine neue Phase klären, bevor ein Plan entsteht
-- `plan-schreiben`: Plan der neuen Phase nach Mock und Befragung
+- `plan-schreiben`: Plan der neuen Phase nach Mock und Befragung (`grill-with-docs` fehlte in der Session vom 2026-12-28 in der Skill-Liste)
