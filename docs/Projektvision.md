@@ -22,7 +22,8 @@ Problem: Die Infos liegen in vielen Apps und Seiten verstreut. Das Dashboard bü
 
 **Ausdrücklich nicht:** keine anderen Nutzer, kein App Store, keine native iOS-App, keine bezahlten
 Datenquellen ohne eigenes ADR (X-API erst später, siehe Offene Fragen). Zum Start auch keine Push-Benachrichtigungen, keine
-Mitmach-Funktionen (z. B. „als gelesen markieren“), keine Offline-Daten und keine Einstellungsseite.
+Mitmach-Funktionen, keine Offline-Daten und keine Einstellungsseite. Ausnahme seit Phase 4: KI-News „als gelesen markieren“
+([[projects/tages-dashboard/docs/adr/0017-gelesen-in-supabase|ADR 0017]]).
 
 **Wann ich draufschaue:** kurz zwischendurch auf dem iPhone („Was ist los?“) und nebenher auf Mac oder iPad,
 z. B. während eines Spiels. Gebaut wird zuerst fürs iPhone, auf größeren Bildschirmen stehen die Kacheln
@@ -113,9 +114,12 @@ abgeschlossen (Regel „Phasenwechsel“ in der globalen `CLAUDE.md`).
 - [x] **Einschub – KI-Feature:** Zusammenfassung je Meldung der KI-News mit einem lokalen Sprachmodell
   ([[projects/tages-dashboard/docs/adr/0010-zusammenfassungen-vom-mac|ADR 0010]]), in drei Stufen: erster Modellaufruf, Evaluation mit
   Testsatz, Structured Output. Phase 3, Schritt 2 ruht so lange.
+- [ ] **Phase 4 – KI-News als gelesen markieren:** Gelesenes ist auf allen Geräten blasser und nicht mehr „Neu“
+  ([[projects/tages-dashboard/docs/adr/0017-gelesen-in-supabase|ADR 0017]],
+  [[projects/tages-dashboard/docs/plaene/2026-12-28-ki-news-gelesen|Plan]])
 - [ ] **Später:** Schritte (zurückgestellt am 2026-12-03, [[projects/tages-dashboard/docs/adr/0016-schritte-ueber-google-health-api|ADR 0016]]: Server holt sie über die Google Health API, Kachel mit Tageswert,
   Tagesziel und Verlauf; braucht zuerst eine eigene Domain), X-API (Kosten), weitere Wettbewerbe (z. B. DFB-Pokal, FA Cup), Push-Benachrichtigungen,
-  „als gelesen markieren“, Offline-Daten, Einstellungsseite, weitere Kacheln
+  Offline-Daten, Einstellungsseite, weitere Kacheln
 
 ### Fahrplan Phasen 1 bis 3
 

@@ -123,20 +123,20 @@ export async function merkeGelesen(link: string, gelesen: boolean): Promise<bool
 export type Markiere = (link: string, gelesen: boolean) => void; // in gelesen-stand.ts, Prop `markiere` von KiNewsAnsicht und Heute
 ```
 
-- [ ] **Schritt 1: Fehlschlagende Tests**
+- [x] **Schritt 1: Fehlschlagende Tests**
   - `merkeGelesen` schickt `PUT` mit `keepalive: true` (die Anfrage überlebt den Wechsel zum Artikel) und liefert bei 503 und bei
     Netzausfall `false`.
   - Ansicht: Klick auf Titel, „Zum Artikel“ und Aufklappen rufen `markiere(link, true)`, Zuklappen nicht. Der Kreis ist ein Knopf
     „Gelesen: <Titel>“ mit `aria-pressed` und ruft das Gegenteil des Stands. Gelesen: kein „Neu“, Titel in `text-gedaempft`.
     Eine schon gelesene Meldung wird beim Öffnen nicht noch einmal gespeichert.
   - Seite: Klick auf eine Meldung in „Heute“ → sie fehlt dort, die Zahl am Reiter sinkt. `merkeGelesen` liefert `false` → sie ist wieder da.
-- [ ] **Schritt 2:** `npx vitest run kacheln-abruf ki-news-ansicht page` → rot
-- [ ] **Schritt 3: Umsetzen.** Maße des Kreises aus dem Mock: Tippfläche 44 px, Kreis 22 px.
-- [ ] **Schritt 4:** derselbe Befehl → grün, `bash checks.sh`, Commit „Mark news items as read“
+- [x] **Schritt 2:** `npx vitest run kacheln-abruf ki-news-ansicht page` → rot
+- [x] **Schritt 3: Umsetzen.** Maße des Kreises aus dem Mock: Tippfläche 44 px, Kreis 22 px.
+- [x] **Schritt 4:** derselbe Befehl → grün, `bash checks.sh`, Commit „Mark news items as read“
 
 ### Aufgabe 4: Doku und Abnahme
 
-- [ ] **Schritt 1: Doku.** Projektvision (Phase 4 in der Roadmap, Satz „Zum Start auch keine …“), Glossar („Gelesen“), `docs/tools/Supabase.md`
+- [x] **Schritt 1: Doku.** Projektvision (Phase 4 in der Roadmap, Satz „Zum Start auch keine …“), Glossar („Gelesen“), `docs/tools/Supabase.md`
   (Tabelle, Gegenprobe), `docs/Tools für später.md` (Docker-Eintrag: Tabellen gibt es inzwischen).
 - [ ] **Schritt 2:** PR, `/code-review medium` (Datenbankrechte), Agent `plan-pruefer`.
 - [ ] **Schritt 3: Abnahme durch den Entwickler** auf Mac-App und iPhone: Meldung in „Heute“ öffnen → Artikel geht auf, Eintrag
