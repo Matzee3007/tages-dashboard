@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { abmelden } from "@/app/login/actions";
 import { holeDashboard } from "@/lib/kacheln/abruf";
 import { FussballAnsicht } from "@/lib/kacheln/fussball/ansicht";
@@ -9,6 +9,13 @@ import { Heute } from "@/lib/kacheln/heute";
 import { gruppiere } from "@/lib/kacheln/gruppen";
 import { FehlerHinweis, Kachel } from "@/lib/kacheln/kachel";
 import { KiNewsAnsicht } from "@/lib/kacheln/ki-news/ansicht";
+import {
+  behalteGelesen,
+  kenntGelesen,
+  mitKlicks,
+  type Markiere,
+} from "@/lib/kacheln/ki-news/gelesen-stand";
+import { useGelesen } from "@/lib/kacheln/ki-news/use-gelesen";
 import { NflAnsicht } from "@/lib/kacheln/nfl/ansicht";
 import { Formel1Ansicht } from "@/lib/kacheln/formel-1/ansicht";
 import { HEUTE, reiterListe, reiterVon } from "@/lib/kacheln/reiter";
@@ -40,14 +47,16 @@ function KachelInhalt({
   daten,
   ebene,
   jetzt,
+  markiere,
 }: {
   daten: KachelDaten;
   ebene: 3 | 4;
   jetzt: Date;
+  markiere: Markiere;
 }) {
   switch (daten.art) {
     case "ki-news":
-      return <KiNewsAnsicht daten={daten} />;
+      return <KiNewsAnsicht daten={daten} markiere={markiere} />;
     case "fussball":
       return <FussballAnsicht daten={daten} ebene={ebene} jetzt={jetzt} />;
     case "nfl":
@@ -65,7 +74,12 @@ function KachelInhalt({
 }
 
 export function Dashboard() {
-  const [kacheln, setKacheln] = useState<KachelAnzeige[]>([]);
+  const [vomServer, setVomServer] = useState<KachelAnzeige[]>([]);
+  const { klicks, markiere, beginneAbfrage, serverGilt } = useGelesen();
+  const kacheln = useMemo(
+    () => mitKlicks(vomServer, klicks),
+    [vomServer, klicks],
+  );
   const [zeit, setZeit] = useState<string | null>(null);
   const [geladen, setGeladen] = useState(false);
   const [laedt, setLaedt] = useState(false);
@@ -108,6 +122,7 @@ export function Dashboard() {
       laeuft.current = true;
       setLaedt(true);
       setFrischId(frisch ?? null);
+      const beginn = beginneAbfrage();
       const antwort = await holeDashboard(frisch);
       laeuft.current = false;
       setLaedt(false);
@@ -117,14 +132,17 @@ export function Dashboard() {
         router.replace("/login");
         return;
       }
-      setKacheln((bisher) => neuerStand(bisher, antwort));
+      setVomServer((bisher) =>
+        behalteGelesen(bisher, neuerStand(bisher, antwort)),
+      );
+      if (antwort && kenntGelesen(antwort)) serverGilt(beginn);
       // Scheitern alle Kacheln, gab es nichts Neues, und der Kopf soll das nicht behaupten.
       if (antwort?.kacheln.some((kachel) => kachel.status === "ok")) {
         setZeit(antwort.zeit);
       }
       setGeladen(true);
     },
-    [router],
+    [router, beginneAbfrage, serverGilt],
   );
   // Ohne Argument: Ein Knopf gäbe sonst sein Klick-Ereignis als frisch weiter.
   const erneutVersuchen = useCallback(() => abrufen(), [abrufen]);
@@ -174,7 +192,12 @@ export function Dashboard() {
           />
         )}
         {geladen && kacheln.length > 0 && aktiv === HEUTE && (
-          <Heute uebersicht={stand} jetzt={jetzt} waehle={waehle} />
+          <Heute
+            uebersicht={stand}
+            jetzt={jetzt}
+            waehle={waehle}
+            markiere={markiere}
+          />
         )}
         {gruppiere(kacheln.filter((kachel) => reiterVon(kachel) === aktiv)).map(
           ({ gruppe, kacheln: imBlock }) => {
@@ -192,6 +215,7 @@ export function Dashboard() {
                     daten={kachel.daten}
                     ebene={kachel.gruppe ? 4 : 3}
                     jetzt={jetzt}
+                    markiere={markiere}
                   />
                 )}
               </Kachel>

@@ -26,3 +26,22 @@ export async function holeDashboard(
     return null;
   }
 }
+
+// keepalive: Die Anfrage läuft weiter, auch wenn das iPhone gleich zum Artikel wechselt. false heißt: nicht gespeichert.
+export async function merkeGelesen(
+  link: string,
+  gelesen: boolean,
+): Promise<boolean> {
+  try {
+    const antwort = await fetch("/api/gelesen", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ link, gelesen }),
+      keepalive: true,
+      signal: AbortSignal.timeout(20_000),
+    });
+    return antwort.ok;
+  } catch {
+    return false;
+  }
+}

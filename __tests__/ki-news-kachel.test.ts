@@ -16,10 +16,19 @@ const EINSTELLUNG = {
   aussehen: { farbe: "#8E99A8" },
 } as const;
 
-// Attrappe des Supabase-Clients: Die Abfrage liefert, was `antwort` zurückgibt.
-function client(antwort: () => Promise<unknown>) {
+const LEER = async () => ({ data: [], error: null });
+
+// Attrappe des Supabase-Clients: Je Tabelle liefert die Abfrage, was die passende Funktion zurückgibt.
+function client(
+  zusammenfassungen: () => Promise<unknown>,
+  gelesen: () => Promise<unknown> = LEER,
+) {
   return {
-    from: () => ({ select: () => ({ in: antwort }) }),
+    from: (tabelle: string) => ({
+      select: () => ({
+        in: tabelle === "gelesen" ? gelesen : zusammenfassungen,
+      }),
+    }),
   } as unknown as SupabaseClient;
 }
 
@@ -87,7 +96,10 @@ test("ein langsames Supabase bremst die Kachel höchstens 2 Sekunden", async () 
   vi.useFakeTimers();
   vi.spyOn(console, "error").mockImplementation(() => {});
   vi.mocked(erstelleLeseClient).mockResolvedValue(
-    client(() => new Promise(() => {})),
+    client(
+      () => new Promise(() => {}),
+      () => new Promise(() => {}),
+    ),
   );
 
   const laden = ladeKiNewsKachel(EINSTELLUNG, JETZT);
@@ -97,4 +109,53 @@ test("ein langsames Supabase bremst die Kachel höchstens 2 Sekunden", async () 
   if (daten.art !== "ki-news") throw new Error("falsche Art");
   expect(daten.absender[0].meldungen).toHaveLength(2);
   expect(daten.absender[0].meldungen[0].zusammenfassung).toBeUndefined();
+});
+
+test("markiert nur die gelesene Meldung", async () => {
+  vi.mocked(erstelleLeseClient).mockResolvedValue(
+    client(LEER, async () => ({
+      data: [{ link: "https://example.org/2" }],
+      error: null,
+    })),
+  );
+
+  const { daten } = await ladeKiNewsKachel(EINSTELLUNG, JETZT);
+
+  if (daten.art !== "ki-news") throw new Error("falsche Art");
+  const [eins, zwei] = daten.absender[0].meldungen;
+  expect(eins).not.toHaveProperty("gelesen");
+  expect(zwei.gelesen).toBe(true);
+});
+
+test("scheitert eine Tabelle, wirkt die andere trotzdem", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const kaputt = async () => ({ data: null, error: new Error("Ausfall") });
+  const link = "https://example.org/1";
+
+  vi.mocked(erstelleLeseClient).mockResolvedValue(
+    client(
+      async () => ({
+        data: [{ link, zusammenfassung: "Eins kurz." }],
+        error: null,
+      }),
+      kaputt,
+    ),
+  );
+  const ohneGelesen = await ladeKiNewsKachel(EINSTELLUNG, JETZT);
+  vi.mocked(erstelleLeseClient).mockResolvedValue(
+    client(kaputt, async () => ({ data: [{ link }], error: null })),
+  );
+  const ohneTexte = await ladeKiNewsKachel(EINSTELLUNG, JETZT);
+
+  if (ohneGelesen.daten.art !== "ki-news") throw new Error("falsche Art");
+  if (ohneTexte.daten.art !== "ki-news") throw new Error("falsche Art");
+  expect(ohneGelesen.daten.absender[0].meldungen[0]).toMatchObject({
+    zusammenfassung: "Eins kurz.",
+  });
+  expect(ohneTexte.daten.absender[0].meldungen[0]).toMatchObject({
+    gelesen: true,
+  });
+  // Der Browser muss „nicht lesbar“ von „nichts gelesen“ unterscheiden (Review von PR #141).
+  expect(ohneGelesen.daten.gelesenUnbekannt).toBe(true);
+  expect(ohneTexte.daten).not.toHaveProperty("gelesenUnbekannt");
 });

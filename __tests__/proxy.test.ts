@@ -127,6 +127,18 @@ describe("Schnittstellen unter /api/", () => {
     expect(antwort.headers.get("location")).toBeNull();
   });
 
+  // Hier wird geschrieben (ADR 0017): Weder ohne Sitzung noch mit fremdem Konto darf die Anfrage durchkommen.
+  test.each([false, "fremde-id"])(
+    "Gelesenes speichern verlangt den Besitzer (Konto: %s)",
+    async (konto) => {
+      attrappe(konto);
+      const antwort = await proxy(
+        new NextRequest("https://heute.example/api/gelesen", { method: "PUT" }),
+      );
+      expect(antwort.status).toBe(401);
+    },
+  );
+
   test("ein fremdes Konto bekommt 401", async () => {
     attrappe("fremde-id");
     const antwort = await proxy(anfrage("/api/kacheln"));

@@ -3,6 +3,7 @@ import { FLAECHE } from "@/lib/kacheln/flaeche";
 import { farbVariablen } from "@/lib/kacheln/kachel";
 import type { AbsenderStand } from "@/lib/kacheln/ki-news/laden";
 import type { Meldung } from "@/lib/kacheln/ki-news/feed";
+import type { Markiere } from "@/lib/kacheln/ki-news/gelesen-stand";
 import type { KiNewsDaten } from "@/lib/kacheln/typen";
 import { alterText, istFrisch } from "@/lib/zeit";
 
@@ -17,51 +18,115 @@ const TITEL: Record<Rolle, string> = {
   weitere: "block pb-1 text-[15px] leading-[1.32] font-semibold",
 };
 
-// Titel, darunter „Neu“ und das Alter (Mock G).
-function MeldungsLink({
+// Rechts neben dem Titel, gelesen mit Häkchen (ADR 0017, Mock vom 2026-12-28, Variante A).
+function GelesenKreis({
+  meldung,
+  markiere,
+}: {
+  meldung: Meldung;
+  markiere: Markiere;
+}) {
+  const gelesen = meldung.gelesen ?? false;
+  return (
+    <button
+      type="button"
+      aria-pressed={gelesen}
+      aria-label={`Gelesen: ${meldung.titel}`}
+      title={gelesen ? "Als ungelesen markieren" : "Als gelesen markieren"}
+      onClick={() => markiere(meldung.link, !gelesen)}
+      className="group/kreis -mr-[11px] grid size-11 shrink-0 cursor-pointer place-items-center"
+    >
+      <span
+        aria-hidden
+        className={`grid size-[22px] place-items-center rounded-full border-[1.5px] text-gedaempft ${
+          gelesen
+            ? "border-transparent bg-knopf"
+            : "border-grenze group-hover/kreis:border-text"
+        }`}
+      >
+        <svg
+          viewBox="0 0 12 12"
+          className={`size-3 ${gelesen ? "" : "opacity-0 group-hover/kreis:opacity-60"}`}
+        >
+          <path
+            d="M2.5 6.3 5 8.8 9.5 3.6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
+    </button>
+  );
+}
+
+// Titel, darunter „Neu“ und das Alter (Mock G), rechts der Kreis zum Abhaken. Gelesenes ist blasser und nicht mehr „Neu“.
+function MeldungsKopf({
   meldung,
   jetzt,
   rolle,
+  markiere,
 }: {
   meldung: Meldung;
   jetzt: Date;
   rolle: Rolle;
+  markiere: Markiere;
 }) {
   const Titel = rolle === "weitere" ? "span" : "h4";
   return (
-    <a
-      href={meldung.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`group block ${rolle === "weitere" ? "pt-2.5 pb-1" : "pt-2.5 pb-1.5"}`}
-    >
-      <Titel
-        className={`${TITEL[rolle]} decoration-rauch underline-offset-3 group-hover:underline`}
+    <div className="flex items-start gap-1.5">
+      <a
+        href={meldung.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => {
+          if (!meldung.gelesen) markiere(meldung.link, true);
+        }}
+        className={`group block min-w-0 flex-1 ${rolle === "weitere" ? "pt-2.5 pb-1" : "pt-2.5 pb-1.5"}`}
       >
-        {meldung.titel}
-      </Titel>
-      <span className="flex items-center gap-[7px] text-[12.5px] text-gedaempft">
-        {istFrisch(meldung.zeit, jetzt, meldung.nurDatum) && (
-          <span className="inline-flex items-center gap-1.5 font-[650] text-akzent">
-            <span aria-hidden className="size-[7px] rounded-full bg-akzent" />
-            Neu
-          </span>
-        )}
-        {alterText(meldung.zeit, jetzt, meldung.nurDatum)}
-      </span>
-    </a>
+        <Titel
+          className={`${TITEL[rolle]} ${meldung.gelesen ? "font-[480]! text-gedaempft" : ""} decoration-rauch underline-offset-3 group-hover:underline`}
+        >
+          {meldung.titel}
+        </Titel>
+        <span className="flex items-center gap-[7px] text-[12.5px] text-gedaempft">
+          {!meldung.gelesen &&
+            istFrisch(meldung.zeit, jetzt, meldung.nurDatum) && (
+              <span className="inline-flex items-center gap-1.5 font-[650] text-akzent">
+                <span
+                  aria-hidden
+                  className="size-[7px] rounded-full bg-akzent"
+                />
+                Neu
+              </span>
+            )}
+          {alterText(meldung.zeit, jetzt, meldung.nurDatum)}
+        </span>
+      </a>
+      <GelesenKreis meldung={meldung} markiere={markiere} />
+    </div>
   );
 }
 
-function MeldungsZeile({ meldung, rolle }: { meldung: Meldung; rolle: Rolle }) {
+function MeldungsZeile({
+  meldung,
+  rolle,
+  markiere,
+}: {
+  meldung: Meldung;
+  rolle: Rolle;
+  markiere: Markiere;
+}) {
   // Ein Zeitpunkt für Punkt und Text, damit beide an der Grenze von 24 Std. zusammenpassen.
   const jetzt = new Date();
-  if (meldung.zusammenfassung) {
-    return (
-      <ZeileMitZusammenfassung meldung={meldung} jetzt={jetzt} rolle={rolle} />
-    );
-  }
-  return <MeldungsLink meldung={meldung} jetzt={jetzt} rolle={rolle} />;
+  const Zeile = meldung.zusammenfassung
+    ? ZeileMitZusammenfassung
+    : MeldungsKopf;
+  return (
+    <Zeile meldung={meldung} jetzt={jetzt} rolle={rolle} markiere={markiere} />
+  );
 }
 
 // Mock vom 2026-11-15, Aussehen nach Mock G vom 2026-11-17: Der Titel öffnet das Original, „Zusammenfassung“ klappt nur auf.
@@ -70,22 +135,35 @@ function ZeileMitZusammenfassung({
   meldung,
   jetzt,
   rolle,
+  markiere,
 }: {
   meldung: Meldung;
   jetzt: Date;
   rolle: Rolle;
+  markiere: Markiere;
 }) {
   const [offen, setOffen] = useState(false);
   const kastenId = useId();
+  const alsGelesen = () => {
+    if (!meldung.gelesen) markiere(meldung.link, true);
+  };
   return (
     <div>
-      <MeldungsLink meldung={meldung} jetzt={jetzt} rolle={rolle} />
+      <MeldungsKopf
+        meldung={meldung}
+        jetzt={jetzt}
+        rolle={rolle}
+        markiere={markiere}
+      />
       <button
         type="button"
         aria-expanded={offen}
         aria-controls={kastenId}
         aria-label={`KI-Zusammenfassung ${offen ? "zuklappen" : "aufklappen"}`}
-        onClick={() => setOffen(!offen)}
+        onClick={() => {
+          setOffen(!offen);
+          if (!offen) alsGelesen();
+        }}
         className="-mt-1 inline-flex min-h-11 cursor-pointer items-center gap-1 text-[13px] font-semibold text-info"
       >
         Zusammenfassung
@@ -120,6 +198,7 @@ function ZeileMitZusammenfassung({
           href={meldung.link}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={alsGelesen}
           className="inline-flex min-h-11 items-center font-semibold text-text underline decoration-rauch underline-offset-3"
         >
           Zum Artikel ↗
@@ -134,9 +213,11 @@ function ZeileMitZusammenfassung({
 function AbsenderKarte({
   absender,
   gross,
+  markiere,
 }: {
   absender: AbsenderStand;
   gross: boolean;
+  markiere: Markiere;
 }) {
   const [erste, ...weitere] = absender.meldungen;
   return (
@@ -165,6 +246,7 @@ function AbsenderKarte({
         <MeldungsZeile
           meldung={erste}
           rolle={gross ? "gross" : "schlagzeile"}
+          markiere={markiere}
         />
         {weitere.length > 0 && (
           <div
@@ -177,6 +259,7 @@ function AbsenderKarte({
                 key={meldung.link}
                 meldung={meldung}
                 rolle="weitere"
+                markiere={markiere}
               />
             ))}
           </div>
@@ -201,7 +284,13 @@ function RuhigeZeile({ absender }: { absender: AbsenderStand }) {
   );
 }
 
-export function KiNewsAnsicht({ daten }: { daten: KiNewsDaten }) {
+export function KiNewsAnsicht({
+  daten,
+  markiere,
+}: {
+  daten: KiNewsDaten;
+  markiere: Markiere;
+}) {
   const aktiv = daten.absender.filter((a) => a.meldungen.length > 0);
   const ruhig = daten.absender.filter((a) => a.meldungen.length === 0);
 
@@ -215,6 +304,7 @@ export function KiNewsAnsicht({ daten }: { daten: KiNewsDaten }) {
             key={absender.name}
             absender={absender}
             gross={index === 0}
+            markiere={markiere}
           />
         ))}
         {ruhig.map((absender) => (

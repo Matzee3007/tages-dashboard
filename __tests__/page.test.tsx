@@ -8,11 +8,14 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import Page from "@/app/page";
-import { holeDashboard } from "@/lib/kacheln/abruf";
+import { holeDashboard, merkeGelesen } from "@/lib/kacheln/abruf";
 import type { DashboardAntwort, KachelDaten } from "@/lib/kacheln/typen";
 
 vi.mock("@/app/login/actions", () => ({ abmelden: vi.fn() }));
-vi.mock("@/lib/kacheln/abruf", () => ({ holeDashboard: vi.fn() }));
+vi.mock("@/lib/kacheln/abruf", () => ({
+  holeDashboard: vi.fn(),
+  merkeGelesen: vi.fn(),
+}));
 const replace = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }) }));
 
@@ -59,6 +62,8 @@ function fenster(breit: boolean) {
 
 beforeEach(() => {
   vi.mocked(holeDashboard).mockReset();
+  vi.mocked(merkeGelesen).mockReset();
+  vi.mocked(merkeGelesen).mockResolvedValue(true);
   fenster(true);
 });
 
@@ -956,4 +961,57 @@ test("Heute: Steht nur der Tag fest, steht „offen“ statt der Uhrzeit", async
   expect(eintrag.textContent).toContain("offen");
   expect(eintrag.textContent).not.toContain("06:00");
   expect(eintrag.textContent).toContain("15. November");
+});
+
+test("Heute: eine geöffnete Meldung verschwindet und zählt nicht mehr", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(ZEIT) });
+  vi.mocked(holeDashboard).mockResolvedValue(OK);
+  render(<Page />);
+
+  fireEvent.click(
+    await screen.findByRole("link", { name: /Introducing Claude/ }),
+  );
+
+  expect(merkeGelesen).toHaveBeenCalledWith(
+    "https://www.anthropic.com/news/claude",
+    true,
+  );
+  expect(screen.queryByRole("link", { name: /Introducing Claude/ })).toBeNull();
+  const bereiche = screen.getByRole("navigation", { name: "Bereiche" });
+  expect(
+    within(bereiche).getByRole("button", { name: "KI-News" }),
+  ).toBeDefined();
+});
+
+test("scheitert das Speichern, ist die Meldung wieder ungelesen", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(ZEIT) });
+  vi.mocked(holeDashboard).mockResolvedValue(OK);
+  let antworte: (gespeichert: boolean) => void = () => {};
+  vi.mocked(merkeGelesen).mockReturnValue(
+    new Promise((fertig) => (antworte = fertig)),
+  );
+  render(<Page />);
+
+  fireEvent.click(
+    await screen.findByRole("link", { name: /Introducing Claude/ }),
+  );
+  expect(screen.queryByRole("link", { name: /Introducing Claude/ })).toBeNull();
+  antworte(false);
+
+  expect(
+    await screen.findByRole("link", { name: /Introducing Claude/ }),
+  ).toBeDefined();
+});
+
+test("Heute: der zweite Klick eines Doppelklicks öffnet nicht die nachgerückte Meldung", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(ZEIT) });
+  vi.mocked(holeDashboard).mockResolvedValue(OK);
+  render(<Page />);
+  const link = await screen.findByRole("link", { name: /Introducing Claude/ });
+
+  // fireEvent liefert false, wenn preventDefault das Öffnen verhindert hat.
+  expect(fireEvent.click(link, { detail: 2 })).toBe(false);
+  expect(merkeGelesen).not.toHaveBeenCalled();
+  expect(fireEvent.click(link, { detail: 1 })).toBe(true);
+  expect(merkeGelesen).toHaveBeenCalledTimes(1);
 });

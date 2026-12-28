@@ -9,6 +9,14 @@ import { ladeDashboard } from "@/lib/kacheln/laden";
 
 vi.mock("@/lib/kacheln/ki-news/laden", () => ({ ladeKiNews: vi.fn() }));
 vi.mock("@/lib/kacheln/fussball/laden", () => ({ ladeFussball: vi.fn() }));
+// Supabase ist lesbar und leer: keine Zusammenfassungen, nichts gelesen.
+vi.mock("@/lib/supabase/server", () => ({
+  erstelleLeseClient: async () => ({
+    from: () => ({
+      select: () => ({ in: async () => ({ data: [], error: null }) }),
+    }),
+  }),
+}));
 
 const JETZT = new Date("2026-11-08T13:32:07Z");
 

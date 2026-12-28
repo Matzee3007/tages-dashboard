@@ -124,6 +124,10 @@ _Nicht verwenden_: Meldung (für den Originaltext), Beitrag
 Ein kurzer, KI-generierter Text zu einer Meldung, erzeugt aus ihrem Artikel. Eine Meldung hat höchstens eine.
 _Nicht verwenden_: Summary, Überblick, Anreißer
 
+**Gelesen**:
+Eine Meldung, deren Artikel oder Zusammenfassung ich geöffnet oder die ich abgehakt habe. Sie gilt nicht mehr als neu.
+_Nicht verwenden_: erledigt, gesehen
+
 ## Schritte
 
 **Tagesziel**:

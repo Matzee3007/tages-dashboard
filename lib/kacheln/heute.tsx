@@ -2,6 +2,7 @@ import type { Partie, TeamStand } from "@/lib/kacheln/fussball/typen";
 import { Logo } from "@/lib/kacheln/fussball/ansicht";
 import { Flaeche, KleineUeberschrift } from "@/lib/kacheln/flaeche";
 import { farbVariablen } from "@/lib/kacheln/kachel";
+import type { Markiere } from "@/lib/kacheln/ki-news/gelesen-stand";
 import type {
   Herkunft,
   LiveEintrag,
@@ -199,10 +200,12 @@ export function Heute({
   uebersicht,
   jetzt,
   waehle,
+  markiere,
 }: {
   uebersicht: Uebersicht;
   jetzt: Date;
   waehle: Waehle;
+  markiere: Markiere;
 }) {
   const { live, meinTeam, neu, newsReiter, fehler } = uebersicht;
   const demnaechst = meinTeam
@@ -360,6 +363,11 @@ export function Heute({
                     href={meldung.link}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(ereignis) => {
+                      // Der erste Klick entfernt den Eintrag, der zweite eines Doppelklicks träfe die nachgerückte Meldung.
+                      if (ereignis.detail > 1) ereignis.preventDefault();
+                      else markiere(meldung.link, true);
+                    }}
                     style={farbVariablen(aussehen)}
                     className={`block px-[18px] py-[13px] hover:bg-white/[.03] ${index > 0 ? "border-t border-rand" : ""}`}
                   >

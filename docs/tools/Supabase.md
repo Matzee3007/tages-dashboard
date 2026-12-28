@@ -17,8 +17,8 @@ Supabase-Dashboard im Browser.
 
 ## Wofür nutzen wir es?
 
-Für den Login des einzigen Kontos und die Tabelle `zusammenfassungen` der KI-News
-([[projects/tages-dashboard/docs/adr/0010-zusammenfassungen-vom-mac|ADR 0010]]), ab Phase 4 auch für die Schritte. Warum die Anmeldung nur auf dem
+Für den Login des einzigen Kontos und die Tabellen `zusammenfassungen`
+([[projects/tages-dashboard/docs/adr/0010-zusammenfassungen-vom-mac|ADR 0010]]), `spielberichte` und `gelesen` (unten), später auch für die Schritte. Warum die Anmeldung nur auf dem
 Server läuft: [[projects/tages-dashboard/docs/adr/0002-login-nur-auf-dem-server|ADR 0002]].
 
 ## Begriffe
@@ -68,6 +68,9 @@ Supabase]], mit einem Assistent-Skript (Skill `assistent-bauen`):
    Gegenprobe ohne Anmeldung: `select` liefert `[]`, `insert` scheitert mit `42501`.
 8. Tabelle `spielberichte` (ADR 0013) mit RLS aus `supabase/spielberichte.sql`, am 2026-11-17 genauso eingespielt, eine Zeile je Partie
    (`partie` = id bei ESPN). Gegenprobe ohne Anmeldung wie bei 7: `[]` und `42501`.
+9. Tabelle `gelesen` ([[projects/tages-dashboard/docs/adr/0017-gelesen-in-supabase|ADR 0017]]) aus `supabase/gelesen.sql`, am 2026-12-28
+   genauso eingespielt. Drei Policies (lesen, anlegen, löschen), kein Ändern. Die Rechte (`grant`) stehen ausdrücklich in der Datei, `anon`
+   hat keine. Gegenprobe in der Datenbank mit `set local role`: `anon` bekommt `42501`, ein fremdes Konto sieht nichts.
 
 Die CI braucht die Variablen nicht: Beim Bauen laufen weder Proxy noch Server Actions.
 
@@ -123,6 +126,7 @@ supabase projects list                       # Projekte mit Ref und Status, z. B
 supabase db query --linked --project-ref imebsydcnchziitgccxs -f supabase/zusammenfassungen.sql
 supabase db query --linked --project-ref imebsydcnchziitgccxs "select count(*) from public.zusammenfassungen"
 supabase db query --linked --project-ref imebsydcnchziitgccxs -f supabase/spielberichte.sql
+supabase db query --linked --project-ref imebsydcnchziitgccxs -f supabase/gelesen.sql
 supabase logout --yes                        # löscht das Token wieder vom Mac (ohne --yes bricht es in Claude Code ab)
 
 # Als Fremder prüfen (nur Publishable Key, ohne Anmeldung): muss [] bzw. Fehler 42501 liefern
