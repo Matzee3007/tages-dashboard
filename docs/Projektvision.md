@@ -114,7 +114,7 @@ abgeschlossen (Regel „Phasenwechsel“ in der globalen `CLAUDE.md`).
 - [x] **Einschub – KI-Feature:** Zusammenfassung je Meldung der KI-News mit einem lokalen Sprachmodell
   ([[projects/tages-dashboard/docs/adr/0010-zusammenfassungen-vom-mac|ADR 0010]]), in drei Stufen: erster Modellaufruf, Evaluation mit
   Testsatz, Structured Output. Phase 3, Schritt 2 ruht so lange.
-- [ ] **Phase 4 – KI-News als gelesen markieren:** Gelesenes ist auf allen Geräten blasser und nicht mehr „Neu“
+- [x] **Phase 4 – KI-News als gelesen markieren** (abgeschlossen 2026-12-28): Gelesenes ist auf allen Geräten blasser und nicht mehr „Neu“
   ([[projects/tages-dashboard/docs/adr/0017-gelesen-in-supabase|ADR 0017]],
   [[projects/tages-dashboard/docs/plaene/2026-12-28-ki-news-gelesen|Plan]])
 - [ ] **Später:** Schritte (zurückgestellt am 2026-12-03, [[projects/tages-dashboard/docs/adr/0016-schritte-ueber-google-health-api|ADR 0016]]: Server holt sie über die Google Health API, Kachel mit Tageswert,
