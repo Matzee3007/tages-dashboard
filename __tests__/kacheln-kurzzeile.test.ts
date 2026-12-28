@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import type { Formel1Daten } from "@/lib/kacheln/formel-1/typen";
 import type { FussballDaten, Partie } from "@/lib/kacheln/fussball/typen";
 import { kurzzeile, startWettbewerb } from "@/lib/kacheln/kurzzeile";
+import type { NflDaten } from "@/lib/kacheln/nfl/typen";
 import type { KachelAnzeige } from "@/lib/kacheln/typen";
 
 const JETZT = new Date("2026-11-29T16:45:00Z");
@@ -315,4 +316,42 @@ test("die Startwahl überspringt Wettbewerbe, deren Abruf fehlschlug", () => {
     ["132"],
   );
   expect(startWettbewerb([pl, bl], JETZT)).toBe("bundesliga");
+});
+
+test("Steht nur der Tag der nächsten Partie fest, nennt die Kurzzeile keine Uhrzeit", () => {
+  const w18: Partie = {
+    ...partie(
+      "w18",
+      "vorher",
+      "2027-01-10T05:00Z",
+      ["14", "Rams"],
+      ["26", "Seahawks"],
+    ),
+    zeitOffen: true,
+  };
+  expect(kurzzeile(fussball("nfl", [w18], ["26"]))).toEqual({
+    text: "Rams – Seahawks · So 10. Januar",
+    live: false,
+  });
+});
+
+test("Stehen in einer Runde der Playoffs noch keine Teams fest, nennt die Kurzzeile Runde und Tage", () => {
+  const daten: NflDaten = {
+    art: "nfl",
+    titel: "Wild Card",
+    playoffs: true,
+    tage: ["2027-01-16", "2027-01-17", "2027-01-18"],
+    partien: [],
+    spielfrei: [],
+    offen: 6,
+    divisionName: "NFC West",
+    division: null,
+    conference: null,
+    meinTeam: ["26"],
+    zonen: [],
+  };
+  expect(kurzzeile({ ...fussball("nfl", []), daten })).toEqual({
+    text: "Wild Card · Sa 16. – Mo 18. Januar",
+    live: false,
+  });
 });

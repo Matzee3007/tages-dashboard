@@ -77,7 +77,9 @@ function Feld({
     partie.status === "abgesagt"
       ? "abgesagt"
       : partie.heim.tore === null
-        ? uhrzeit(partie.anstoss)
+        ? partie.zeitOffen
+          ? "offen"
+          : uhrzeit(partie.anstoss)
         : `${partie.heim.tore} – ${partie.gast.tore}`;
   const art =
     partie.status === "abgesagt"

@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { NFL_ADRESSEN } from "@/lib/kacheln/nfl/espn";
 import { ladeNfl } from "@/lib/kacheln/nfl/laden";
+import playoffs from "@/__tests__/fixtures/nfl-playoffs.json";
 import summary from "@/__tests__/fixtures/nfl-summary.json";
 import tabelle from "@/__tests__/fixtures/nfl-tabelle.json";
 import woche from "@/__tests__/fixtures/nfl-woche.json";
@@ -23,6 +24,8 @@ const EINSTELLUNG = {
 
 // Di 24.11. 03:00 deutscher Zeit: Woche 11, Commanders – Bengals läuft (Fixture), die Seahawks sind spielfrei.
 const JETZT = new Date("2026-11-24T02:00:00Z");
+const WOCHE_11_URL = NFL_ADRESSEN.woche({ nummer: 11, art: 2 });
+const WOCHE_12_URL = NFL_ADRESSEN.woche({ nummer: 12, art: 2 });
 const LIVE_ID = woche.events.at(-1)!.id;
 
 // Eine kleine Woche 12: erstes Spiel Do 26.11. 02:00 deutscher Zeit, die Seahawks spielen am Sonntag.
@@ -59,8 +62,8 @@ const WOCHE_12 = {
 
 const ANTWORTEN: Record<string, unknown> = {
   [NFL_ADRESSEN.kalender]: woche,
-  [NFL_ADRESSEN.woche(11)]: woche,
-  [NFL_ADRESSEN.woche(12)]: WOCHE_12,
+  [WOCHE_11_URL]: woche,
+  [WOCHE_12_URL]: WOCHE_12,
   [NFL_ADRESSEN.tabelle]: tabelle,
   [NFL_ADRESSEN.plays(LIVE_ID)]: summary,
 };
@@ -168,20 +171,21 @@ test("läuft eine Partie, kommen Woche, Tabelle und Plays frisch, der Kalender a
     revalidate: 86400,
     tags: ["nfl"],
   });
-  expect(optionen(NFL_ADRESSEN.woche(11)).at(-1).cache).toBe("no-store");
+  expect(optionen(WOCHE_11_URL).at(-1).cache).toBe("no-store");
   expect(optionen(NFL_ADRESSEN.tabelle).at(-1).cache).toBe("no-store");
   expect(optionen(NFL_ADRESSEN.plays(LIVE_ID))[0].cache).toBe("no-store");
 });
 
 test("am Mittwoch nennt der Kalender schon Woche 12, es gilt aber noch Woche 11", async () => {
   const daten = await ladeNfl(EINSTELLUNG, new Date("2026-11-25T11:00:00Z"));
-  expect(optionen(NFL_ADRESSEN.woche(12))).toHaveLength(1);
+  expect(optionen(WOCHE_12_URL)).toHaveLength(1);
   expect(daten.titel).toBe("Woche 11");
 });
 
 test("ab Donnerstag gilt Woche 12", async () => {
   const daten = await ladeNfl(EINSTELLUNG, new Date("2026-11-25T23:30:00Z"));
   expect(daten.titel).toBe("Woche 12");
+  expect(daten.playoffs).toBeUndefined();
   expect(daten.partien.map((partie) => partie.id)).toEqual(["w12-1"]);
 });
 
@@ -215,4 +219,48 @@ test("jeder Abruf der NFL hat höchstens 2 Sekunden, damit vier nacheinander unt
   expect(new Set(zeitlimit.mock.calls.map(([ms]) => ms))).toEqual(
     new Set([2000]),
   );
+});
+
+const SPIELE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl";
+const WILD_CARD_URL = `${SPIELE}/scoreboard?week=1&seasontype=3`;
+const DIVISIONAL_URL = `${SPIELE}/scoreboard?week=2&seasontype=3`;
+
+test("in den Playoffs lädt die Kachel die Runde, offene Partien zählen nur mit Tag", async () => {
+  antworten({
+    [NFL_ADRESSEN.kalender]: playoffs,
+    [`${SPIELE}/scoreboard?week=18&seasontype=2`]: WOCHE_12,
+    [WILD_CARD_URL]: playoffs,
+  });
+  const daten = await ladeNfl(EINSTELLUNG, new Date("2027-01-14T12:00:00Z"));
+  expect(daten.titel).toBe("Wild Card");
+  expect(daten.playoffs).toBe(true);
+  expect(daten.partien).toEqual([]);
+  expect(daten.offen).toBe(6);
+  expect(daten.tage).toEqual(["2027-01-16", "2027-01-17", "2027-01-18"]);
+  expect(daten.division).toHaveLength(4);
+});
+
+test("am Mittwoch bleibt die Wild Card, auch wenn die nächste Runde nur Platzhalter hat", async () => {
+  // Montagsspiel der Wild Card in den USA: Dienstag, 19. Januar, 02:15 deutscher Zeit.
+  const wildCard = {
+    events: [{ ...WOCHE_12.events[0], id: "wc", date: "2027-01-19T01:15Z" }],
+  };
+  const divisional = {
+    events: playoffs.events.map((spiel) => ({
+      ...spiel,
+      date: "2027-01-23T05:00Z",
+    })),
+  };
+  antworten({
+    [NFL_ADRESSEN.kalender]: playoffs,
+    [WILD_CARD_URL]: wildCard,
+    [DIVISIONAL_URL]: divisional,
+  });
+  const mittwoch = await ladeNfl(EINSTELLUNG, new Date("2027-01-20T11:00:00Z"));
+  expect(mittwoch.titel).toBe("Wild Card");
+  const donnerstag = await ladeNfl(
+    EINSTELLUNG,
+    new Date("2027-01-20T23:30:00Z"),
+  );
+  expect(donnerstag.titel).toBe("Divisional Round");
 });

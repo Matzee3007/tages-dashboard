@@ -7,7 +7,8 @@ const NFL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl";
 
 export const NFL_ADRESSEN = {
   kalender: `${NFL}/scoreboard`,
-  woche: (nummer: number) => `${NFL}/scoreboard?week=${nummer}&seasontype=2`,
+  woche: ({ nummer, art }: Pick<Woche, "nummer" | "art">) =>
+    `${NFL}/scoreboard?week=${nummer}&seasontype=${art}`,
   tabelle:
     "https://site.api.espn.com/apis/v2/sports/football/nfl/standings?level=3",
   plays: (id: string) => `${NFL}/summary?event=${id}`,
@@ -19,7 +20,14 @@ function falscheForm(): never {
   throw new Error("Unerwartete Antwort von ESPN");
 }
 
-export type Woche = { nummer: number; start: string; ende: string };
+// Eine Woche der Regular Season (art 2) oder eine Runde der Playoffs (art 3). art ist der seasontype von ESPN.
+export type Woche = {
+  nummer: number;
+  art: 2 | 3;
+  titel: string;
+  start: string;
+  ende: string;
+};
 
 type EspnTeam = {
   id?: string;
@@ -28,26 +36,42 @@ type EspnTeam = {
   logos?: { href?: string }[];
 };
 
-// Die Wochen der Regular Season aus dem Kalender.
+type EspnWoche = {
+  label?: string;
+  value?: string;
+  startDate?: string;
+  endDate?: string;
+};
+
+// Die Wochen der Regular Season aus dem Kalender, danach die Runden der Playoffs mit ihrem Namen von ESPN.
 export function leseWochen(json: unknown): Woche[] {
   const kalender = (
     json as {
       leagues?: {
         calendar?: {
           label?: string;
-          entries?: { value?: string; startDate?: string; endDate?: string }[];
+          entries?: EspnWoche[];
         }[];
       }[];
     }
   )?.leagues?.[0]?.calendar;
-  const saison = kalender?.find(({ label }) => label === "Regular Season");
-  if (!Array.isArray(saison?.entries) || saison.entries.length === 0)
-    falscheForm();
-  return saison.entries.map((eintrag) => ({
-    nummer: Number(eintrag.value ?? falscheForm()),
-    start: eintrag.startDate ?? falscheForm(),
-    ende: eintrag.endDate ?? falscheForm(),
-  }));
+  const wochen = (abschnitt: string, art: Woche["art"]) =>
+    (kalender?.find(({ label }) => label === abschnitt)?.entries ?? []).map(
+      (eintrag): Woche => {
+        const nummer = Number(eintrag.value ?? falscheForm());
+        return {
+          nummer,
+          art,
+          titel:
+            art === 3 ? (eintrag.label ?? falscheForm()) : `Woche ${nummer}`,
+          start: eintrag.startDate ?? falscheForm(),
+          ende: eintrag.endDate ?? falscheForm(),
+        };
+      },
+    );
+  const saison = wochen("Regular Season", 2);
+  if (saison.length === 0) falscheForm();
+  return [...saison, ...wochen("Postseason", 3)];
 }
 
 function team(roh: EspnTeam | undefined, tore: number | null): TeamStand {
@@ -68,6 +92,7 @@ type EspnSpiel = {
     type?: { state?: string; name?: string };
   };
   competitions?: {
+    timeValid?: boolean;
     competitors?: { homeAway?: string; score?: string; team?: EspnTeam }[];
   }[];
 };
@@ -80,26 +105,39 @@ function spielzeit(status: EspnSpiel["status"]): string {
   return `${viertel} ${status?.displayClock ?? ""}`.trim();
 }
 
+// Steht ein Team noch nicht fest, nennt ESPN eine negative id (-1, -2).
+const istOffen = (spiel: EspnSpiel) =>
+  (spiel.competitions?.[0]?.competitors ?? []).some(
+    ({ team }) => Number(team?.id) < 0,
+  );
+
 // Partien der Woche und die Teams, die spielfrei haben (Bye). Status-Regel wie beim Fußball.
+// offen: das Datum jeder Partie, deren Teams noch nicht feststehen. Sie fehlt in partien.
 export function leseWoche(
   json: unknown,
   jetzt: Date,
-): { partien: Partie[]; spielfrei: TeamStand[] } {
+): { partien: Partie[]; spielfrei: TeamStand[]; offen: string[] } {
   const daten = json as {
     events?: EspnSpiel[];
     week?: { teamsOnBye?: EspnTeam[] };
   };
   if (!Array.isArray(daten?.events)) falscheForm();
-  const partien = daten.events.map((roh): Partie => {
+  const offen = daten.events.filter(istOffen);
+  const fest = daten.events.filter((spiel) => !istOffen(spiel));
+  const partien = fest.map((roh): Partie => {
     const teilnehmer = roh.competitions?.[0]?.competitors ?? [];
     const anstoss = roh.date ?? falscheForm();
     const zustand = roh.status?.type?.state;
+    const zeitOffen =
+      zustand === "pre" && roh.competitions?.[0]?.timeValid === false;
     const status: Partie["status"] = ABGESAGT.has(roh.status?.type?.name ?? "")
       ? "abgesagt"
       : zustand === "post"
         ? "vorbei"
         : zustand === "in" ||
-            (zustand === "pre" && Date.parse(anstoss) <= jetzt.getTime())
+            (zustand === "pre" &&
+              !zeitOffen &&
+              Date.parse(anstoss) <= jetzt.getTime())
           ? "laeuft"
           : "vorher";
     const angepfiffen = status === "laeuft" || status === "vorbei";
@@ -113,6 +151,7 @@ export function leseWoche(
     return {
       id: roh.id ?? falscheForm(),
       anstoss,
+      ...(zeitOffen && { zeitOffen }),
       status,
       minute: zustand === "in" ? spielzeit(roh.status) : null,
       heim: seite("home"),
@@ -123,6 +162,7 @@ export function leseWoche(
   return {
     partien,
     spielfrei: (daten.week?.teamsOnBye ?? []).map((roh) => team(roh, null)),
+    offen: offen.map((spiel) => spiel.date ?? falscheForm()),
   };
 }
 

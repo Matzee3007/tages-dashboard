@@ -6,8 +6,11 @@ import { heute, tageText, uhrzeit } from "@/lib/zeit";
 // Eine Zeile je Wettbewerb in der Liste des Reiters Sport (ADR 0015, Glossar: Kurzzeile).
 export type Kurzzeile = { text: string; live: boolean };
 
-const tagUndZeit = (iso: string) =>
-  `${tageText([heute(new Date(iso))])}, ${uhrzeit(iso)}`;
+const tagUndZeit = ({ anstoss, zeitOffen }: Partie) =>
+  [
+    tageText([heute(new Date(anstoss))]),
+    ...(zeitOffen ? [] : [uhrzeit(anstoss)]),
+  ].join(", ");
 
 const stand = (partie: Partie) =>
   `${partie.heim.name} ${partie.heim.tore ?? 0}:${partie.gast.tore ?? 0} ${partie.gast.name}`;
@@ -43,7 +46,7 @@ function partienZeile(partien: Partie[], meinTeam: string[]): Kurzzeile | null {
     nachAnstoss(partien).find((partie) => partie.status === "vorher");
   if (naechste) {
     return {
-      text: `${naechste.heim.name} – ${naechste.gast.name} · ${tagUndZeit(naechste.anstoss)}`,
+      text: `${naechste.heim.name} – ${naechste.gast.name} · ${tagUndZeit(naechste)}`,
       live: false,
     };
   }
@@ -73,8 +76,15 @@ export function kurzzeile(kachel: KachelAnzeige): Kurzzeile | null {
   }
   switch (daten.art) {
     case "fussball":
-    case "nfl":
       return partienZeile(daten.partien, daten.meinTeam);
+    case "nfl":
+      return (
+        partienZeile(daten.partien, daten.meinTeam) ??
+        // Playoffs, noch ohne feste Teams: Runde und Tage, damit die Zeile nicht fehlt (ADR 0015).
+        (daten.offen > 0
+          ? { text: `${daten.titel} · ${tageText(daten.tage)}`, live: false }
+          : null)
+      );
     case "formel-1":
       return formel1Zeile(daten);
     default:

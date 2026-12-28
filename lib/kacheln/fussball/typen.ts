@@ -15,6 +15,8 @@ export type Tor = { text: string; seite: "heim" | "gast" };
 export type Partie = {
   id: string;
   anstoss: string;
+  // Nur der Tag steht fest, die Uhrzeit in anstoss ist ein Platzhalter (NFL, Plan NFL-Playoffs).
+  zeitOffen?: true;
   // abgesagt: verlegt oder abgesagt, ohne Ergebnis.
   status: "vorher" | "laeuft" | "vorbei" | "abgesagt";
   minute: string | null;

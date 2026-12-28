@@ -743,6 +743,7 @@ function fussballKachel(
     status: "vorher" | "laeuft" | "vorbei";
     heim: string;
     gast: string;
+    zeitOffen?: true;
   }[],
 ): DashboardAntwort["kacheln"][number] {
   const team = (name: string, vorher: boolean, tore: number) => ({
@@ -764,6 +765,7 @@ function fussballKachel(
       partien: partien.map((p) => ({
         id: p.id,
         anstoss: p.anstoss,
+        zeitOffen: p.zeitOffen,
         status: p.status,
         minute: p.status === "laeuft" ? "35'" : null,
         heim: team(p.heim, p.status === "vorher", 2),
@@ -926,4 +928,32 @@ test("Heute: spielen zwei Teams von Mein Team gegeneinander, steht die Partie nu
     ),
   ).toBe(false);
   fehlerLog.mockRestore();
+});
+
+test("Heute: Steht nur der Tag fest, steht „offen“ statt der Uhrzeit", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(ZEIT) });
+  vi.mocked(holeDashboard).mockResolvedValue({
+    zeit: ZEIT,
+    kacheln: [
+      fussballKachel("nfl", "NFL", "NFL", [
+        {
+          id: "ohne-zeit",
+          anstoss: "2026-11-15T05:00Z",
+          status: "vorher",
+          heim: "Bayern",
+          gast: "Mainz",
+          zeitOffen: true,
+        },
+      ]),
+    ],
+  });
+  render(<Page />);
+
+  const demnaechst = await screen.findByRole("region", {
+    name: "Später und demnächst",
+  });
+  const eintrag = within(demnaechst).getByRole("button");
+  expect(eintrag.textContent).toContain("offen");
+  expect(eintrag.textContent).not.toContain("06:00");
+  expect(eintrag.textContent).toContain("15. November");
 });

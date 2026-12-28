@@ -293,7 +293,9 @@ export function Heute({
                   logo={team.logo}
                   titel={`${partie.heim.name} – ${partie.gast.name}`}
                   klein={wettbewerb.titel}
-                  rechtsGross={uhrzeit(partie.anstoss)}
+                  rechtsGross={
+                    partie.zeitOffen ? "offen" : uhrzeit(partie.anstoss)
+                  }
                   rechtsKlein={tagText(partie.anstoss, jetzt)}
                   mein
                   onClick={zuKachel(wettbewerb)}
