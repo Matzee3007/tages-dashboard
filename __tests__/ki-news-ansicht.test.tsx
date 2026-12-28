@@ -71,7 +71,10 @@ const DATEN = {
   absender: [ANTHROPIC, DECODER, OPENAI_RUHIG, POCOCK_OHNE, HACKER_NEWS_WEG],
 };
 
+const markiere = vi.fn();
+
 beforeEach(() => {
+  markiere.mockReset();
   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-11-08T13:32:00Z") });
 });
 
@@ -81,7 +84,7 @@ afterEach(() => {
 });
 
 test("zeigt je Absender mit Meldung einen Abschnitt mit Links zum Original", () => {
-  render(<KiNewsAnsicht daten={DATEN} />);
+  render(<KiNewsAnsicht markiere={markiere} daten={DATEN} />);
 
   expect(
     screen
@@ -101,7 +104,7 @@ test("zeigt je Absender mit Meldung einen Abschnitt mit Links zum Original", () 
 });
 
 test("jeder Absender trägt seine Hausfarbe, das Quadrat die Marke", () => {
-  render(<KiNewsAnsicht daten={DATEN} />);
+  render(<KiNewsAnsicht markiere={markiere} daten={DATEN} />);
   const anthropic = screen.getByRole("region", { name: "Anthropic" });
   expect(anthropic.style.getPropertyValue("--farbe")).toBe("#E8E6DC");
   expect(anthropic.style.getPropertyValue("--marke")).toBe("#D97757");
@@ -110,7 +113,7 @@ test("jeder Absender trägt seine Hausfarbe, das Quadrat die Marke", () => {
 });
 
 test("ein Absender ohne neue Meldung bekommt eine Zeile", () => {
-  render(<KiNewsAnsicht daten={DATEN} />);
+  render(<KiNewsAnsicht markiere={markiere} daten={DATEN} />);
 
   expect(screen.getByText("OpenAI")).toBeDefined();
   expect(screen.getByText("zuletzt vor 9 Tagen")).toBeDefined();
@@ -118,7 +121,7 @@ test("ein Absender ohne neue Meldung bekommt eine Zeile", () => {
 });
 
 test("ein nicht erreichbarer Absender steht rot da, die anderen nicht", () => {
-  render(<KiNewsAnsicht daten={DATEN} />);
+  render(<KiNewsAnsicht markiere={markiere} daten={DATEN} />);
 
   expect(screen.getByText("nicht erreichbar").className).toContain(
     "text-fehler",
@@ -131,6 +134,7 @@ test("ein nicht erreichbarer Absender steht rot da, die anderen nicht", () => {
 test("ohne neue Meldung gibt es keinen leeren Abschnitt", () => {
   render(
     <KiNewsAnsicht
+      markiere={markiere}
       daten={{ art: "ki-news", absender: [OPENAI_RUHIG, HACKER_NEWS_WEG] }}
     />,
   );
@@ -155,7 +159,12 @@ test("eine Meldung ohne Uhrzeit zeigt Kalendertage und von gestern den Punkt", (
     letzteMeldung: "2026-11-07T00:00:00.000Z",
     erreichbar: true,
   };
-  render(<KiNewsAnsicht daten={{ art: "ki-news", absender: [seite] }} />);
+  render(
+    <KiNewsAnsicht
+      markiere={markiere}
+      daten={{ art: "ki-news", absender: [seite] }}
+    />,
+  );
 
   const link = screen.getByRole("link", { name: /Teaching AI/ });
   expect(within(link).getByText("gestern")).toBeDefined();
@@ -173,7 +182,12 @@ function mitZusammenfassung(zusammenfassung: string) {
 }
 
 test("die Zusammenfassung erscheint erst nach Tipp auf KI, markiert als KI-generiert", () => {
-  render(<KiNewsAnsicht daten={mitZusammenfassung("Eins. Zwei.")} />);
+  render(
+    <KiNewsAnsicht
+      markiere={markiere}
+      daten={mitZusammenfassung("Eins. Zwei.")}
+    />,
+  );
   expect(screen.queryByText("Eins. Zwei.")?.closest("[hidden]")).toBeTruthy();
 
   fireEvent.click(
@@ -192,7 +206,10 @@ test("die Zusammenfassung erscheint erst nach Tipp auf KI, markiert als KI-gener
 
 test("HTML in der Zusammenfassung erscheint als Text, nicht als HTML", () => {
   const { container } = render(
-    <KiNewsAnsicht daten={mitZusammenfassung("<b>fett</b><img src=x>")} />,
+    <KiNewsAnsicht
+      markiere={markiere}
+      daten={mitZusammenfassung("<b>fett</b><img src=x>")}
+    />,
   );
   fireEvent.click(
     screen.getByRole("button", { name: "KI-Zusammenfassung aufklappen" }),
@@ -204,7 +221,7 @@ test("HTML in der Zusammenfassung erscheint als Text, nicht als HTML", () => {
 });
 
 test("eine Meldung ohne Zusammenfassung hat keinen Knopf und keine Markierung", () => {
-  render(<KiNewsAnsicht daten={DATEN} />);
+  render(<KiNewsAnsicht markiere={markiere} daten={DATEN} />);
 
   expect(
     screen.queryByRole("button", { name: /KI-Zusammenfassung/ }),
@@ -214,7 +231,10 @@ test("eine Meldung ohne Zusammenfassung hat keinen Knopf und keine Markierung", 
 
 test("der Knopf zeigt auch zugeklappt auf seinen Kasten", () => {
   const { container } = render(
-    <KiNewsAnsicht daten={mitZusammenfassung("Eins. Zwei.")} />,
+    <KiNewsAnsicht
+      markiere={markiere}
+      daten={mitZusammenfassung("Eins. Zwei.")}
+    />,
   );
   const knopf = screen.getByRole("button", {
     name: "KI-Zusammenfassung aufklappen",
@@ -227,7 +247,7 @@ test("der Knopf zeigt auch zugeklappt auf seinen Kasten", () => {
 });
 
 test("der erste Absender mit Meldungen ist die große Karte", () => {
-  render(<KiNewsAnsicht daten={DATEN} />);
+  render(<KiNewsAnsicht markiere={markiere} daten={DATEN} />);
   expect(
     screen
       .getByRole("region", { name: "Anthropic" })
@@ -241,7 +261,7 @@ test("der erste Absender mit Meldungen ist die große Karte", () => {
 });
 
 test("die erste Meldung eines Absenders ist die Schlagzeile", () => {
-  render(<KiNewsAnsicht daten={DATEN} />);
+  render(<KiNewsAnsicht markiere={markiere} daten={DATEN} />);
   const anthropic = screen.getByRole("region", { name: "Anthropic" });
   expect(
     within(anthropic)
@@ -251,9 +271,88 @@ test("die erste Meldung eines Absenders ist die Schlagzeile", () => {
 });
 
 test("eine frische Meldung zeigt Neu", () => {
-  render(<KiNewsAnsicht daten={DATEN} />);
+  render(<KiNewsAnsicht markiere={markiere} daten={DATEN} />);
   const link = screen.getByRole("link", { name: /Introducing Claude/ });
   expect(within(link).getByText("Neu")).toBeDefined();
   const alt = screen.getByRole("link", { name: /Responsible Scaling/ });
   expect(within(alt).queryByText("Neu")).toBeNull();
+});
+
+test("Titel und „Zum Artikel“ öffnen markiert als gelesen", () => {
+  render(
+    <KiNewsAnsicht
+      markiere={markiere}
+      daten={mitZusammenfassung("Eins. Zwei.")}
+    />,
+  );
+  const { link, titel } =
+    mitZusammenfassung("Eins. Zwei.").absender[0].meldungen[0];
+
+  fireEvent.click(
+    screen.getByRole("link", { name: (name) => name.startsWith(titel) }),
+  );
+  expect(markiere.mock.calls).toEqual([[link, true]]);
+  fireEvent.click(screen.getByText("Zum Artikel ↗"));
+  expect(markiere.mock.calls).toEqual([
+    [link, true],
+    [link, true],
+  ]);
+});
+
+test("Aufklappen markiert als gelesen, Zuklappen nicht", () => {
+  render(
+    <KiNewsAnsicht
+      markiere={markiere}
+      daten={mitZusammenfassung("Eins. Zwei.")}
+    />,
+  );
+  fireEvent.click(
+    screen.getByRole("button", { name: "KI-Zusammenfassung aufklappen" }),
+  );
+  expect(markiere).toHaveBeenCalledTimes(1);
+  fireEvent.click(
+    screen.getByRole("button", { name: "KI-Zusammenfassung zuklappen" }),
+  );
+  expect(markiere).toHaveBeenCalledTimes(1);
+});
+
+test("der Kreis hakt eine Meldung ab, ohne sie zu öffnen", () => {
+  render(<KiNewsAnsicht markiere={markiere} daten={DATEN} />);
+  const kreis = screen.getByRole("button", {
+    name: "Gelesen: Introducing Claude for Financial Services",
+  });
+
+  expect(kreis.getAttribute("aria-pressed")).toBe("false");
+  fireEvent.click(kreis);
+  expect(markiere.mock.calls).toEqual([
+    ["https://www.anthropic.com/news/claude", true],
+  ]);
+});
+
+test("eine gelesene Meldung ist blasser, ohne „Neu“, und der Kreis macht es rückgängig", () => {
+  const [erste, zweite] = ANTHROPIC.meldungen;
+  render(
+    <KiNewsAnsicht
+      markiere={markiere}
+      daten={{
+        art: "ki-news",
+        absender: [
+          { ...ANTHROPIC, meldungen: [{ ...erste, gelesen: true }, zweite] },
+        ],
+      }}
+    />,
+  );
+  const link = screen.getByRole("link", { name: /Introducing Claude/ });
+
+  expect(within(link).queryByText("Neu")).toBeNull();
+  expect(within(link).getByRole("heading").className).toContain(
+    "text-gedaempft",
+  );
+  // Schon gelesen: Öffnen speichert nicht noch einmal.
+  fireEvent.click(link);
+  expect(markiere).not.toHaveBeenCalled();
+  const kreis = screen.getByRole("button", { name: /^Gelesen: Introducing/ });
+  expect(kreis.getAttribute("aria-pressed")).toBe("true");
+  fireEvent.click(kreis);
+  expect(markiere.mock.calls).toEqual([[erste.link, false]]);
 });

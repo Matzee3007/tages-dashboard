@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { holeDashboard } from "@/lib/kacheln/abruf";
+import { holeDashboard, merkeGelesen } from "@/lib/kacheln/abruf";
 
 const DATEN = { zeit: "2026-11-08T13:32:00.000Z", kacheln: [] };
 
@@ -92,5 +92,30 @@ test("die id der Kachel kommt kodiert in die Adresse", async () => {
   expect(attrappe).toHaveBeenCalledWith(
     "/api/kacheln?frisch=a%26b%20c",
     expect.anything(),
+  );
+});
+
+test("Gelesenes speichern überlebt den Wechsel zum Artikel", async () => {
+  const attrappe = fetchAttrappe({ ok: true, status: 204 });
+
+  await expect(merkeGelesen("https://example.org/1", true)).resolves.toBe(true);
+  expect(attrappe).toHaveBeenCalledWith(
+    "/api/gelesen",
+    expect.objectContaining({
+      method: "PUT",
+      keepalive: true,
+      body: JSON.stringify({ link: "https://example.org/1", gelesen: true }),
+    }),
+  );
+});
+
+test.each([
+  { ok: false, status: 503 },
+  { ok: false, status: 401 },
+  new TypeError("Failed to fetch"),
+])("scheitert das Speichern, meldet es false", async (antwort) => {
+  fetchAttrappe(antwort);
+  await expect(merkeGelesen("https://example.org/1", true)).resolves.toBe(
+    false,
   );
 });

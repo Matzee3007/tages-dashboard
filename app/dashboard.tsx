@@ -1,14 +1,20 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { abmelden } from "@/app/login/actions";
-import { holeDashboard } from "@/lib/kacheln/abruf";
+import { holeDashboard, merkeGelesen } from "@/lib/kacheln/abruf";
 import { FussballAnsicht } from "@/lib/kacheln/fussball/ansicht";
 import { Heute } from "@/lib/kacheln/heute";
 import { gruppiere } from "@/lib/kacheln/gruppen";
 import { FehlerHinweis, Kachel } from "@/lib/kacheln/kachel";
 import { KiNewsAnsicht } from "@/lib/kacheln/ki-news/ansicht";
+import {
+  mitKlicks,
+  offeneKlicks,
+  type Klicks,
+  type Markiere,
+} from "@/lib/kacheln/ki-news/gelesen-stand";
 import { NflAnsicht } from "@/lib/kacheln/nfl/ansicht";
 import { Formel1Ansicht } from "@/lib/kacheln/formel-1/ansicht";
 import { HEUTE, reiterListe, reiterVon } from "@/lib/kacheln/reiter";
@@ -40,14 +46,16 @@ function KachelInhalt({
   daten,
   ebene,
   jetzt,
+  markiere,
 }: {
   daten: KachelDaten;
   ebene: 3 | 4;
   jetzt: Date;
+  markiere: Markiere;
 }) {
   switch (daten.art) {
     case "ki-news":
-      return <KiNewsAnsicht daten={daten} />;
+      return <KiNewsAnsicht daten={daten} markiere={markiere} />;
     case "fussball":
       return <FussballAnsicht daten={daten} ebene={ebene} jetzt={jetzt} />;
     case "nfl":
@@ -65,7 +73,12 @@ function KachelInhalt({
 }
 
 export function Dashboard() {
-  const [kacheln, setKacheln] = useState<KachelAnzeige[]>([]);
+  const [vomServer, setVomServer] = useState<KachelAnzeige[]>([]);
+  const [klicks, setKlicks] = useState<Klicks>({});
+  const kacheln = useMemo(
+    () => mitKlicks(vomServer, klicks),
+    [vomServer, klicks],
+  );
   const [zeit, setZeit] = useState<string | null>(null);
   const [geladen, setGeladen] = useState(false);
   const [laedt, setLaedt] = useState(false);
@@ -117,7 +130,11 @@ export function Dashboard() {
         router.replace("/login");
         return;
       }
-      setKacheln((bisher) => neuerStand(bisher, antwort));
+      setVomServer((bisher) => neuerStand(bisher, antwort));
+      if (antwort) {
+        const neu = neuerStand([], antwort);
+        setKlicks((bisher) => offeneKlicks(neu, bisher));
+      }
       // Scheitern alle Kacheln, gab es nichts Neues, und der Kopf soll das nicht behaupten.
       if (antwort?.kacheln.some((kachel) => kachel.status === "ok")) {
         setZeit(antwort.zeit);
@@ -130,6 +147,18 @@ export function Dashboard() {
   const erneutVersuchen = useCallback(() => abrufen(), [abrufen]);
 
   useAktualisierung(erneutVersuchen);
+
+  // Der Klick wirkt sofort. Scheitert das Speichern, gilt wieder der Stand des Servers (ADR 0017).
+  const markiere = useCallback<Markiere>(async (link, gelesen) => {
+    setKlicks((bisher) => ({ ...bisher, [link]: gelesen }));
+    if (await merkeGelesen(link, gelesen)) return;
+    setKlicks((bisher) => {
+      const rest = { ...bisher };
+      // Ein späterer Klick auf dieselbe Meldung bleibt stehen.
+      if (rest[link] === gelesen) delete rest[link];
+      return rest;
+    });
+  }, []);
 
   // Bei jedem Rendern neu: Die Kurzfassungen sind billig, und „Neu“ hängt an der Uhrzeit. Die Uhr erst nach dem ersten
   // Laden lesen: Beim Vorab-Rendern im Build ist `new Date()` verboten, und ohne Kacheln gibt es nichts zusammenzufassen.
@@ -174,7 +203,12 @@ export function Dashboard() {
           />
         )}
         {geladen && kacheln.length > 0 && aktiv === HEUTE && (
-          <Heute uebersicht={stand} jetzt={jetzt} waehle={waehle} />
+          <Heute
+            uebersicht={stand}
+            jetzt={jetzt}
+            waehle={waehle}
+            markiere={markiere}
+          />
         )}
         {gruppiere(kacheln.filter((kachel) => reiterVon(kachel) === aktiv)).map(
           ({ gruppe, kacheln: imBlock }) => {
@@ -192,6 +226,7 @@ export function Dashboard() {
                     daten={kachel.daten}
                     ebene={kachel.gruppe ? 4 : 3}
                     jetzt={jetzt}
+                    markiere={markiere}
                   />
                 )}
               </Kachel>
