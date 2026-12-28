@@ -1002,3 +1002,16 @@ test("scheitert das Speichern, ist die Meldung wieder ungelesen", async () => {
     await screen.findByRole("link", { name: /Introducing Claude/ }),
   ).toBeDefined();
 });
+
+test("Heute: der zweite Klick eines Doppelklicks öffnet nicht die nachgerückte Meldung", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(ZEIT) });
+  vi.mocked(holeDashboard).mockResolvedValue(OK);
+  render(<Page />);
+  const link = await screen.findByRole("link", { name: /Introducing Claude/ });
+
+  // fireEvent liefert false, wenn preventDefault das Öffnen verhindert hat.
+  expect(fireEvent.click(link, { detail: 2 })).toBe(false);
+  expect(merkeGelesen).not.toHaveBeenCalled();
+  expect(fireEvent.click(link, { detail: 1 })).toBe(true);
+  expect(merkeGelesen).toHaveBeenCalledTimes(1);
+});

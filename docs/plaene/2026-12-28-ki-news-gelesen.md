@@ -140,6 +140,8 @@ export type Markiere = (link: string, gelesen: boolean) => void; // in gelesen-s
 
 - [x] **Schritt 1: Doku.** Projektvision (Phase 4 in der Roadmap, Satz „Zum Start auch keine …“), Glossar („Gelesen“), `docs/tools/Supabase.md`
   (Tabelle, Gegenprobe), `docs/Tools für später.md` (Docker-Eintrag: Tabellen gibt es inzwischen).
-- [ ] **Schritt 2:** PR, `/code-review medium` (Datenbankrechte), Agent `plan-pruefer`.
+- [x] **Schritt 2:** PR #141, `/code-review medium` (Datenbankrechte), Agent `plan-pruefer`. Sechs Funde, alle behoben:
+  `offeneKlicks` aus Aufgabe 2 ist ersetzt durch `useGelesen` (`use-gelesen.ts`, eine Speicherung je Meldung) und `behalteGelesen` (Stand
+  bei Ausfall), die Logik aus `app/dashboard.tsx` liegt jetzt dort. In „Heute“ zählt der zweite Klick eines Doppelklicks nicht.
 - [ ] **Schritt 3: Abnahme durch den Entwickler** auf Mac-App und iPhone: Meldung in „Heute“ öffnen → Artikel geht auf, Eintrag
   verschwindet. Auf dem anderen Gerät ist sie nach höchstens einer Minute blasser. Kreis antippen → wieder „Neu“.

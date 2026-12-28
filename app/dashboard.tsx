@@ -3,18 +3,19 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { abmelden } from "@/app/login/actions";
-import { holeDashboard, merkeGelesen } from "@/lib/kacheln/abruf";
+import { holeDashboard } from "@/lib/kacheln/abruf";
 import { FussballAnsicht } from "@/lib/kacheln/fussball/ansicht";
 import { Heute } from "@/lib/kacheln/heute";
 import { gruppiere } from "@/lib/kacheln/gruppen";
 import { FehlerHinweis, Kachel } from "@/lib/kacheln/kachel";
 import { KiNewsAnsicht } from "@/lib/kacheln/ki-news/ansicht";
 import {
+  behalteGelesen,
+  kenntGelesen,
   mitKlicks,
-  offeneKlicks,
-  type Klicks,
   type Markiere,
 } from "@/lib/kacheln/ki-news/gelesen-stand";
+import { useGelesen } from "@/lib/kacheln/ki-news/use-gelesen";
 import { NflAnsicht } from "@/lib/kacheln/nfl/ansicht";
 import { Formel1Ansicht } from "@/lib/kacheln/formel-1/ansicht";
 import { HEUTE, reiterListe, reiterVon } from "@/lib/kacheln/reiter";
@@ -74,7 +75,7 @@ function KachelInhalt({
 
 export function Dashboard() {
   const [vomServer, setVomServer] = useState<KachelAnzeige[]>([]);
-  const [klicks, setKlicks] = useState<Klicks>({});
+  const { klicks, markiere, beginneAbfrage, serverGilt } = useGelesen();
   const kacheln = useMemo(
     () => mitKlicks(vomServer, klicks),
     [vomServer, klicks],
@@ -121,6 +122,7 @@ export function Dashboard() {
       laeuft.current = true;
       setLaedt(true);
       setFrischId(frisch ?? null);
+      const beginn = beginneAbfrage();
       const antwort = await holeDashboard(frisch);
       laeuft.current = false;
       setLaedt(false);
@@ -130,35 +132,22 @@ export function Dashboard() {
         router.replace("/login");
         return;
       }
-      setVomServer((bisher) => neuerStand(bisher, antwort));
-      if (antwort) {
-        const neu = neuerStand([], antwort);
-        setKlicks((bisher) => offeneKlicks(neu, bisher));
-      }
+      setVomServer((bisher) =>
+        behalteGelesen(bisher, neuerStand(bisher, antwort)),
+      );
+      if (antwort && kenntGelesen(antwort)) serverGilt(beginn);
       // Scheitern alle Kacheln, gab es nichts Neues, und der Kopf soll das nicht behaupten.
       if (antwort?.kacheln.some((kachel) => kachel.status === "ok")) {
         setZeit(antwort.zeit);
       }
       setGeladen(true);
     },
-    [router],
+    [router, beginneAbfrage, serverGilt],
   );
   // Ohne Argument: Ein Knopf gäbe sonst sein Klick-Ereignis als frisch weiter.
   const erneutVersuchen = useCallback(() => abrufen(), [abrufen]);
 
   useAktualisierung(erneutVersuchen);
-
-  // Der Klick wirkt sofort. Scheitert das Speichern, gilt wieder der Stand des Servers (ADR 0017).
-  const markiere = useCallback<Markiere>(async (link, gelesen) => {
-    setKlicks((bisher) => ({ ...bisher, [link]: gelesen }));
-    if (await merkeGelesen(link, gelesen)) return;
-    setKlicks((bisher) => {
-      const rest = { ...bisher };
-      // Ein späterer Klick auf dieselbe Meldung bleibt stehen.
-      if (rest[link] === gelesen) delete rest[link];
-      return rest;
-    });
-  }, []);
 
   // Bei jedem Rendern neu: Die Kurzfassungen sind billig, und „Neu“ hängt an der Uhrzeit. Die Uhr erst nach dem ersten
   // Laden lesen: Beim Vorab-Rendern im Build ist `new Date()` verboten, und ohne Kacheln gibt es nichts zusammenzufassen.

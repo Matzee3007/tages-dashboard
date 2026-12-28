@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { mitKlicks, offeneKlicks } from "@/lib/kacheln/ki-news/gelesen-stand";
+import { behalteGelesen, mitKlicks } from "@/lib/kacheln/ki-news/gelesen-stand";
 import type { KachelAnzeige } from "@/lib/kacheln/typen";
 
 const LINK = "https://example.org/1";
@@ -52,7 +52,7 @@ test("ein Klick gilt bei jedem Absender mit diesem Link", () => {
         absender("B", [meldung(LINK)]),
       ),
     ],
-    { [LINK]: true },
+    { [LINK]: { gelesen: true, seit: null } },
   );
 
   expect(meldungen(ergebnis)).toEqual([
@@ -65,27 +65,62 @@ test("ein Klick gilt bei jedem Absender mit diesem Link", () => {
 test("rückgängig entfernt die Markierung des Servers", () => {
   const [ergebnis] = mitKlicks(
     [kiNews(absender("A", [meldung(LINK, true), meldung(ANDERER, true)]))],
-    { [LINK]: false },
+    { [LINK]: { gelesen: false, seit: null } },
   );
 
   expect(meldungen(ergebnis)).toEqual([meldung(LINK), meldung(ANDERER, true)]);
 });
 
-test("Kacheln ohne Daten bleiben gleich", () => {
-  expect(mitKlicks([OHNE_DATEN], { [LINK]: true })).toEqual([OHNE_DATEN]);
+const FORMEL_1: KachelAnzeige = {
+  id: "formel-1",
+  titel: "Formel 1",
+  aussehen,
+  daten: {
+    art: "formel-1",
+    rennen: {
+      saison: 2026,
+      runde: 23,
+      name: "Großer Preis von Abu Dhabi",
+      ort: "Yas Marina",
+      sessions: [],
+    },
+    letzteRunde: 23,
+    winterpause: true,
+    ergebnis: null,
+    fahrer: null,
+    teams: null,
+    wertungNachRunde: null,
+    saisonstart: null,
+  },
+  stand: null,
+  fehler: false,
+};
+
+test("andere Kachel-Arten und Kacheln ohne Daten bleiben gleich", () => {
+  const kacheln = [FORMEL_1, OHNE_DATEN];
+  expect(mitKlicks(kacheln, { [LINK]: { gelesen: true, seit: null } })).toEqual(
+    kacheln,
+  );
 });
 
-test("ein Klick bleibt offen, bis der Server denselben Stand liefert", () => {
-  // LINK: Der Server ist noch auf dem alten Stand, z. B. weil die Abfrage vor dem Klick losging.
-  const kacheln = [
-    OHNE_DATEN,
-    kiNews(absender("A", [meldung(LINK), meldung(ANDERER, true)])),
+test("konnte der Server Gelesenes nicht lesen, bleibt der letzte bekannte Stand", () => {
+  const bisher = [
+    kiNews(absender("A", [meldung(LINK, true), meldung(ANDERER)])),
   ];
+  const neu = kiNews(absender("A", [meldung(LINK), meldung(ANDERER)]));
+  if (neu.daten?.art !== "ki-news") throw new Error("falsche Art");
+  const unbekannt: KachelAnzeige = {
+    ...neu,
+    daten: { ...neu.daten, gelesenUnbekannt: true },
+  };
 
-  expect(offeneKlicks(kacheln, { [LINK]: true, [ANDERER]: true })).toEqual({
-    [LINK]: true,
-  });
-  expect(offeneKlicks(kacheln, { [LINK]: false, [ANDERER]: false })).toEqual({
-    [ANDERER]: false,
-  });
+  expect(meldungen(behalteGelesen(bisher, [unbekannt])[0])).toEqual([
+    meldung(LINK, true),
+    meldung(ANDERER),
+  ]);
+  // Konnte er lesen, gilt sein Stand, auch wenn ein anderes Gerät die Markierung entfernt hat.
+  expect(meldungen(behalteGelesen(bisher, [neu])[0])).toEqual([
+    meldung(LINK),
+    meldung(ANDERER),
+  ]);
 });

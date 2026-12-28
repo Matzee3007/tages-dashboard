@@ -363,7 +363,11 @@ export function Heute({
                     href={meldung.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => markiere(meldung.link, true)}
+                    onClick={(ereignis) => {
+                      // Der erste Klick entfernt den Eintrag, der zweite eines Doppelklicks träfe die nachgerückte Meldung.
+                      if (ereignis.detail > 1) ereignis.preventDefault();
+                      else markiere(meldung.link, true);
+                    }}
                     style={farbVariablen(aussehen)}
                     className={`block px-[18px] py-[13px] hover:bg-white/[.03] ${index > 0 ? "border-t border-rand" : ""}`}
                   >

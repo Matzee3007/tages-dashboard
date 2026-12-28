@@ -4,7 +4,12 @@ import type { AbsenderStand } from "@/lib/kacheln/ki-news/laden";
 import type { NflDaten } from "@/lib/kacheln/nfl/typen";
 import type { Formel1Daten } from "@/lib/kacheln/formel-1/typen";
 
-export type KiNewsDaten = { art: "ki-news"; absender: AbsenderStand[] };
+// gelesenUnbekannt: Supabase war nicht lesbar, ohne gelesen heißt dann nicht ungelesen (ADR 0017).
+export type KiNewsDaten = {
+  art: "ki-news";
+  absender: AbsenderStand[];
+  gelesenUnbekannt?: true;
+};
 
 export type KachelDaten = KiNewsDaten | FussballDaten | NflDaten | Formel1Daten;
 

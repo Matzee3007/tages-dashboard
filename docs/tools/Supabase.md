@@ -18,7 +18,7 @@ Supabase-Dashboard im Browser.
 ## Wofür nutzen wir es?
 
 Für den Login des einzigen Kontos und die Tabellen `zusammenfassungen`
-([[projects/tages-dashboard/docs/adr/0010-zusammenfassungen-vom-mac|ADR 0010]]), `spielberichte` und `gelesen` (unten), ab Phase 4 auch für die Schritte. Warum die Anmeldung nur auf dem
+([[projects/tages-dashboard/docs/adr/0010-zusammenfassungen-vom-mac|ADR 0010]]), `spielberichte` und `gelesen` (unten), später auch für die Schritte. Warum die Anmeldung nur auf dem
 Server läuft: [[projects/tages-dashboard/docs/adr/0002-login-nur-auf-dem-server|ADR 0002]].
 
 ## Begriffe

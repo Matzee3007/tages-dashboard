@@ -155,4 +155,7 @@ test("scheitert eine Tabelle, wirkt die andere trotzdem", async () => {
   expect(ohneTexte.daten.absender[0].meldungen[0]).toMatchObject({
     gelesen: true,
   });
+  // Der Browser muss „nicht lesbar“ von „nichts gelesen“ unterscheiden (Review von PR #141).
+  expect(ohneGelesen.daten.gelesenUnbekannt).toBe(true);
+  expect(ohneTexte.daten).not.toHaveProperty("gelesenUnbekannt");
 });

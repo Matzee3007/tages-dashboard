@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { ABSENDER, type KiNewsEinstellung } from "@/lib/einstellungen";
 import { leseGelesen } from "@/lib/kacheln/ki-news/gelesen-speicher";
 import { ladeKiNews, type AbsenderStand } from "@/lib/kacheln/ki-news/laden";
-import type { KachelDaten } from "@/lib/kacheln/typen";
+import type { KachelDaten, KiNewsDaten } from "@/lib/kacheln/typen";
 import { erstelleLeseClient } from "@/lib/supabase/server";
 import { mitZeitlimit } from "@/lib/zeitlimit";
 import { leseZusammenfassungen } from "@/lib/zusammenfassen/speicher";
@@ -11,11 +11,10 @@ import { leseZusammenfassungen } from "@/lib/zusammenfassen/speicher";
 const LESE_ZEITLIMIT_MS = 2000;
 
 // Scheitert eine Tabelle, zeigt die Kachel die Meldungen ohne deren Angaben.
-async function liesOderErsatz<T>(
+async function liesOderNull<T>(
   lies: (client: SupabaseClient) => Promise<T>,
-  ersatz: T,
   name: string,
-): Promise<T> {
+): Promise<T | null> {
   try {
     return await mitZeitlimit(
       erstelleLeseClient().then(lies),
@@ -23,38 +22,38 @@ async function liesOderErsatz<T>(
     );
   } catch (fehler) {
     console.error(`${name} ließen sich nicht lesen:`, fehler);
-    return ersatz;
+    return null;
   }
 }
 
 // Die Zusammenfassungen erzeugt der Mac (ADR 0010), Gelesenes merkt sich das Dashboard (ADR 0017).
-async function mitSupabase(staende: AbsenderStand[]): Promise<AbsenderStand[]> {
+async function mitSupabase(staende: AbsenderStand[]): Promise<KiNewsDaten> {
   const links = staende.flatMap((stand) =>
     stand.meldungen.map((meldung) => meldung.link),
   );
   const [texte, gelesen] = await Promise.all([
-    liesOderErsatz(
+    liesOderNull(
       (client) => leseZusammenfassungen(client, links),
-      new Map<string, string>(),
       "Zusammenfassungen",
     ),
-    liesOderErsatz(
-      (client) => leseGelesen(client, links),
-      new Set<string>(),
-      "Gelesene Meldungen",
-    ),
+    liesOderNull((client) => leseGelesen(client, links), "Gelesene Meldungen"),
   ]);
-  return staende.map((stand) => ({
+  const absender = staende.map((stand) => ({
     ...stand,
     meldungen: stand.meldungen.map((meldung) => {
-      const zusammenfassung = texte.get(meldung.link);
+      const zusammenfassung = texte?.get(meldung.link);
       return {
         ...meldung,
         ...(zusammenfassung && { zusammenfassung }),
-        ...(gelesen.has(meldung.link) && { gelesen: true as const }),
+        ...(gelesen?.has(meldung.link) && { gelesen: true as const }),
       };
     }),
   }));
+  return {
+    art: "ki-news",
+    absender,
+    ...(!gelesen && { gelesenUnbekannt: true as const }),
+  };
 }
 
 // Eigene Datei, damit Tests ladeKiNews durch eine Attrappe ersetzen können.
@@ -63,7 +62,5 @@ export async function ladeKiNewsKachel(
   jetzt: Date,
 ): Promise<{ daten: KachelDaten }> {
   const staende = await ladeKiNews(ABSENDER, jetzt, einstellung.id);
-  return {
-    daten: { art: "ki-news", absender: await mitSupabase(staende) },
-  };
+  return { daten: await mitSupabase(staende) };
 }

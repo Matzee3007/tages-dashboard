@@ -30,5 +30,7 @@ und iPad.
 ## Konsequenzen
 
 - Zum ersten Mal schreibt das Dashboard selbst in eine Tabelle, bisher schrieb nur der Mac (ADR 0010, ADR 0013).
-- Ohne Supabase zeigt die Kachel alle Meldungen, aber beim Neuladen nichts als gelesen.
+- Ohne Supabase zeigt die Kachel alle Meldungen. Eine offene Seite behält den letzten bekannten Stand, nach dem Neuladen ist bis zur
+  nächsten geglückten Abfrage nichts als gelesen markiert.
+- Je Meldung läuft immer nur eine Speicherung. Danach gilt die nächste Abfrage, damit Änderungen anderer Geräte ankommen.
 - Alte Zeilen werden nicht aufgeräumt, sie sind klein.
