@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock: KI-News als gelesen markieren</title>
+<style>
+  :root {
+    --grund: #0c0e12; --karte: rgba(255,255,255,.055); --flaeche: rgba(255,255,255,.09); --rand: rgba(255,255,255,.07);
+    --grenze: rgba(255,255,255,.22); --knopf: rgba(255,255,255,.12); --text: #f1f2f4; --gedaempft: #959aa4;
+    --lesetext: #c9ced6; --akzent: #ff8a3d; --info: #86abf5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 16px 64px; color: var(--text); line-height: 1.4; font-weight: 380;
+    font-family: Commissioner, -apple-system, system-ui, sans-serif;
+    background: radial-gradient(90% 55% at 20% -10%, rgba(80,110,200,.32), transparent 65%),
+      radial-gradient(60% 40% at 95% 0%, rgba(255,138,61,.12), transparent 70%), var(--grund);
+    background-attachment: fixed;
+  }
+  .seite { max-width: 1320px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -.02em; }
+  .hinweis { margin: 0 0 40px; max-width: 72ch; color: var(--gedaempft); }
+  .variante { margin-bottom: 56px; }
+  .variante > h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.015em; }
+  .ansichten { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; margin-top: 18px; }
+  .ansicht.mac { flex: 1 1 640px; min-width: 0; }
+  .ansicht.iphone { flex: 0 1 362px; min-width: 0; }
+  .ansicht > p { margin: 0 0 10px; font-size: 13px; color: var(--gedaempft); }
+  .zahl { color: var(--akzent); font-weight: 650; }
+  .karten { display: grid; gap: 22px; align-items: start; }
+  .mac .karten { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .mac .gross { grid-column: 1 / -1; }
+  .karte { min-width: 0; padding: 14px 18px 6px; border: 1px solid var(--rand); border-radius: 20px; background: var(--karte); }
+  .absender { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--gedaempft); }
+  .absender i { width: 8px; height: 8px; border-radius: 2px; background: var(--marke); }
+  .meldung + .meldung { border-top: 1px solid var(--rand); }
+  .zeile { display: flex; align-items: flex-start; gap: 6px; }
+  .link { flex: 1; min-width: 0; display: block; padding: 10px 0 6px; color: inherit; text-decoration: none; }
+  .link:hover .titel { text-decoration: underline; text-underline-offset: 3px; }
+  .titel { display: block; padding-bottom: 4px; font-size: 15px; font-weight: 600; line-height: 1.32; }
+  .erste .titel { font-size: 20px; font-weight: 720; line-height: 1.24; letter-spacing: -.012em; }
+  .gross .erste .titel { max-width: 26ch; font-size: 26px; font-weight: 760; line-height: 1.14; letter-spacing: -.022em; }
+  .meta { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--gedaempft); }
+  .neu { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; color: var(--akzent); }
+  .neu i { width: 7px; height: 7px; border-radius: 50%; background: var(--akzent); }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  button:focus-visible, .link:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; border-radius: 8px; }
+  .aktionen { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .auf, .text { min-height: 44px; padding: 0; font-size: 13px; font-weight: 600; }
+  .auf { color: var(--info); }
+  .text { margin-left: auto; color: var(--gedaempft); }
+  .text:hover { color: var(--text); }
+  .kasten { margin: 2px 0 10px; padding: 12px 14px; border-radius: 12px; background: var(--flaeche); color: var(--lesetext);
+    font-size: 14.5px; line-height: 1.55; }
+  .haken { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -11px 0 0; }
+  .haken span { display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--grenze); border-radius: 50%; }
+  .haken svg { width: 12px; height: 12px; opacity: 0; }
+  .haken:hover span { border-color: var(--text); }
+  .haken:hover svg { opacity: .6; }
+  .gelesen .haken span { border-color: transparent; background: var(--knopf); color: var(--gedaempft); }
+  .gelesen .haken svg { opacity: 1; }
+  .gelesen .titel { color: var(--gedaempft); font-weight: 480; }
+</style>
+</head>
+<body>
+<div class="seite">
+  <h1>KI-News: als gelesen markieren</h1>
+  <p class="hinweis">Entwurf mit Beispieldaten. Klick auf einen Titel, auf „Zusammenfassung“ oder auf den Knopf: Die Meldung wird
+    blasser und verliert „Neu“, die Zahl am Reiter sinkt. Ein zweiter Klick auf den Knopf macht es rückgängig.</p>
+  <div id="varianten"></div>
+</div>
+<script>
+const ABSENDER = [
+  { name: "Beispiel-Labor", marke: "#D97757", meldungen: [
+    { id: 1, titel: "Neues Modell liest lange Dokumente in einem Zug", alter: "vor 2 Std.", neu: true, kurz: true },
+    { id: 2, titel: "Wie wir Agents im Alltag testen", alter: "vor 9 Std.", neu: true, kurz: true },
+    { id: 3, titel: "Einblick in die Forschung zur Interpretierbarkeit", alter: "vor 3 Tagen" } ] },
+  { name: "Beispiel-Magazin", marke: "#7FA8AE", meldungen: [
+    { id: 4, titel: "Was kleine Sprachmodelle auf dem Laptop leisten", alter: "vor 5 Std.", neu: true, kurz: true },
+    { id: 5, titel: "Neue Regeln für KI in Schulen", alter: "gestern" } ] },
+  { name: "Beispiel-Kanal", marke: "#8F9AAD", meldungen: [
+    { id: 6, titel: "Video: Ein Sprachmodell von Grund auf", alter: "vor 20 Std.", neu: true },
+    { id: 7, titel: "Notizen zum Programmieren mit Agents", alter: "vor 4 Tagen" } ] },
+];
+const VARIANTEN = [
+  { art: "A", name: "A: Kreis zum Abhaken", text: "Rechts neben jedem Titel ein Kreis wie in Apple Erinnerungen, gelesen mit Häkchen." },
+  { art: "B", name: "B: Textknopf", text: "Unter der Meldung rechts „Als gelesen markieren“, danach „Als ungelesen markieren“." },
+];
+const gelesen = { A: new Set([2]), B: new Set([2]) };
+const offen = new Set();
+const HAKEN = '<span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.8 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+function meldung(m, art, ansicht, erste) {
+  const g = gelesen[art].has(m.id), k = `${art}-${ansicht}-${m.id}`, auf = offen.has(k);
+  const daten = `data-art="${art}" data-id="${m.id}" data-k="${k}"`;
+  const label = g ? "Als ungelesen markieren" : "Als gelesen markieren";
+  const kurz = m.kurz ? `<button class="auf" data-tun="auf" ${daten} aria-expanded="${auf}">Zusammenfassung ${auf ? "▴" : "▾"}</button>` : "";
+  const text = art === "B" ? `<button class="text" data-tun="um" ${daten}>${label}</button>` : "";
+  return `<div class="meldung ${erste ? "erste" : ""} ${g ? "gelesen" : ""}">
+    <div class="zeile"><a class="link" href="#" data-tun="lesen" ${daten}><span class="titel">${m.titel}</span>
+      <span class="meta">${m.neu && !g ? '<span class="neu"><i></i>Neu</span>' : ""}${m.alter}</span></a>
+      ${art === "A" ? `<button class="haken" data-tun="um" ${daten} aria-pressed="${g}" aria-label="Gelesen: ${m.titel}" title="${label}">${HAKEN}</button>` : ""}</div>
+    ${kurz || text ? `<div class="aktionen">${kurz}${text}</div>` : ""}
+    ${auf ? '<div class="kasten">Hier steht die KI-Zusammenfassung in zwei bis drei Sätzen.</div>' : ""}</div>`;
+}
+function ansicht(art, name, titel) {
+  const zahl = ABSENDER.flatMap((a) => a.meldungen).filter((m) => m.neu && !gelesen[art].has(m.id)).length;
+  return `<div class="ansicht ${name}"><p>${titel} · Reiter KI-News <span class="zahl">${zahl || ""}</span></p><div class="karten">${
+    ABSENDER.map((a, i) => `<section class="karte ${i === 0 ? "gross" : ""}"><h3 class="absender"><i style="--marke:${a.marke}"></i>${a.name}</h3>${
+      a.meldungen.map((m, j) => meldung(m, art, name, j === 0)).join("")}</section>`).join("")}</div></div>`;
+}
+function zeichne() {
+  document.getElementById("varianten").innerHTML = VARIANTEN.map((v) => `<section class="variante"><h2>${v.name}</h2>
+    <span style="color:var(--gedaempft)">${v.text}</span>
+    <div class="ansichten">${ansicht(v.art, "mac", "Mac")}${ansicht(v.art, "iphone", "iPhone")}</div></section>`).join("");
+}
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-tun]");
+  if (!el) return;
+  e.preventDefault();
+  const { tun, art, id, k } = el.dataset, menge = gelesen[art], nr = Number(id);
+  if (tun === "um" && menge.has(nr)) menge.delete(nr); else if (tun !== "auf" || !offen.has(k)) menge.add(nr);
+  if (tun === "auf") offen.has(k) ? offen.delete(k) : offen.add(k);
+  zeichne();
+  document.querySelector(`[data-tun="${tun}"][data-k="${k}"]`)?.focus();
+});
+zeichne();
+</script>
+</body>
+</html>
