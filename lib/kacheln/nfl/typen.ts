@@ -19,6 +19,8 @@ export type NflZeile = {
 export type NflDaten = {
   art: "nfl";
   titel: string;
+  // Eine Runde der Playoffs statt einer Woche der Regular Season.
+  playoffs?: true;
   tage: string[];
   partien: Partie[];
   spielfrei: TeamStand[];

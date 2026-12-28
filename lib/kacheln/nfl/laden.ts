@@ -158,6 +158,7 @@ export async function ladeNfl(
   return {
     art: "nfl",
     titel: woche.titel,
+    ...(woche.art === 3 && { playoffs: true as const }),
     tage: tageVon(stand),
     partien: sortierePartien(partien, einstellung.meinTeam),
     spielfrei: stand.spielfrei,

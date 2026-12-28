@@ -76,8 +76,15 @@ export function kurzzeile(kachel: KachelAnzeige): Kurzzeile | null {
   }
   switch (daten.art) {
     case "fussball":
-    case "nfl":
       return partienZeile(daten.partien, daten.meinTeam);
+    case "nfl":
+      return (
+        partienZeile(daten.partien, daten.meinTeam) ??
+        // Playoffs, noch ohne feste Teams: Runde und Tage, damit die Zeile nicht fehlt (ADR 0015).
+        (daten.offen > 0
+          ? { text: `${daten.titel} · ${tageText(daten.tage)}`, live: false }
+          : null)
+      );
     case "formel-1":
       return formel1Zeile(daten);
     default:

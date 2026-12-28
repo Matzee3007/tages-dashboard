@@ -253,3 +253,17 @@ test("Steht nur der Tag fest, zeigt die Partie „offen“ statt der Uhrzeit", (
   const tag = screen.getByRole("group", { name: "Sonntag, 10. Januar" });
   expect(within(tag).getByTestId("feld").textContent).toBe("offen");
 });
+
+test("Der Knopf zum Aufklappen heißt in den Playoffs „Ganze Runde“", () => {
+  const { rerender } = render(
+    <NflAnsicht daten={daten(["26"])} jetzt={DIENSTAG} />,
+  );
+  expect(screen.getByRole("button", { name: /^Ganze Woche/ })).toBeDefined();
+  rerender(
+    <NflAnsicht
+      daten={{ ...daten(["26"]), playoffs: true }}
+      jetzt={DIENSTAG}
+    />,
+  );
+  expect(screen.getByRole("button", { name: /^Ganze Runde/ })).toBeDefined();
+});

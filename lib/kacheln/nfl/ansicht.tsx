@@ -167,7 +167,7 @@ export function NflAnsicht({
           partien={daten.partien}
           meinTeam={daten.meinTeam}
           jetzt={jetzt}
-          ganzText="Ganze Woche"
+          ganzText={daten.playoffs ? "Ganze Runde" : "Ganze Woche"}
         />
         <OffenePartien anzahl={daten.offen} />
         {!meinSpielfrei && spielfrei}

@@ -185,6 +185,7 @@ test("am Mittwoch nennt der Kalender schon Woche 12, es gilt aber noch Woche 11"
 test("ab Donnerstag gilt Woche 12", async () => {
   const daten = await ladeNfl(EINSTELLUNG, new Date("2026-11-25T23:30:00Z"));
   expect(daten.titel).toBe("Woche 12");
+  expect(daten.playoffs).toBeUndefined();
   expect(daten.partien.map((partie) => partie.id)).toEqual(["w12-1"]);
 });
 
@@ -232,6 +233,7 @@ test("in den Playoffs lädt die Kachel die Runde, offene Partien zählen nur mit
   });
   const daten = await ladeNfl(EINSTELLUNG, new Date("2027-01-14T12:00:00Z"));
   expect(daten.titel).toBe("Wild Card");
+  expect(daten.playoffs).toBe(true);
   expect(daten.partien).toEqual([]);
   expect(daten.offen).toBe(6);
   expect(daten.tage).toEqual(["2027-01-16", "2027-01-17", "2027-01-18"]);

@@ -139,5 +139,9 @@ export function waehleWoche(wochen: Woche[], tageJeWoche: (woche: Woche) => stri
 - [x] **Schritt 1:** `docs/tools/ESPN.md` (Playoffs, `timeValid`, Platzhalter-Teams, Pro Bowl), Glossar (Runde), Projektvision (Parkplatz auflösen,
       Entscheidungen vom 2026-12-28).
 - [x] **Schritt 2:** gegen ESPN laden: `ladeNfl` für den 7. und den 14. Januar 2027, Ausgabe im PR nennen.
-- [ ] **Schritt 3:** `plan-pruefer`, PR, `/code-review low`, Funde mit dem Entwickler, Merge.
+- [x] **Schritt 3:** `plan-pruefer`, PR, `/code-review low`, Funde mit dem Entwickler, Merge.
 - [ ] **Schritt 4: Abnahme durch den Entwickler** live ab dem 13. Januar (Wild Card), Ergebnis hier eintragen, dann `status: abgeschlossen`.
+
+Ergebnis 2026-12-28: `/code-review low` ohne Funde, `plan-pruefer` erfüllt. Sein Hinweis ist behoben: Hat eine Runde nur offene Partien, nennt
+die Kurzzeile im Reiter Sport Runde und Tage („Wild Card · Sa 16. – Mo 18. Januar“), vorher fehlte sie. Der Knopf heißt in den Playoffs
+„Ganze Runde“.
