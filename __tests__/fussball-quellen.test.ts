@@ -165,18 +165,20 @@ test("der Schlüssel steht nie in der Antwort an den Browser", async () => {
   expect(JSON.stringify(antwort)).not.toContain(SCHLUESSEL);
 });
 
-test("Reihenfolge Bundesliga, Premier League, Champions League, NFL, Formel 1, KI-News mit Mein Team", () => {
+test("Reihenfolge Bundesliga, DFB-Pokal, Premier League, FA Cup, Champions League, NFL, Formel 1, KI-News mit Mein Team", () => {
   expect(KACHELN.map((kachel) => kachel.id)).toEqual([
     "bundesliga",
+    "dfb-pokal",
     "premier-league",
+    "fa-cup",
     "champions-league",
     "nfl",
     "formel-1",
     "ki-news",
   ]);
-  const premierLeague = KACHELN[1] as FussballEinstellung;
+  const premierLeague = KACHELN[2] as FussballEinstellung;
   expect(premierLeague.meinTeam).toEqual(["359"]);
-  const championsLeague = KACHELN[2] as FussballEinstellung;
+  const championsLeague = KACHELN[4] as FussballEinstellung;
   expect(championsLeague.meinTeam).toEqual(["132", "359"]);
   expect(championsLeague.kalender).toEqual({ art: "spielplan" });
   expect(premierLeague.teams).toHaveLength(20);

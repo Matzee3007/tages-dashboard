@@ -3,6 +3,7 @@ import type { FussballDaten } from "@/lib/kacheln/fussball/typen";
 import type { AbsenderStand } from "@/lib/kacheln/ki-news/laden";
 import type { NflDaten } from "@/lib/kacheln/nfl/typen";
 import type { Formel1Daten } from "@/lib/kacheln/formel-1/typen";
+import type { PokalDaten } from "@/lib/kacheln/pokal/typen";
 
 // gelesenUnbekannt: Supabase war nicht lesbar, ohne gelesen heißt dann nicht ungelesen (ADR 0017).
 export type KiNewsDaten = {
@@ -11,7 +12,8 @@ export type KiNewsDaten = {
   gelesenUnbekannt?: true;
 };
 
-export type KachelDaten = KiNewsDaten | FussballDaten | NflDaten | Formel1Daten;
+export type KachelDaten =
+  KiNewsDaten | FussballDaten | NflDaten | PokalDaten | Formel1Daten;
 
 // Was jede Kachel immer trägt, auch im Fehlerfall.
 export type KachelKopf = {

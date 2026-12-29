@@ -79,7 +79,11 @@ export type PokalEinstellung = KachelBasis & {
 };
 
 export type KachelEinstellung =
-  KiNewsEinstellung | FussballEinstellung | NflEinstellung | Formel1Einstellung;
+  | KiNewsEinstellung
+  | FussballEinstellung
+  | NflEinstellung
+  | PokalEinstellung
+  | Formel1Einstellung;
 
 // Teams der Bundesliga mit deutschem Kurznamen nach der id von ESPN, Saison 2026/27 (Projektvision, Phase 3).
 export const TEAMS_BUNDESLIGA: Team[] = [
@@ -231,6 +235,26 @@ export const KACHELN: KachelEinstellung[] = [
       { von: 17, bis: 18, ...ABSTIEG },
     ],
   },
+  // Beide Pokale stehen hinter der Liga ihres Landes.
+  {
+    id: "dfb-pokal",
+    art: "pokal",
+    titel: "DFB-Pokal",
+    aussehen: { farbe: "#4F7F1B", kuerzel: "DFB" },
+    gruppe: "Sport",
+    espn: "ger.dfb_pokal",
+    meinTeam: ["132"],
+    teams: TEAMS_DFB_POKAL,
+    runden: [
+      { slug: "first-round", name: "1. Runde", partien: 32 },
+      { slug: "second-round", name: "2. Runde", partien: 16 },
+      { slug: "round-of-16", name: "Achtelfinale", partien: 8 },
+      { slug: "quarterfinals", name: "Viertelfinale", partien: 4 },
+      { slug: "semifinals", name: "Halbfinale", partien: 2 },
+      { slug: "final", name: "Finale", partien: 1 },
+    ],
+    stricheAb: "first-round",
+  },
   // 359 ist Arsenal bei ESPN.
   {
     id: "premier-league",
@@ -250,6 +274,27 @@ export const KACHELN: KachelEinstellung[] = [
       { von: 6, bis: 6, ...CONFERENCE_LEAGUE },
       { von: 18, bis: 20, ...ABSTIEG },
     ],
+  },
+  {
+    id: "fa-cup",
+    art: "pokal",
+    titel: "FA Cup",
+    aussehen: { farbe: "#C2397B", kuerzel: "FA" },
+    gruppe: "Sport",
+    espn: "eng.fa",
+    meinTeam: ["359"],
+    teams: TEAMS_FA_CUP,
+    runden: [
+      { slug: "first-round", name: "1. Runde", partien: 40 },
+      { slug: "second-round", name: "2. Runde", partien: 20 },
+      { slug: "third-round", name: "3. Runde", partien: 32 },
+      { slug: "fourth-round", name: "4. Runde", partien: 16 },
+      { slug: "fifth-round", name: "5. Runde", partien: 8 },
+      { slug: "quarterfinals", name: "Viertelfinale", partien: 4 },
+      { slug: "semifinals", name: "Halbfinale", partien: 2 },
+      { slug: "final", name: "Finale", partien: 1 },
+    ],
+    stricheAb: "third-round",
   },
   // Ligaphase: Tage aus dem Spielplan, weil ESPN dort keine Tage im Kalender hat (ADR 0011). 132 Bayern, 359 Arsenal.
   {

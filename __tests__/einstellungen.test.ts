@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { expect, test } from "vitest";
+import { DFB, FA } from "@/__tests__/pokal-beispiel";
 import {
   KACHELN,
   TEAMS_CHAMPIONS_LEAGUE,
@@ -58,6 +59,19 @@ test("die NFL steht nach der Champions League im Reiter Sport, Mein Team sind di
   });
 });
 
+test("jeder Pokal steht hinter der Liga seines Landes", () => {
+  const ids = KACHELN.map((kachel) => kachel.id);
+  expect(ids.slice(0, 5)).toEqual([
+    "bundesliga",
+    "dfb-pokal",
+    "premier-league",
+    "fa-cup",
+    "champions-league",
+  ]);
+  expect(KACHELN[1]).toEqual(DFB);
+  expect(KACHELN[3]).toEqual(FA);
+});
+
 test("die Formel 1 steht nach der NFL im Reiter Sport, ohne Mein Team", () => {
   const ids = KACHELN.map((kachel) => kachel.id);
   expect(ids.indexOf("formel-1")).toBe(ids.indexOf("nfl") + 1);
@@ -77,6 +91,7 @@ test("die Formel 1 steht nach der NFL im Reiter Sport, ohne Mein Team", () => {
 const LIVE_ARTEN: readonly KachelEinstellung["art"][] = [
   "fussball",
   "nfl",
+  "pokal",
   "formel-1",
 ];
 

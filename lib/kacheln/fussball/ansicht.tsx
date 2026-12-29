@@ -244,7 +244,9 @@ export function PartieZeile({
 }
 
 // Aufeinanderfolgende Partien desselben deutschen Tages unter einer Tageszeile, Schlüssel wie beim Sortieren.
-function nachTagen(partien: Partie[]): { tag: string; partien: Partie[] }[] {
+export function nachTagen(
+  partien: Partie[],
+): { tag: string; partien: Partie[] }[] {
   const tage: { tag: string; partien: Partie[] }[] = [];
   for (const partie of partien) {
     const tag = spieltagTag(partie);
