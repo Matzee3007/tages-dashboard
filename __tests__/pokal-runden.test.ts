@@ -20,6 +20,8 @@ const am = (iso: string) => new Date(iso);
 
 test("eine Saison beginnt am 1. Juli", () => {
   expect(saisonVon(am("2026-12-29T12:00:00Z"))).toBe(2026);
+  // In Deutschland ist schon Neujahr, die Saison bleibt dieselbe.
+  expect(saisonVon(am("2026-12-31T23:30:00Z"))).toBe(2026);
   expect(saisonVon(am("2027-06-30T12:00:00Z"))).toBe(2026);
   expect(saisonVon(am("2027-07-01T12:00:00Z"))).toBe(2027);
 });

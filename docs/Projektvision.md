@@ -12,8 +12,8 @@ tags: [projektvision, roadmap, tages-dashboard]
 Ein persönliches Live-Dashboard als Web-App (PWA), das **nur ich** nutze, auf Mac, iPhone und iPad. Es zeigt
 auf einen Blick, was heute wichtig ist, in Kacheln, die sich später erweitern lassen:
 
-- **Sport live:** Bundesliga (FC Bayern), Premier League (Arsenal), Champions League, NFL (Seattle Seahawks),
-  Formel 1
+- **Sport live:** Bundesliga (FC Bayern), Premier League (Arsenal), DFB-Pokal, FA Cup, Champions League,
+  NFL (Seattle Seahawks), Formel 1
 - **Schritte:** von der Fitbit oder Pixel Watch, der Server holt sie über die Google Health API ([[projects/tages-dashboard/docs/adr/0016-schritte-ueber-google-health-api|ADR 0016]])
 - **KI-News:** von Anthropic, Claude Updates, OpenAI, Google DeepMind, Andrej Karpathy, Matt Pocock und Fachseiten, über
   RSS-Feeds und selbst ausgelesene Seiten
@@ -391,6 +391,15 @@ Nachtrag 2026-11-30, Aussehen H3 ([[projects/tages-dashboard/docs/adr/0015-ausse
 [[projects/tages-dashboard/docs/plaene/2026-11-30-aussehen-h3|Plan]]): Die UI wirkte „zu voll“. Seither dunkler Grund mit Lichtschein und
 durchscheinenden Flächen, der Reiter Sport als Liste der Wettbewerbe mit einem im Detail, „Heute“ mit großen Live-Kacheln, „Später und
 demnächst“, „Zuletzt“ und Mein Team. Vorbilder: Apple Sports und die Wetter-App.
+
+Entscheidungen zu Phase 5 (Pokale) vom 2026-12-29, Mock `assets/mocks/2026-12-29-pokale.html` (Variante A), Plan
+[[projects/tages-dashboard/docs/plaene/2026-12-29-pokale|Pokale]], [[projects/tages-dashboard/docs/adr/0018-pokale-als-eigene-kachel-art|ADR 0018]]:
+
+- **Alle Partien der Runde**, auch die 32 im FA Cup. Über 8 Partien klappt jeder Tag einzeln auf, sonst steht die Runde ganz offen.
+- **Turnierbaum statt Tabelle**, mit Teamnamen ab dem Achtelfinale, davor ein Strich je Partie.
+- **In „Heute“:** „Jetzt live“ zeigt aus einem Pokal nur Mein Team, „Zuletzt“ nennt „n. V.“ und „4:3 i. E.“ statt „Ende“.
+- **Keine KI-Spielberichte** für Pokalspiele.
+- **K.-o.-Phase der Champions League** als letzter Schritt der Phase, mit eigenem Plan.
 
 ## Stolpersteine
 

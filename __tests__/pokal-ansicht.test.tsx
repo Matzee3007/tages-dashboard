@@ -9,9 +9,12 @@ import { afterEach, expect, test } from "vitest";
 import dfb from "@/__tests__/fixtures/pokal-dfb.json";
 import fa from "@/__tests__/fixtures/pokal-fa.json";
 import { DFB, FA } from "@/__tests__/pokal-beispiel";
+import { Heute } from "@/lib/kacheln/heute";
 import { PokalAnsicht } from "@/lib/kacheln/pokal/ansicht";
 import { leseRunden, tageVon, waehleRunde } from "@/lib/kacheln/pokal/runden";
 import type { PokalDaten } from "@/lib/kacheln/pokal/typen";
+import type { KachelAnzeige } from "@/lib/kacheln/typen";
+import { uebersicht } from "@/lib/kacheln/uebersicht";
 
 afterEach(cleanup);
 
@@ -91,4 +94,64 @@ test("vor der ersten Auslosung steht ein Satz statt einer leeren Fläche", () =>
     />,
   );
   expect(screen.getByText("Noch nicht ausgelost")).toBeDefined();
+});
+
+test("ohne Mein Team in der Runde ist der nächste Tag mit Partien offen", () => {
+  const ohneArsenal = FA_DATEN.partien.filter((p) => p.gast.id !== "359");
+  render(
+    <PokalAnsicht
+      daten={{ ...FA_DATEN, partien: ohneArsenal }}
+      jetzt={new Date("2027-01-10T09:00:00Z")}
+    />,
+  );
+  expect(
+    screen
+      .getAllByRole("button", { name: /Januar/ })
+      .map((knopf) => knopf.getAttribute("aria-expanded")),
+  ).toEqual(["false", "false", "true", "false"]);
+});
+
+function zeigeHeute(daten: PokalDaten, jetzt: Date) {
+  const kachel: KachelAnzeige = {
+    id: "fa-cup",
+    titel: "FA Cup",
+    aussehen: { farbe: "#000" },
+    gruppe: "Sport",
+    daten,
+    stand: null,
+    fehler: false,
+  };
+  render(
+    <Heute
+      uebersicht={uebersicht([kachel], jetzt)}
+      jetzt={jetzt}
+      waehle={() => {}}
+      markiere={() => {}}
+    />,
+  );
+}
+
+test("ist Mein Team ausgeschieden, steht in „Heute“ keine leere Zeile", () => {
+  const partien = FA_DATEN.partien.filter((p) => p.gast.id !== "359");
+  zeigeHeute({ ...FA_DATEN, partien }, JETZT);
+  expect(screen.queryAllByRole("button")).toHaveLength(0);
+  expect(screen.queryAllByRole("region")).toHaveLength(0);
+});
+
+test("„Zuletzt“ in „Heute“ nennt das Elfmeterschießen statt nur Ende", () => {
+  const partien = FA_DATEN.partien.map((partie) =>
+    partie.gast.id === "359"
+      ? {
+          ...partie,
+          status: "vorbei" as const,
+          heim: { ...partie.heim, tore: 1 },
+          gast: { ...partie.gast, tore: 1 },
+          zusatz: "3:4 i. E.",
+        }
+      : partie,
+  );
+  zeigeHeute({ ...FA_DATEN, partien }, new Date("2027-01-09T09:00:00Z"));
+  const zuletzt = screen.getByRole("region", { name: "Zuletzt" });
+  expect(zuletzt.textContent).toContain("Bradford 1:1 Arsenal");
+  expect(zuletzt.textContent).toContain("3:4 i. E.");
 });

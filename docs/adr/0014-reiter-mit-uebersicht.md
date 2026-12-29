@@ -57,3 +57,8 @@ die Kurzfassung je Kachel-Art gelten weiter.
 „Jetzt live“ zeigt neben laufenden Partien auch laufende Sessions der Formel 1 („Rennen läuft · Großer Preis von Katar“), ohne
 Zwischenstand. Der Knopf darunter heißt deshalb „Alles im Reiter …“ statt „Alle Partien im Reiter …“
 ([[projects/tages-dashboard/docs/plaene/2026-11-27-formel-1|Plan Formel 1]], Aufgabe 5).
+
+## Nachtrag 2026-12-29: Pokale in „Jetzt live“
+
+Aus DFB-Pokal und FA Cup zeigt „Jetzt live“ nur die Partie von Mein Team, weil im FA Cup viele Partien gleichzeitig laufen
+([[projects/tages-dashboard/docs/adr/0018-pokale-als-eigene-kachel-art|ADR 0018]]).
