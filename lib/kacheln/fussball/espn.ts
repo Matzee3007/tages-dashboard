@@ -74,10 +74,15 @@ type EspnPartie = {
   competitions?: { competitors?: EspnTeam[]; details?: EspnDetail[] }[];
 };
 
-function teamName(id: string, espnName: string, teams: Team[]): string {
+function teamName(
+  id: string,
+  espnName: string,
+  teams: Team[],
+  melde = true,
+): string {
   const name = teams.find((team) => team.espn === id)?.name;
   if (name) return name;
-  console.error(`Team ${id} fehlt in der Namensliste`);
+  if (melde) console.error(`Team ${id} fehlt in der Namensliste`);
   return espnName;
 }
 
@@ -85,11 +90,12 @@ function teamStand(
   roh: EspnTeam | undefined,
   angepfiffen: boolean,
   teams: Team[],
+  melde: boolean,
 ): TeamStand {
   const id = roh?.team?.id ?? falscheForm();
   return {
     id,
-    name: teamName(id, roh?.team?.shortDisplayName ?? "", teams),
+    name: teamName(id, roh?.team?.shortDisplayName ?? "", teams, melde),
     logo: roh?.team?.logo ?? null,
     tore: angepfiffen ? Number(roh?.score ?? 0) : null,
   };
@@ -129,7 +135,13 @@ function entscheidung(
     return `${heim?.shootoutScore ?? 0}:${gast?.shootoutScore ?? 0} i. E.`;
 }
 
-export function leseTag(json: unknown, jetzt: Date, teams: Team[]): Partie[] {
+// meldeFehlende: ein Team ohne Kurznamen ins Log schreiben.
+export function leseTag(
+  json: unknown,
+  jetzt: Date,
+  teams: Team[],
+  meldeFehlende = true,
+): Partie[] {
   const partien = (json as { events?: EspnPartie[] })?.events;
   if (!Array.isArray(partien)) falscheForm();
   return partien.map((roh) => {
@@ -156,8 +168,8 @@ export function leseTag(json: unknown, jetzt: Date, teams: Team[]): Partie[] {
       anstoss,
       status,
       minute: zustand === "in" ? (roh.status?.displayClock ?? null) : null,
-      heim: teamStand(heim, angepfiffen, teams),
-      gast: teamStand(gast, angepfiffen, teams),
+      heim: teamStand(heim, angepfiffen, teams, meldeFehlende),
+      gast: teamStand(gast, angepfiffen, teams, meldeFehlende),
       tore: (wettkampf?.details ?? [])
         .filter((detail) => detail.scoringPlay && !detail.shootout)
         .map((detail) => ({

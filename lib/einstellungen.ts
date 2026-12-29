@@ -65,6 +65,19 @@ export type NflEinstellung = KachelBasis & {
 // Formel 1 von Jolpica, ohne Mein Team (Glossar: Mein Team, Plan Formel 1).
 export type Formel1Einstellung = KachelBasis & { art: "formel-1" };
 
+// slug: Kennung der Runde bei ESPN, partien: wie viele sie hat, auch vor der Auslosung.
+export type PokalRunde = { slug: string; name: string; partien: number };
+
+// Pokal von ESPN mit Runden und Turnierbaum statt Tabelle (ADR 0018). stricheAb: erste Runde im Strichbild.
+export type PokalEinstellung = KachelBasis & {
+  art: "pokal";
+  espn: "ger.dfb_pokal" | "eng.fa";
+  meinTeam: string[];
+  teams: Team[];
+  runden: PokalRunde[];
+  stricheAb: string;
+};
+
 export type KachelEinstellung =
   KiNewsEinstellung | FussballEinstellung | NflEinstellung | Formel1Einstellung;
 
@@ -155,6 +168,44 @@ export const TEAMS_CHAMPIONS_LEAGUE: FdTeam[] = [
   { espn: "134", footballData: 10, name: "Stuttgart" },
   { espn: "510", footballData: 5720, name: "Viking FK" },
   { espn: "102", footballData: 94, name: "Villarreal" },
+];
+
+// Pokale: die Teams der Liga, dazu nur die, deren Name bei ESPN abweicht. Alle anderen heißen wie bei ESPN.
+export const TEAMS_DFB_POKAL: Team[] = [
+  ...TEAMS_BUNDESLIGA,
+  { espn: "128", name: "Rostock" },
+  { espn: "135", name: "1860 München" },
+  { espn: "269", name: "Nürnberg" },
+  { espn: "3067", name: "Braunschweig" },
+  { espn: "3070", name: "Fürth" },
+  { espn: "3308", name: "Duisburg" },
+  { espn: "3849", name: "Aue" },
+  { espn: "4471", name: "Karlsruhe" },
+  { espn: "6318", name: "Halle" },
+  { espn: "6325", name: "Verl" },
+  { espn: "6610", name: "Mannheim" },
+  { espn: "6631", name: "Großaspach" },
+  { espn: "7013", name: "Osnabrück" },
+  { espn: "7017", name: "Dresden" },
+  { espn: "7277", name: "Bahlingen" },
+  { espn: "7884", name: "Kiel" },
+  { espn: "7891", name: "Trier" },
+  { espn: "9705", name: "Essen" },
+  { espn: "9865", name: "Jena" },
+  { espn: "9867", name: "Münster" },
+  { espn: "17491", name: "Würzburg" },
+  { espn: "18747", name: "Lüneburg" },
+  { espn: "21957", name: "Rhynern" },
+];
+
+export const TEAMS_FA_CUP: Team[] = [
+  ...TEAMS_PREMIER_LEAGUE,
+  { espn: "314", name: "Lincoln" },
+  { espn: "319", name: "Kidderminster" },
+  { espn: "369", name: "Middlesbrough" },
+  { espn: "381", name: "Norwich" },
+  { espn: "649", name: "Worcester" },
+  { espn: "10167", name: "Hornchurch" },
 ];
 
 // Die Reihenfolge hier ist die Reihenfolge auf dem Bildschirm.
