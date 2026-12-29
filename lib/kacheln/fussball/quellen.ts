@@ -16,8 +16,8 @@ import type { TabellenZeile } from "@/lib/kacheln/fussball/typen";
 
 const FOOTBALL_DATA = "https://api.football-data.org/v4/competitions";
 
-// Saison 2026/27 heißt bei OpenLigaDB 2026. Sie beginnt im Juli.
-function saison(tag: string): number {
+// Saison 2026/27 heißt bei OpenLigaDB und ESPN 2026. Sie beginnt im Juli.
+export function saison(tag: string): number {
   const [jahr, monat] = tag.split("-").map(Number);
   return monat >= 7 ? jahr : jahr - 1;
 }

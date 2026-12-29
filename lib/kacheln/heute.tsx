@@ -315,7 +315,7 @@ export function Heute({
                   logo={team.logo}
                   titel={`${partie.heim.name} ${partie.heim.tore ?? 0}:${partie.gast.tore ?? 0} ${partie.gast.name}`}
                   klein={wettbewerb.titel}
-                  rechtsGross="Ende"
+                  rechtsGross={partie.zusatz ?? "Ende"}
                   rechtsKlein={tagText(partie.anstoss, jetzt)}
                   onClick={zuKachel(wettbewerb)}
                 />

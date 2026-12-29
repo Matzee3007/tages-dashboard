@@ -7,7 +7,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import type { Zone } from "@/lib/einstellungen";
-import { FussballAnsicht } from "@/lib/kacheln/fussball/ansicht";
+import { FussballAnsicht, Logo } from "@/lib/kacheln/fussball/ansicht";
 import type {
   FussballDaten,
   Partie,
@@ -95,6 +95,14 @@ test("eine beendete Partie zeigt Ende, Teams und Ergebnis im Feld", () => {
   expect(partie.textContent).toContain("Mainz");
   expect(partie.textContent).toContain("Bayern");
   expect(within(partie).getByTestId("feld").textContent).toBe("1 – 2");
+});
+
+test("nach Verlängerung steht n. V. statt Ende unter dem Ergebnis", () => {
+  const verlaengert: Partie = { ...MAINZ_BAYERN, zusatz: "n. V." };
+  render(<FussballAnsicht daten={{ ...DATEN, partien: [verlaengert] }} />);
+  const partie = screen.getByTestId("partie-1");
+  expect(partie.textContent).toContain("n. V.");
+  expect(partie.textContent).not.toContain("Ende");
 });
 
 test("eine offene Partie zeigt die Anstoßzeit im Feld", () => {
@@ -274,6 +282,26 @@ test("ein Logo ohne Bild verschwindet", () => {
   const logo = container.querySelector("img")!;
   fireEvent.error(logo);
   expect(logo.style.visibility).toBe("hidden");
+});
+
+test("ein Logo von ESPN kommt für dunklen Grund, sonst normal, sonst gar nicht", () => {
+  const normal = "https://a.espncdn.com/i/teamlogos/soccer/500/367.png";
+  const { container } = render(<Logo url={normal} />);
+  const bild = container.querySelector("img")!;
+  expect(bild.src).toBe(
+    "https://a.espncdn.com/i/teamlogos/soccer/500-dark/367.png",
+  );
+  fireEvent.error(bild);
+  expect(bild.src).toBe(normal);
+  expect(bild.style.visibility).toBe("");
+  fireEvent.error(bild);
+  expect(bild.style.visibility).toBe("hidden");
+});
+
+test("Logos anderer Sportarten behalten ihre Adresse", () => {
+  const nfl = "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png";
+  const { container } = render(<Logo url={nfl} />);
+  expect(container.querySelector("img")!.src).toBe(nfl);
 });
 
 test("abgesagte Partie zeigt abgesagt statt Anstoß und Ergebnis", () => {

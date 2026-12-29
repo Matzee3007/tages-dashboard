@@ -26,17 +26,22 @@ export function Logo({
 }) {
   const groesse = gross ? "size-10" : "size-5";
   if (!url) return <span aria-hidden className={`${groesse} shrink-0`} />;
+  // Für dunklen Grund, sonst sind z. B. Tottenham und Swansea kaum zu sehen. Nicht jedes Team hat eines, dann das normale.
+  const dunkel = url.replace("/soccer/500/", "/soccer/500-dark/");
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={url}
+      src={dunkel}
       alt=""
       width={gross ? 40 : 20}
       height={gross ? 40 : 20}
       loading="lazy"
       className={`${groesse} shrink-0 object-contain`}
       onError={(ereignis) => {
-        ereignis.currentTarget.style.visibility = "hidden";
+        const bild = ereignis.currentTarget;
+        if (bild.src === url || dunkel === url)
+          bild.style.visibility = "hidden";
+        else bild.src = url;
       }}
     />
   );
@@ -227,7 +232,7 @@ export function PartieZeile({
               {partie.minute ?? ""}
             </>
           ) : partie.status === "vorbei" ? (
-            "Ende"
+            (partie.zusatz ?? "Ende")
           ) : null}
         </span>
       </span>
@@ -244,7 +249,9 @@ export function PartieZeile({
 }
 
 // Aufeinanderfolgende Partien desselben deutschen Tages unter einer Tageszeile, Schlüssel wie beim Sortieren.
-function nachTagen(partien: Partie[]): { tag: string; partien: Partie[] }[] {
+export function nachTagen(
+  partien: Partie[],
+): { tag: string; partien: Partie[] }[] {
   const tage: { tag: string; partien: Partie[] }[] = [];
   for (const partie of partien) {
     const tag = spieltagTag(partie);

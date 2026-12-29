@@ -76,6 +76,7 @@ export function kurzzeile(kachel: KachelAnzeige): Kurzzeile | null {
   }
   switch (daten.art) {
     case "fussball":
+    case "pokal":
       return partienZeile(daten.partien, daten.meinTeam);
     case "nfl":
       return (
@@ -100,7 +101,12 @@ export function startWettbewerb(kacheln: KachelAnzeige[], jetzt: Date): string {
   for (const kachel of kacheln) {
     const { daten } = kachel;
     if (kachel.fehler) continue;
-    if (daten?.art !== "fussball" && daten?.art !== "nfl") continue;
+    if (
+      daten?.art !== "fussball" &&
+      daten?.art !== "pokal" &&
+      daten?.art !== "nfl"
+    )
+      continue;
     const naechste = naechsteVonMeinTeam(daten.partien, daten.meinTeam);
     const zeit = naechste ? Date.parse(naechste.anstoss) : NaN;
     if (zeit >= jetzt.getTime() && (!beste || zeit < beste.zeit)) {

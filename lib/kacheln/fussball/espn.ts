@@ -51,6 +51,8 @@ export function leseTageDerPartien(json: unknown): string[] {
 type EspnTeam = {
   homeAway?: string;
   score?: string;
+  shootoutScore?: number;
+  winner?: boolean;
   team?: { id?: string; shortDisplayName?: string; logo?: string };
 };
 
@@ -58,6 +60,8 @@ type EspnDetail = {
   scoringPlay?: boolean;
   ownGoal?: boolean;
   penaltyKick?: boolean;
+  // Ein Elfmeter im Elfmeterschießen, zählt nicht als Tor.
+  shootout?: boolean;
   clock?: { displayValue?: string };
   team?: { id?: string };
   athletesInvolved?: { shortName?: string }[];
@@ -70,10 +74,15 @@ type EspnPartie = {
   competitions?: { competitors?: EspnTeam[]; details?: EspnDetail[] }[];
 };
 
-function teamName(id: string, espnName: string, teams: Team[]): string {
+function teamName(
+  id: string,
+  espnName: string,
+  teams: Team[],
+  melde = true,
+): string {
   const name = teams.find((team) => team.espn === id)?.name;
   if (name) return name;
-  console.error(`Team ${id} fehlt in der Namensliste`);
+  if (melde) console.error(`Team ${id} fehlt in der Namensliste`);
   return espnName;
 }
 
@@ -81,11 +90,12 @@ function teamStand(
   roh: EspnTeam | undefined,
   angepfiffen: boolean,
   teams: Team[],
+  melde: boolean,
 ): TeamStand {
   const id = roh?.team?.id ?? falscheForm();
   return {
     id,
-    name: teamName(id, roh?.team?.shortDisplayName ?? "", teams),
+    name: teamName(id, roh?.team?.shortDisplayName ?? "", teams, melde),
     logo: roh?.team?.logo ?? null,
     tore: angepfiffen ? Number(roh?.score ?? 0) : null,
   };
@@ -114,14 +124,33 @@ function torSeite(
   return "heim";
 }
 
-export function leseTag(json: unknown, jetzt: Date, teams: Team[]): Partie[] {
+// Wie eine Partie nach 90 Minuten entschieden wurde.
+function entscheidung(
+  name: string | undefined,
+  heim: EspnTeam | undefined,
+  gast: EspnTeam | undefined,
+): string | undefined {
+  if (name === "STATUS_FINAL_AET") return "n. V.";
+  if (name === "STATUS_FINAL_PEN")
+    return `${heim?.shootoutScore ?? 0}:${gast?.shootoutScore ?? 0} i. E.`;
+}
+
+// meldeFehlende: ein Team ohne Kurznamen ins Log schreiben.
+export function leseTag(
+  json: unknown,
+  jetzt: Date,
+  teams: Team[],
+  meldeFehlende = true,
+): Partie[] {
   const partien = (json as { events?: EspnPartie[] })?.events;
   if (!Array.isArray(partien)) falscheForm();
   return partien.map((roh) => {
     const wettkampf = roh.competitions?.[0];
     const teilnehmer = wettkampf?.competitors ?? [];
-    const heimId = teilnehmer.find((t) => t.homeAway === "home")?.team?.id;
-    const gastId = teilnehmer.find((t) => t.homeAway === "away")?.team?.id;
+    const heim = teilnehmer.find((t) => t.homeAway === "home");
+    const gast = teilnehmer.find((t) => t.homeAway === "away");
+    const zusatz = entscheidung(roh.status?.type?.name, heim, gast);
+    const sieger = heim?.winner ? "heim" : gast?.winner ? "gast" : undefined;
     const anstoss = roh.date ?? falscheForm();
     const zustand = roh.status?.type?.state;
     // ESPN meldet den Anpfiff manchmal verspätet: pre nach dem Anstoß zählt schon als laufend.
@@ -139,22 +168,16 @@ export function leseTag(json: unknown, jetzt: Date, teams: Team[]): Partie[] {
       anstoss,
       status,
       minute: zustand === "in" ? (roh.status?.displayClock ?? null) : null,
-      heim: teamStand(
-        teilnehmer.find((t) => t.homeAway === "home"),
-        angepfiffen,
-        teams,
-      ),
-      gast: teamStand(
-        teilnehmer.find((t) => t.homeAway === "away"),
-        angepfiffen,
-        teams,
-      ),
+      heim: teamStand(heim, angepfiffen, teams, meldeFehlende),
+      gast: teamStand(gast, angepfiffen, teams, meldeFehlende),
       tore: (wettkampf?.details ?? [])
-        .filter((detail) => detail.scoringPlay)
+        .filter((detail) => detail.scoringPlay && !detail.shootout)
         .map((detail) => ({
           text: torText(detail),
-          seite: torSeite(detail, heimId, gastId),
+          seite: torSeite(detail, heim?.team?.id, gast?.team?.id),
         })),
+      ...(zusatz && { zusatz }),
+      ...(sieger && { sieger }),
     };
   });
 }

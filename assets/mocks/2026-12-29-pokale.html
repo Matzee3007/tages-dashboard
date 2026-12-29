@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock: DFB-Pokal und FA Cup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#55595f;font-family:system-ui,sans-serif;line-height:1.4;color:#e9ecf0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid #86abf5;outline-offset:-2px}
+[hidden]{display:none!important}
+
+/* Mock-Rahmen, nicht Teil des Entwurfs */
+.mock-kopf{background:#23262b;padding:20px max(20px,calc(50vw - 620px))}
+.mock-kopf h1{font-size:21px;margin-bottom:6px}
+.mock-kopf p{font-size:14.5px;color:#c3c9d1;max-width:900px;margin-top:4px}
+.mock-kopf a{color:#a9c4fb}
+.variante{padding:40px 20px 16px;max-width:1280px;margin:0 auto}
+.variante>h2{font-size:26px;color:#fff}
+.variante>p{font-size:15.5px;color:#f0f2f4;max-width:820px;margin:4px 0 6px}
+.etikett{font-size:14px;font-weight:600;color:#fff;margin:22px 0 8px}
+.fenster{container:f / inline-size;border-radius:12px;overflow:hidden;background:#0c0e12}
+.titelleiste{height:28px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#2b2d31}
+.titelleiste i{width:11px;height:11px;border-radius:50%;background:#5d6067}
+.handys{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+.handy{container:f / inline-size;width:390px;border-radius:34px;overflow:hidden;box-shadow:0 0 0 8px #1a1b1e;margin:8px}
+.nurmac{display:none}
+@media (max-width:760px){
+  .variante{padding:32px 0 8px}
+  .variante>h2,.variante>p,.etikett{margin-left:14px;margin-right:14px}
+  .mac{display:none}.nurmac{display:block}
+  .handys{gap:0}
+  .handy{width:100%;margin:0;border-radius:0;box-shadow:none}
+  .probe{border-radius:0!important}
+}
+
+/* Die App, Werte aus app/globals.css und lib/kacheln */
+.ui{--text:#f1f2f4;--ged:#959aa4;--rauch:#676c75;--fl:rgba(255,255,255,.055);--fl2:rgba(255,255,255,.09);--rand:rgba(255,255,255,.07);--grenze:rgba(255,255,255,.22);--knopf:rgba(255,255,255,.12);--or:#ff8a3d;--orw:rgba(255,138,61,.1);
+  font-family:Commissioner,system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:380;color:var(--text);padding:26px 28px 40px;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(90% 420px at 20% -60px,rgba(80,110,200,.32),transparent 65%),radial-gradient(60% 320px at 95% 0,rgba(255,138,61,.12),transparent 70%),#0c0e12}
+.kopf{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}
+.kopf b{font-size:32px;font-weight:780;letter-spacing:-.025em;line-height:1.05}
+.seg{display:flex;gap:2px;background:var(--fl);border:1px solid var(--rand);border-radius:12px;padding:3px}
+.seg span{padding:8px 18px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ged)}
+.seg .an{background:var(--knopf);color:var(--text)}
+.kopf small{font-size:13.5px;color:var(--ged)}
+.sport{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}
+.liste{display:flex;flex-direction:column;gap:2px}
+.w{display:flex;align-items:center;gap:12px;min-height:62px;padding:12px 14px;border-radius:14px}
+.w.an{background:var(--knopf)}
+.marke{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--m);color:#fff;font-size:12px;font-weight:800;flex-shrink:0}
+.w div{min-width:0;flex:1}
+.w b{display:block;font-size:15.5px;font-weight:680}
+.w small{display:block;font-size:12.5px;color:var(--ged);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w>i{font-style:normal;color:var(--rauch)}
+.zurueck{display:block;color:#86abf5;font-size:15px;font-weight:600;padding:6px 0 14px}
+.dkopf{display:flex;align-items:center;gap:14px;margin:4px 4px 16px}
+.dkopf .marke{width:40px;height:40px;border-radius:12px;font-size:13px}
+.dkopf b{font-size:30px;font-weight:750;letter-spacing:-.022em;line-height:1.05;flex:1}
+.dkopf i{font-style:normal;color:var(--ged);font-size:18px;width:32px;text-align:center}
+.zwei{display:grid;gap:22px;align-items:start}
+@container f (min-width:900px){.zwei.neben{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.k{background:var(--fl);border:1px solid var(--rand);border-radius:20px;overflow:hidden;min-width:0}
+.kap{display:flex;gap:8px;padding:14px 18px 4px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ged)}
+.kap span{margin-left:auto;letter-spacing:0;text-transform:none;font-weight:600}
+.hinweis{font-size:13px;color:var(--ged);padding:4px 18px 16px;max-width:64ch}
+
+/* Partiezeile */
+.p{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);align-items:center;column-gap:16px;padding:14px 18px;font-size:15px;font-weight:600}
+.p+.p{border-top:1px solid var(--rand)}
+.p.mein{background:var(--orw)}
+.t{display:flex;align-items:center;gap:8px;min-width:0}
+.t.h{flex-direction:row-reverse;text-align:right}
+.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.t .or,.kz .or{color:var(--or);font-weight:720}
+.lo{width:20px;height:20px;object-fit:contain;flex-shrink:0;display:block}
+.m{text-align:center;line-height:1.05;white-space:nowrap}
+.m b{font-size:26px;font-weight:450;letter-spacing:.02em;display:block}
+.m b.z{font-size:19px;letter-spacing:0}
+.m small{font-size:12px;font-weight:600;color:var(--ged);display:block;margin-top:4px}
+.her{font-size:12px;font-weight:450;color:var(--ged);margin-top:3px;line-height:1.35}
+.her.h{text-align:right;grid-column:1}.her.g{grid-column:3}
+.tag{padding:12px 18px 6px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ged)}
+/* Tage zum Aufklappen, ab 9 Partien */
+.tk{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 18px;border-top:1px solid var(--rand);font-size:14.5px;font-weight:650}
+.tk span{margin-left:auto;font-size:13px;font-weight:500;color:var(--ged)}
+.tk i{font-style:normal;color:var(--ged);transition:transform .15s}
+.tk[aria-expanded=true] i{transform:rotate(90deg)}
+.dicht .p{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);column-gap:12px;padding-top:9px;padding-bottom:9px;border-top:0}
+.dicht .p.neu{border-top:1px solid var(--rand);padding-top:13px}
+.dicht .p.ende{padding-bottom:13px}
+.dicht .p.gleich .m b.z{color:var(--ged)}
+.dicht .m b{font-size:20px}
+.dicht .m b.z{font-size:16px}
+.kap+.tk{margin-top:8px}
+
+/* Baum */
+.kn{padding:5px 10px;border-radius:12px;font-size:13.5px;min-width:0}
+.kn.akt{background:var(--fl2);padding:9px 10px}
+.kn.akt.mein{background:rgba(255,138,61,.13)}
+.kn.leer{border:1px dashed var(--grenze);color:var(--ged);padding:15px 10px;text-align:center;font-size:13px}
+.kz{display:flex;align-items:center;gap:7px;height:23px;color:var(--ged);font-weight:500}
+.kz .lo{width:16px;height:16px}
+.kz .nm{flex:1}
+.kz.s,.akt .kz{color:var(--text);font-weight:650}
+.kz.frei{color:var(--ged)!important;font-weight:500!important}
+.kd{font-size:12px;color:var(--ged);margin-top:2px}
+.kd.r{text-align:right;margin-top:-1px}
+.paar{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:center}
+.paar+.paar{margin-top:18px}
+.koepfe+.paar{margin-top:0!important}
+.quellen{display:grid;gap:6px}
+.kl{align-self:stretch;position:relative}
+.kl::before{content:"";position:absolute;left:0;right:50%;top:25%;bottom:25%;border:1px solid var(--grenze);border-left:0;border-radius:0 7px 7px 0}
+.kl::after{content:"";position:absolute;left:50%;right:0;top:50%;border-top:1px solid var(--grenze)}
+.kl.gerade::before{display:none}.kl.gerade::after{left:0}
+.koepfe{font-size:13px;font-weight:650;padding-bottom:10px}
+.koepfe>*{padding-left:10px}
+.bw{padding:10px 18px 18px}
+.offen{border-top:1px solid var(--rand);padding:6px 18px 8px}
+.offen div{display:flex;gap:10px;font-size:13.5px;padding:6px 0;color:var(--ged)}
+.offen b{font-weight:600;color:var(--text);flex:1}
+.offen span:last-child{width:112px;text-align:right}
+/* A: vier Spalten */
+.scroll{overflow-x:auto;scrollbar-width:none}
+.vier{min-width:690px;padding:10px 18px 14px}
+.vier .koepfe,.vier .reihe{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,.9fr) minmax(0,.9fr);column-gap:24px}
+.vier .koepfe .kk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;padding:0}
+.vier .koepfe .kk>*{padding-left:10px}
+.vier .sp{display:flex;flex-direction:column;justify-content:space-around}
+/* A: Rundenbild, ein Strich je Partie */
+.trichter{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:12px 18px 14px}
+.trichter>div{text-align:left}
+.trichter b{display:block;font-size:13px;font-weight:650;white-space:nowrap}
+.trichter small{display:block;font-size:12px;color:var(--ged);white-space:nowrap}
+.str{height:166px;display:flex;flex-direction:column;justify-content:center;gap:3px;margin-top:10px}
+.str i{height:2px;border-radius:1px;background:var(--rauch);width:100%;max-width:96px}
+.str.fest i{background:#c9ced6}
+.str.fest i.a{background:var(--or);height:4px}
+/* C: Umschalter */
+.um{display:flex;gap:2px;margin:14px 14px 6px;background:var(--fl);border-radius:12px;padding:3px}
+.um button{flex:1;min-height:44px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--ged);text-align:center;white-space:nowrap}
+.um .an{background:var(--knopf);color:var(--text)}
+.kurz{display:none}
+.auslosung{padding:26px 18px 34px;text-align:center;color:var(--ged);font-size:14.5px}
+.auslosung b{display:block;color:var(--text);font-size:19px;font-weight:500;margin-bottom:4px}
+.status{display:none}.unten{display:none}
+.probe{border-radius:16px;padding:22px}
+.probe .zwei{max-width:900px}
+
+@container f (max-width:600px){
+  .ui{padding:0 14px 0}
+  .status{display:flex;justify-content:space-between;padding:14px 16px 12px;font-size:14px;font-weight:650}
+  .kopf{display:none}
+  .dkopf b{font-size:28px}
+  .unten{display:flex;margin:26px -14px 0;border-top:1px solid var(--rand);padding:6px 6px 22px;background:#0c0e12}
+  .unten span{flex:1;text-align:center;padding:12px 0;border-radius:9px;font-size:14px;font-weight:600;color:var(--ged)}
+  .unten .an{background:var(--knopf);color:var(--text)}
+  .p{column-gap:8px;grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr);padding-left:14px;padding-right:14px;font-size:14.5px}
+  .dicht .p{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);column-gap:9px;padding-left:10px;padding-right:10px;font-size:14px}
+  .kn{padding-left:8px;padding-right:8px;font-size:13px}
+  .koepfe>*,.vier .koepfe .kk>*{padding-left:8px}
+  .bw{padding-left:12px;padding-right:12px}
+  .lang{display:none}.kurz{display:inline}
+  .trichter{gap:8px}
+  .vier{min-width:760px}
+}
+</style>
+</head>
+<body>
+<header class="mock-kopf">
+  <h1>Mock: DFB-Pokal und FA Cup im Reiter Sport</h1>
+  <p>Stand 29. Dezember 2026. Die Partien der beiden Pokale sind echt (ESPN). Die Zeilen der anderen Wettbewerbe in der Liste links sind Beispiele.</p>
+  <p>Die Varianten unterscheiden sich darin, wie viel vom Turnierbaum man auf einmal sieht. Tage und Runden lassen sich anklicken.</p>
+</header>
+<main id="main"></main>
+
+<script>
+// Partien: UTC | Heim-id, Name, Tore, Elfmeter | Gast-id, Name, Tore, Elfmeter | Zusatz (V = nach Verlängerung, E = nach Elfmeterschießen)
+const DFB = {
+"1. Runde":`2026-08-21T16:00|9867,Münster,1|4471,Karlsruhe,2
+2026-08-21T16:00|0,St. Tönis,0|125,Frankfurt,11
+2026-08-21T16:00|0,Waldhof,0|130,Kaiserslautern,1|V
+2026-08-21T18:45|128,Rostock,0|134,Stuttgart,4
+2026-08-22T11:00|123,Cottbus,0|3841,Augsburg,2
+2026-08-22T11:00|3769,Wiesbaden,0|131,Leverkusen,4
+2026-08-22T13:30|3849,Aue,0|7911,Hoffenheim,4
+2026-08-22T13:30|0,Hemelingen,1|2428,Hannover,9
+2026-08-22T13:30|0,Lüneburg,0|137,Bremen,3
+2026-08-22T13:30|3308,Duisburg,1|10388,Elversberg,3
+2026-08-22T13:30|18741,Saarbrücken,1,2|129,Hertha,1,4|E
+2026-08-22T13:30|0,Viktoria Köln,1,4|269,Nürnberg,1,5|E
+2026-08-22T16:00|0,Trier,0|11420,Leipzig,6
+2026-08-22T16:00|0,Großaspach,2,3|2506,Bielefeld,2,0|E
+2026-08-22T16:00|135,1860 München,0|7884,Kiel,2
+2026-08-23T11:00|3070,Fürth,1|121,Bochum,2
+2026-08-23T11:00|0,Jeddeloh,5|6418,Heidenheim,2
+2026-08-23T13:30|0,Bahlingen,0|10382,Magdeburg,4
+2026-08-23T13:30|9865,Jena,1|3812,Darmstadt,2
+2026-08-23T13:30|0,Schott Mainz,0|268,Gladbach,5
+2026-08-23T13:30|3067,Braunschweig,2|598,Union,4
+2026-08-23T13:30|0,Krieschow,0|2950,Mainz,9
+2026-08-23T13:30|0,Rhynern,0|7017,Dresden,6
+2026-08-23T16:00|0,Phönix Lübeck,2|3307,Paderborn,4
+2026-08-23T16:00|9707,Düsseldorf,1|126,Freiburg,5
+2026-08-23T16:00|0,Essen,2|270,St. Pauli,0
+2026-08-24T16:00|0,Verl,0|127,HSV,3
+2026-08-24T16:00|0,Altglienicke,3,5|138,Wolfsburg,3,6|E
+2026-08-24T16:00|0,Würzburg,1|122,Köln,2
+2026-08-24T18:45|0,Halle,2|133,Schalke,5|V
+2026-09-01T18:45|0,HEBC,0|124,Dortmund,5
+2026-09-02T18:45|7013,Osnabrück,1|132,Bayern,4`,
+"2. Runde":`2026-10-27T17:00|127,HSV,1|125,Frankfurt,3
+2026-10-27T17:00|0,Essen,1|11420,Leipzig,2
+2026-10-27T17:00|0,Großaspach,2|3841,Augsburg,4
+2026-10-27T17:00|121,Bochum,2|2950,Mainz,0
+2026-10-27T19:45|124,Dortmund,3|137,Bremen,2
+2026-10-27T19:45|268,Gladbach,2|4471,Karlsruhe,0
+2026-10-27T19:45|122,Köln,5|598,Union,0
+2026-10-27T19:45|10388,Elversberg,0|3812,Darmstadt,2
+2026-10-28T17:00|7017,Dresden,2|133,Schalke,0
+2026-10-28T17:00|126,Freiburg,3|138,Wolfsburg,2
+2026-10-28T17:00|3307,Paderborn,0|134,Stuttgart,1
+2026-10-28T17:00|0,Jeddeloh,0|129,Hertha,2
+2026-10-28T19:45|131,Leverkusen,5|269,Nürnberg,2
+2026-10-28T19:45|132,Bayern,6|10382,Magdeburg,1
+2026-10-28T19:45|2428,Hannover,0|130,Kaiserslautern,2
+2026-10-28T19:45|7884,Kiel,1,4|7911,Hoffenheim,1,3|E`,
+"Achtelfinale":`2026-12-01T17:00|7884,Kiel,5|122,Köln,2
+2026-12-01T17:00|134,Stuttgart,2|7017,Dresden,1
+2026-12-01T19:45|132,Bayern,6|129,Hertha,1
+2026-12-01T19:45|268,Gladbach,1|3812,Darmstadt,2
+2026-12-02T17:00|131,Leverkusen,4|11420,Leipzig,5|V
+2026-12-02T17:00|130,Kaiserslautern,1|126,Freiburg,2
+2026-12-02T19:45|125,Frankfurt,5|124,Dortmund,2
+2026-12-02T19:45|121,Bochum,1|3841,Augsburg,2`,
+"Viertelfinale":`2027-02-02T19:45|125,Frankfurt|126,Freiburg
+2027-02-03T19:45|3841,Augsburg|132,Bayern
+2027-02-09T19:45|7884,Kiel|134,Stuttgart
+2027-02-10T19:45|3812,Darmstadt|11420,Leipzig`,
+"Halbfinale":"","Finale":""};
+const FA = {
+"3. Runde":`2027-01-08T19:30|375,Leicester|350,Wigan
+2027-01-08T19:30|376,Southampton|391,Millwall
+2027-01-08T19:30|380,Wolves|368,Everton
+2027-01-08T19:45|387,Bradford|359,Arsenal
+2027-01-09T12:15|358,Bolton|379,Burnley
+2027-01-09T12:15|635,Newport|318,Swansea
+2027-01-09T12:15|302,Shrewsbury|392,Birmingham
+2027-01-09T12:15|366,Sunderland|369,Middlesbrough
+2027-01-09T15:00|280,Barnet|315,York City
+2027-01-09T15:00|346,Blackpool|334,QPR
+2027-01-09T15:00|372,Charlton|402,Rotherham
+2027-01-09T15:00|396,Crewe|340,Notts County
+2027-01-09T15:00|370,Fulham|331,Brighton
+2027-01-09T15:00|373,Ipswich|349,Bournemouth
+2027-01-09T15:00|309,Leyton Orient|343,Chesterfield
+2027-01-09T15:00|301,Luton|385,Portsmouth
+2027-01-09T15:00|390,MK Dons|347,Cardiff
+2027-01-09T15:00|398,Sheffield Utd|314,Lincoln
+2027-01-09T17:15|393,Nottingham|364,Liverpool
+2027-01-09T17:15|352,Wrexham|395,Watford
+2027-01-09T17:45|362,Aston Villa|333,Bristol City
+2027-01-09T17:45|357,Leeds|384,Crystal Palace
+2027-01-09T20:00|324,Exeter|382,Man City
+2027-01-10T12:00|388,Coventry|642,Barrow
+2027-01-10T13:30|304,Mansfield|367,Tottenham
+2027-01-10T14:30|337,Brentford|306,Hull
+2027-01-10T14:30|386,Grimsby|338,Reading
+2027-01-10T14:30|381,Norwich|374,Derby
+2027-01-10T14:30|394,Preston|371,West Ham
+2027-01-10T14:30|383,West Brom|336,Stoke
+2027-01-10T16:30|363,Chelsea|360,Man United
+2027-01-11T19:30|365,Blackburn|361,Newcastle`,
+"4. Runde":"","5. Runde":"","Viertelfinale":"","Halbfinale":"","Finale":""};
+const lese = o => Object.fromEntries(Object.entries(o).map(([k,v]) => [k, v ? v.split("\n").map(z => {
+  const [zeit,h,g,art] = z.split("|"), team = s => { const [id,name,tore,elf] = s.split(","); return {id,name,tore,elf}; };
+  return {zeit:new Date(zeit+":00Z"),h:team(h),g:team(g),art};
+}) : []]));
+const POKAL = {
+  dfb:{titel:"DFB-Pokal",k:"DFB",farbe:"#4F7F1B",mein:"132",jetzt:"Viertelfinale",tage:"2. bis 10. Februar",r:lese(DFB)},
+  fa:{titel:"FA Cup",k:"FA",farbe:"#C2397B",mein:"359",jetzt:"3. Runde",tage:"8. bis 11. Januar",r:lese(FA)}};
+const ZAHL = {"3. Runde":32,"4. Runde":16,"5. Runde":8,"Viertelfinale":4,"Halbfinale":2,"Finale":1};
+const KURZ = {"1. Runde":"1. R","2. Runde":"2. R","3. Runde":"3. R","4. Runde":"4. R","5. Runde":"5. R","Achtelfinale":"AF","Viertelfinale":"VF","Halbfinale":"HF","Finale":"Finale"};
+
+const f = o => { const x = new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",...o}); return d => x.format(d); };
+const uhr = f({hour:"2-digit",minute:"2-digit"}), tagLang = f({weekday:"long",day:"numeric",month:"long"}), wt = f({weekday:"short"}), tm = f({day:"numeric",month:"long"});
+const kurzTag = d => `${wt(d).replace(".","")} ${tm(d)}`;
+const spanne = (a,b) => { const x = tm(a).split(' '), y = tm(b).split(' '); return `${x[1] === y[1] ? x[0] : tm(a)} bis ${tm(b)}`; };
+const anzahl = n => n === 1 ? "1 Partie" : n + " Partien";
+const logo = t => t.id === "0" ? `<span class="lo"></span>` : `<img class="lo" alt="" src="https://a.espncdn.com/i/teamlogos/soccer/500/${t.id}.png" onerror="this.style.visibility='hidden'">`;
+const istMein = (p,P) => p.h.id === P.mein || p.g.id === P.mein;
+const siegt = (t,u) => t.tore !== undefined && (+t.tore > +u.tore || +t.elf > +u.elf);
+const zusatz = p => p.art === "V" ? "n. V." : p.art === "E" ? `${p.h.elf}:${p.g.elf} i. E.` : "";
+const name = (t,P) => `<span class="nm ${t.id === P.mein ? "or" : ""}">${t.name}</span>`;
+
+// Herkunft eines Teams: seine Partie in der Runde davor
+function vorige(P, runde, id) {
+  const ks = Object.keys(P.r), v = P.r[ks[ks.indexOf(runde) - 1]] || [];
+  return v.find(p => p.h.id === id || p.g.id === id);
+}
+function herkunft(P, runde, t) {
+  const p = vorige(P, runde, t.id); if (!p) return "";
+  const heim = p.h.id === t.id, a = heim ? p.h : p.g, b = heim ? p.g : p.h;
+  return `${a.tore}:${b.tore} ${p.art === "V" ? "n. V. " : ""}${heim ? "gegen" : "in"} ${b.name}`;
+}
+function partie(p, P, {her, kl = ""} = {}) {
+  const mitte = p.h.tore === undefined ? `<b class="z">${uhr(p.zeit)}</b>` : `<b>${p.h.tore} – ${p.g.tore}</b><small>${zusatz(p) || "Ende"}</small>`;
+  const H = her ? `<div class="her h">${herkunft(P,her,p.h)}</div><div class="her g">${herkunft(P,her,p.g)}</div>` : "";
+  return `<div class="p ${istMein(p,P) ? "mein" : ""} ${kl}"><div class="t h">${logo(p.h)}${name(p.h,P)}</div><div class="m">${mitte}</div><div class="t">${logo(p.g)}${name(p.g,P)}</div>${H}</div>`;
+}
+function nachTagen(l) { const m = new Map(); l.forEach(p => { const k = tagLang(p.zeit); m.has(k) ? m.get(k).push(p) : m.set(k,[p]); }); return [...m]; }
+// Bis 8 Partien alles offen, darüber ein Tag je Zeile zum Aufklappen
+function partien(P, runde, {alle, her} = {}) {
+  const l = P.r[runde], tage = nachTagen(l);
+  if (l.length <= 8) return tage.map(([t,x]) => `<div class="tag">${t}</div>${x.map(p => partie(p,P,{her:her && runde})).join("")}`).join("");
+  const auf = Math.max(0, tage.findIndex(([,x]) => x.some(p => istMein(p,P))));
+  return tage.map(([t,x],i) => {
+    const an = alle || i === auf;
+    return `<button class="tk" aria-expanded="${an}">${t}<span>${anzahl(x.length)}</span><i>›</i></button><div class="dicht" ${an ? "" : "hidden"}>${x.map((p,j) => {
+      const g = j > 0 && +x[j-1].zeit === +p.zeit, letzte = !x[j+1] || +x[j+1].zeit !== +p.zeit;
+      return partie(p,P,{kl:`${g ? "gleich" : j ? "neu" : ""} ${letzte ? "ende" : ""}`});
+    }).join("")}</div>`;
+  }).join("");
+}
+function knoten(p, P) {
+  const offen = p.h.tore === undefined;
+  const z = (t,u) => `<div class="kz ${siegt(t,u) ? "s" : ""}">${logo(t)}${name(t,P)}${offen ? "" : `<span>${t.tore}</span>`}</div>`;
+  return `<div class="kn ${offen ? "akt" : ""} ${istMein(p,P) ? "mein" : ""}">${z(p.h,p.g)}${z(p.g,p.h)}${offen ? `<div class="kd">${kurzTag(p.zeit)}, ${uhr(p.zeit)}</div>` : zusatz(p) ? `<div class="kd r">${zusatz(p)}</div>` : ""}</div>`;
+}
+const paare = P => P.r.Viertelfinale.map(p => `<div class="paar"><div class="quellen">${knoten(vorige(P,"Viertelfinale",p.h.id),P)}${knoten(vorige(P,"Viertelfinale",p.g.id),P)}</div><div class="kl"></div>${knoten(p,P)}</div>`).join("");
+const leer = `<div class="kn leer">wird ausgelost</div>`;
+const flaeche = (kap, rechts, inhalt) => `<section class="k"><div class="kap">${kap}${rechts ? `<span>${rechts}</span>` : ""}</div>${inhalt}</section>`;
+const liste = (P, o) => flaeche(P.jetzt + " · " + P.tage, anzahl(P.r[P.jetzt].length), partien(P,P.jetzt,o));
+const offene = rs => `<div class="offen">${rs.map(r => `<div><b>${r}</b><span>${anzahl(ZAHL[r])}</span><span>wird ausgelost</span></div>`).join("")}</div>`;
+
+const VAR = {
+  a(id) { const P = POKAL[id];
+    const baum = id === "dfb"
+      ? `<div class="scroll"><div class="vier"><div class="koepfe"><div class="kk"><div>Achtelfinale</div><div>Viertelfinale</div></div><div>Halbfinale</div><div>Finale</div></div><div class="reihe"><div>${paare(P)}</div><div class="sp">${leer}${leer}</div><div class="sp">${leer}</div></div></div></div><p class="hinweis">Jede Runde wird neu ausgelost. Linien zum Halbfinale gibt es erst nach der Auslosung.</p>`
+      : `<div class="trichter">${Object.keys(P.r).map(r => `<div><b><span class="lang">${r}</span><span class="kurz">${KURZ[r]}</span></b><small>${ZAHL[r]}<span class="lang"> ${ZAHL[r] === 1 ? "Partie" : "Partien"}</span></small><div class="str ${r === P.jetzt ? "fest" : ""}">${Array.from({length:ZAHL[r]},(_,i) => `<i class="${P.r[r][i] && istMein(P.r[r][i],P) ? "a" : ""}"></i>`).join("")}</div></div>`).join("")}</div><p class="hinweis">Ein Strich ist eine Partie, orange ist die von Arsenal. Graue Runden sind noch nicht ausgelost. Der Baum mit Namen beginnt mit der 5. Runde, dem Achtelfinale.</p>`;
+    return `<div class="zwei">${flaeche("Turnierbaum","",baum)}${liste(P)}</div>`; },
+  b(id) { const P = POKAL[id];
+    const baum = id === "dfb"
+      ? `<div class="bw"><div class="paar koepfe"><div>Achtelfinale</div><div></div><div>Viertelfinale</div></div>${paare(P)}</div>${offene(["Halbfinale","Finale"])}`
+      : `<div class="bw"><div class="paar koepfe"><div>3. Runde</div><div></div><div>4. Runde</div></div><div class="paar">${knoten(P.r["3. Runde"].find(p => istMein(p,P)),P)}<div class="kl gerade"></div><div class="kn leer" style="text-align:left;padding:9px 10px"><div class="kz frei">Sieger</div><div class="kz frei">wird ausgelost</div></div></div></div>${offene(["5. Runde","Viertelfinale","Halbfinale","Finale"])}<p class="hinweis" style="padding-top:2px">Bis zur 5. Runde zeigt der Baum nur den Weg von Arsenal, danach alle Partien.</p>`;
+    return `<div class="zwei neben">${liste(P)}${flaeche("Turnierbaum","",baum)}</div>`; },
+  c(id) { return `<div data-c="${id}">${runden(id,POKAL[id].jetzt)}</div>`; }
+};
+function runden(id, r) {
+  const P = POKAL[id], l = P.r[r], d = l.length && (l.length > 1 ? spanne(l[0].zeit,l.at(-1).zeit) : tm(l[0].zeit));
+  return `<section class="k"><div class="um" role="group" aria-label="Runde">${Object.keys(P.r).map(x => `<button data-r="${x}" aria-pressed="${x === r}" aria-label="${x}" class="${x === r ? "an" : ""}"><span class="lang">${x}</span><span class="kurz">${KURZ[x]}</span></button>`).join("")}</div><div class="kap">${r}${d ? " · " + d : ""}<span>${anzahl(l.length || ZAHL[r])}</span></div>${l.length ? partien(P,r,{her:r === "Viertelfinale" || r === "Achtelfinale"}) : `<div class="auslosung"><b>Wird ausgelost</b>Die Partien stehen hier nach der Auslosung.</div>`}</section>`;
+}
+
+const W = [["BL","#E3343F","Bundesliga","Bayern – Mainz · Sa 9. Januar, 15:30"],["DFB",POKAL.dfb.farbe,"DFB-Pokal","Augsburg – Bayern · Mi 3. Februar, 20:45","dfb"],["PL","#B061D1","Premier League","Arsenal – Fulham · Mi 30. Dezember, 20:30"],["FA",POKAL.fa.farbe,"FA Cup","Bradford – Arsenal · Fr 8. Januar, 20:45","fa"],["CL","#5B8DEF","Champions League","Bayern – PSV · Mi 20. Januar, 21:00"],["NFL","#2F5BB7","NFL","Seahawks – Rams · So 3. Januar, 22:25"],["F1","#0E8F82","Formel 1","Winterpause"]];
+const wliste = id => `<nav class="liste">${W.map(([k,c,t,z,i]) => `<div class="w ${id && i === id ? "an" : ""}"><span class="marke" style="--m:${c}">${k}</span><div><b>${t}</b><small>${z}</small></div><i>›</i></div>`).join("")}</nav>`;
+const dkopf = P => `<div class="dkopf"><span class="marke" style="--m:${P.farbe}">${P.k}</span><b>${P.titel}</b><i>↻</i></div>`;
+const mac = (id,v) => `<div class="fenster mac"><div class="titelleiste"><i></i><i></i><i></i></div><div class="ui"><div class="kopf"><b>Di., 29. Dezember</b><div class="seg"><span>Heute</span><span class="an">Sport</span><span>KI-News</span></div><small>Aktualisiert 14:20</small></div><div class="sport">${wliste(id)}<div>${dkopf(POKAL[id])}${VAR[v](id)}</div></div></div></div>`;
+const handy = inhalt => `<div class="handy"><div class="ui"><div class="status"><span>14:20</span><span>Heute-App</span></div>${inhalt}<div class="unten"><span>Heute</span><span class="an">Sport</span><span>KI-News</span></div></div></div>`.replace("<span>Heute-App</span>","<span></span>");
+const detail = (id,v) => handy(`<span class="zurueck">‹ Sport</span>${dkopf(POKAL[id])}${VAR[v](id)}`);
+
+const TEXT = {
+  a:["Variante A: Großer Baum über die ganze Breite","Der Baum steht oben und zeigt alle Runden ab dem Achtelfinale, auch die offenen. Am iPhone wischt man ihn seitlich."],
+  b:["Variante B: Kompakter Baum neben den Partien","Der Baum steht am Platz der Tabelle und zeigt nur zwei Runden: woher die Teams kommen und wo sie jetzt stehen. Offene Runden sind je eine Zeile."],
+  c:["Variante C: Runde für Runde","Ein Umschalter wählt die Runde, unter jedem Team steht sein Ergebnis aus der Runde davor. Es gibt keinen gezeichneten Baum, dafür sind auch die früheren Runden da."]};
+const DF = [["dfb","DFB-Pokal"],["fa","FA Cup"]];
+const pf = s => lese({x:s}).x[0];
+const P1 = pf("2026-12-02T17:00|131,Leverkusen,4|11420,Leipzig,5|V"), P2 = pf("2026-10-28T19:45|7884,Kiel,1,4|7911,Hoffenheim,1,3|E");
+document.getElementById("main").innerHTML = Object.entries(TEXT).map(([v,[t,s]]) => `<section class="variante" id="${v}"><h2>${t}</h2><p>${s}</p><p class="nurmac">Die Mac-Ansicht erscheint ab 760 Pixel Fensterbreite.</p>${DF.map(([id,n]) => `<h3 class="etikett mac">${n} am Mac</h3>${mac(id,v)}`).join("")}<h3 class="etikett">Beide Pokale am iPhone</h3><div class="handys">${DF.map(([id]) => detail(id,v)).join("")}</div></section>`).join("")
++ `<section class="variante" id="gemeinsam"><h2>Für alle Varianten gleich</h2>
+<h3 class="etikett">Nach Verlängerung und nach Elfmeterschießen, als Partie und im Baum</h3>
+<div class="fenster probe ui"><div class="zwei neben" style="max-width:none">
+${flaeche("Als Partie","",partie(P1,POKAL.dfb)+partie(P2,POKAL.dfb))}${flaeche("Im Baum","",`<div class="bw" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">${knoten(P1,POKAL.dfb)}${knoten(P2,POKAL.dfb)}</div>`)}</div></div>
+<h3 class="etikett">iPhone: die Liste der Wettbewerbe, und die 32 Partien des FA Cup mit allen Tagen offen</h3>
+<p style="margin-bottom:14px">Zuerst ist nur der Tag von Arsenal offen. Beginnen mehrere Partien gleichzeitig, ist nur die erste Uhrzeit hell.</p>
+<div class="handys">${handy(wliste())}${handy(`<span class="zurueck">‹ Sport</span>${dkopf(POKAL.fa)}${liste(POKAL.fa,{alle:true})}`)}</div></section>`;
+
+document.addEventListener("click", e => {
+  const t = e.target.closest(".tk"), r = e.target.closest("[data-r]");
+  if (t) { const an = t.getAttribute("aria-expanded") !== "true"; t.setAttribute("aria-expanded",an); t.nextElementSibling.hidden = !an; }
+  if (r) { const c = r.closest("[data-c]"); c.innerHTML = runden(c.dataset.c,r.dataset.r); c.querySelector(".an").focus(); }
+});
+</script>
+</body>
+</html>

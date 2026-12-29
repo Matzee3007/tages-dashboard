@@ -1,0 +1,3343 @@
+{
+  "2026": {
+    "events": [
+      {
+        "id": "401867654",
+        "date": "2026-04-25T16:15Z",
+        "season": { "year": 2025, "slug": "semifinals" },
+        "status": {
+          "displayClock": "90'+8'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "382",
+                  "shortDisplayName": "Man City",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "376",
+                  "shortDisplayName": "Southampton",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401867653",
+        "date": "2026-04-26T14:00Z",
+        "season": { "year": 2025, "slug": "semifinals" },
+        "status": {
+          "displayClock": "90'+10'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": true,
+                "team": {
+                  "id": "363",
+                  "shortDisplayName": "Chelsea",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "357",
+                  "shortDisplayName": "Leeds",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401867655",
+        "date": "2026-05-16T14:00Z",
+        "season": { "year": 2025, "slug": "final" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "363",
+                  "shortDisplayName": "Chelsea",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": true,
+                "team": {
+                  "id": "382",
+                  "shortDisplayName": "Man City",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931085",
+        "date": "2026-11-06T19:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "308",
+                  "shortDisplayName": "Bristol Rovers",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/308.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "351",
+                  "shortDisplayName": "Cambridge",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/351.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931109",
+        "date": "2026-11-06T19:45Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "4489",
+                  "shortDisplayName": "Oxford City",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "375",
+                  "shortDisplayName": "Leicester",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/375.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931119",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+9'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "2731",
+                  "shortDisplayName": "Accrington",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2731.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "344",
+                  "shortDisplayName": "Wycombe",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/344.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931116",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "120'+3'",
+          "type": { "state": "post", "name": "STATUS_FINAL_AET" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "10167",
+                  "shortDisplayName": "Hornchurh",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "346",
+                  "shortDisplayName": "Blackpool",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/346.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931103",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+7'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "280",
+                  "shortDisplayName": "Barnet",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/280.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "345",
+                  "shortDisplayName": "Tranmere",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/345.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931089",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "7",
+                "winner": true,
+                "team": {
+                  "id": "397",
+                  "shortDisplayName": "Barnsley",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "632",
+                  "shortDisplayName": "Aldershot",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/632.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931083",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "2595",
+                  "shortDisplayName": "Boreham Wood",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2595.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "350",
+                  "shortDisplayName": "Wigan",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/350.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931118",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+3'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "7",
+                "winner": true,
+                "team": {
+                  "id": "387",
+                  "shortDisplayName": "Bradford",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/387.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "20771",
+                  "shortDisplayName": "Marine",
+                  "logo": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931091",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "3129",
+                  "shortDisplayName": "Bromley",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3129.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "402",
+                  "shortDisplayName": "Rotherham",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/402.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931082",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "2567",
+                  "shortDisplayName": "Burton Albion",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2567.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "132415",
+                  "shortDisplayName": "AFC Rushden",
+                  "logo": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931090",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": true,
+                "team": {
+                  "id": "322",
+                  "shortDisplayName": "Carlisle",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/322.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "4703",
+                  "shortDisplayName": "Salford City",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4703.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931088",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+7'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "320",
+                  "shortDisplayName": "Cheltenham",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/320.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "312",
+                  "shortDisplayName": "Halifax",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/312.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931081",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "343",
+                  "shortDisplayName": "Chesterfield",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/343.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "3",
+                "winner": false,
+                "team": {
+                  "id": "284",
+                  "shortDisplayName": "Yeovil",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/284.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931102",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": true,
+                "team": {
+                  "id": "339",
+                  "shortDisplayName": "Colchester",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/339.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "649",
+                  "shortDisplayName": "Worcester Ci",
+                  "logo": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931120",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "396",
+                  "shortDisplayName": "Crewe",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/396.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "3802",
+                  "shortDisplayName": "Wimbledon",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3802.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931107",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "293",
+                  "shortDisplayName": "Dover",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/293.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "3887",
+                  "shortDisplayName": "Wealdstone",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3887.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931099",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+9'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "3897",
+                  "shortDisplayName": "Eastleigh",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3897.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "302",
+                  "shortDisplayName": "Shrewsbury",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/302.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931105",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "120'+2'",
+          "type": { "state": "post", "name": "STATUS_FINAL_AET" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "3891",
+                  "shortDisplayName": "Fleetwood Town",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3891.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "303",
+                  "shortDisplayName": "Rochdale",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/303.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931101",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+7'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "389",
+                  "shortDisplayName": "Gillingham",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/389.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": true,
+                "team": {
+                  "id": "642",
+                  "shortDisplayName": "Barrow",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/642.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931092",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+8'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": true,
+                "team": {
+                  "id": "2588",
+                  "shortDisplayName": "Guiseley",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2588.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "3231",
+                  "shortDisplayName": "Sutton Utd",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3231.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931096",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "19262",
+                  "shortDisplayName": "Harrogate",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19262.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "13884",
+                  "shortDisplayName": "AFC Fylde",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13884.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931094",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "335",
+                  "shortDisplayName": "Huddersfield",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/335.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "324",
+                  "shortDisplayName": "Exeter",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/324.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931106",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+3'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "319",
+                  "shortDisplayName": "Kid'minster",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "279",
+                  "shortDisplayName": "Doncaster",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/279.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931110",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "5",
+                "winner": true,
+                "team": {
+                  "id": "309",
+                  "shortDisplayName": "Leyton Orient",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/309.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "22468",
+                  "shortDisplayName": "Harborough",
+                  "logo": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931100",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "301",
+                  "shortDisplayName": "Luton",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/301.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "282",
+                  "shortDisplayName": "Forest Green",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/282.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931095",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "304",
+                  "shortDisplayName": "Mansfield",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/304.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "131494",
+                  "shortDisplayName": "Macclesfield",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131494.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931122",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "390",
+                  "shortDisplayName": "MK Dons",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "341",
+                  "shortDisplayName": "Swindon",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/341.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931117",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+10'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "635",
+                  "shortDisplayName": "Newport",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/635.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "401",
+                  "shortDisplayName": "Walsall",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/401.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931121",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "311",
+                  "shortDisplayName": "Oxford Utd",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/311.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": true,
+                "team": {
+                  "id": "285",
+                  "shortDisplayName": "Stevenage",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/285.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931275",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "307",
+                  "shortDisplayName": "Plymouth",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/307.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "21711",
+                  "shortDisplayName": "Alvechurch",
+                  "logo": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931086",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+8'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "348",
+                  "shortDisplayName": "Port Vale",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/348.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "313",
+                  "shortDisplayName": "Scunthorpe",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/313.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931087",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "6",
+                "winner": true,
+                "team": {
+                  "id": "132144",
+                  "shortDisplayName": "Salisbury",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "133366",
+                  "shortDisplayName": "Sholing",
+                  "logo": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931084",
+        "date": "2026-11-07T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+2'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "315",
+                  "shortDisplayName": "York City",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/315.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "353",
+                  "shortDisplayName": "Northampton",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/353.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931097",
+        "date": "2026-11-07T17:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "120'",
+          "type": { "state": "post", "name": "STATUS_FINAL_PEN" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "shootoutScore": 2,
+                "winner": false,
+                "team": {
+                  "id": "633",
+                  "shortDisplayName": "Altrincham",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/633.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "shootoutScore": 3,
+                "winner": true,
+                "team": {
+                  "id": "340",
+                  "shortDisplayName": "Notts County",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/340.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931104",
+        "date": "2026-11-07T20:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "342",
+                  "shortDisplayName": "Peterborough",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/342.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "5",
+                "winner": true,
+                "team": {
+                  "id": "338",
+                  "shortDisplayName": "Reading",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/338.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931079",
+        "date": "2026-11-08T12:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "120'",
+          "type": { "state": "post", "name": "STATUS_FINAL_PEN" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "shootoutScore": 2,
+                "winner": false,
+                "team": {
+                  "id": "2589",
+                  "shortDisplayName": "Stafford",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "3",
+                "shootoutScore": 3,
+                "winner": true,
+                "team": {
+                  "id": "386",
+                  "shortDisplayName": "Grimsby",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/386.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931080",
+        "date": "2026-11-08T14:15Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "120'+3'",
+          "type": { "state": "post", "name": "STATUS_FINAL_AET" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "20770",
+                  "shortDisplayName": "Cray",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "400",
+                  "shortDisplayName": "Stockport",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/400.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931093",
+        "date": "2026-11-08T15:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+8'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "133370",
+                  "shortDisplayName": "Wimborne",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "2594",
+                  "shortDisplayName": "Crawley",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2594.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931108",
+        "date": "2026-11-08T17:15Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "120'+2'",
+          "type": { "state": "post", "name": "STATUS_FINAL_AET" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "332",
+                  "shortDisplayName": "Oldham",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/332.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "399",
+                  "shortDisplayName": "Sheffield Wed",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/399.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401931098",
+        "date": "2026-11-09T19:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "120'+1'",
+          "type": { "state": "post", "name": "STATUS_FINAL_AET" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "132948",
+                  "shortDisplayName": "Plymouth",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "132350",
+                  "shortDisplayName": "Berkhamsted",
+                  "logo": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933793",
+        "date": "2026-12-04T19:30Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "133370",
+                  "shortDisplayName": "Wimborne",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "387",
+                  "shortDisplayName": "Bradford",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/387.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933818",
+        "date": "2026-12-04T19:45Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "344",
+                  "shortDisplayName": "Wycombe",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/344.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "390",
+                  "shortDisplayName": "MK Dons",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933817",
+        "date": "2026-12-05T15:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "343",
+                  "shortDisplayName": "Chesterfield",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/343.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "320",
+                  "shortDisplayName": "Cheltenham",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/320.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933790",
+        "date": "2026-12-05T15:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "339",
+                  "shortDisplayName": "Colchester",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/339.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": true,
+                "team": {
+                  "id": "304",
+                  "shortDisplayName": "Mansfield",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/304.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933816",
+        "date": "2026-12-05T15:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "324",
+                  "shortDisplayName": "Exeter",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/324.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "285",
+                  "shortDisplayName": "Stevenage",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/285.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933797",
+        "date": "2026-12-05T15:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+7'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "386",
+                  "shortDisplayName": "Grimsby",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/386.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "332",
+                  "shortDisplayName": "Oldham",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/332.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933788",
+        "date": "2026-12-05T15:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "94'",
+          "type": { "state": "post", "name": "STATUS_FINAL_PEN" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "shootoutScore": 3,
+                "winner": false,
+                "team": {
+                  "id": "348",
+                  "shortDisplayName": "Port Vale",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/348.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "shootoutScore": 5,
+                "winner": true,
+                "team": {
+                  "id": "309",
+                  "shortDisplayName": "Leyton Orient",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/309.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933819",
+        "date": "2026-12-05T15:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+7'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "338",
+                  "shortDisplayName": "Reading",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/338.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "400",
+                  "shortDisplayName": "Stockport",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/400.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933798",
+        "date": "2026-12-05T15:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "120'+2'",
+          "type": { "state": "post", "name": "STATUS_FINAL_AET" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "303",
+                  "shortDisplayName": "Rochdale",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/303.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "635",
+                  "shortDisplayName": "Newport",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/635.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933802",
+        "date": "2026-12-05T15:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "402",
+                  "shortDisplayName": "Rotherham",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/402.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "308",
+                  "shortDisplayName": "Bristol Rovers",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/308.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933796",
+        "date": "2026-12-05T15:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+7'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "302",
+                  "shortDisplayName": "Shrewsbury",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/302.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "2567",
+                  "shortDisplayName": "Burton Albion",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2567.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933800",
+        "date": "2026-12-05T15:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "350",
+                  "shortDisplayName": "Wigan",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/350.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "397",
+                  "shortDisplayName": "Barnsley",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933799",
+        "date": "2026-12-05T15:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "6",
+                "winner": true,
+                "team": {
+                  "id": "315",
+                  "shortDisplayName": "York City",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/315.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "322",
+                  "shortDisplayName": "Carlisle",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/322.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933789",
+        "date": "2026-12-05T17:15Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+3'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "293",
+                  "shortDisplayName": "Dover",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/293.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "5",
+                "winner": true,
+                "team": {
+                  "id": "375",
+                  "shortDisplayName": "Leicester",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/375.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933791",
+        "date": "2026-12-05T20:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "120'",
+          "type": { "state": "post", "name": "STATUS_FINAL_PEN" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "shootoutScore": 5,
+                "winner": true,
+                "team": {
+                  "id": "642",
+                  "shortDisplayName": "Barrow",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/642.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "3",
+                "shootoutScore": 3,
+                "winner": false,
+                "team": {
+                  "id": "319",
+                  "shortDisplayName": "Kid'minster",
+                  "logo": ""
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933795",
+        "date": "2026-12-06T12:15Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "132144",
+                  "shortDisplayName": "Salisbury",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "346",
+                  "shortDisplayName": "Blackpool",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/346.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933792",
+        "date": "2026-12-06T14:30Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "13884",
+                  "shortDisplayName": "AFC Fylde",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13884.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "301",
+                  "shortDisplayName": "Luton",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/301.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933794",
+        "date": "2026-12-06T15:15Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "120'+3'",
+          "type": { "state": "post", "name": "STATUS_FINAL_AET" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "396",
+                  "shortDisplayName": "Crewe",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/396.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "307",
+                  "shortDisplayName": "Plymouth",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/307.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933815",
+        "date": "2026-12-06T17:30Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "120'+3'",
+          "type": { "state": "post", "name": "STATUS_FINAL_AET" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "132948",
+                  "shortDisplayName": "Plymouth",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": true,
+                "team": {
+                  "id": "280",
+                  "shortDisplayName": "Barnet",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/280.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401933801",
+        "date": "2026-12-07T19:30Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "2588",
+                  "shortDisplayName": "Guiseley",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2588.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "340",
+                  "shortDisplayName": "Notts County",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/340.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "2027": {
+    "events": [
+      {
+        "id": "401939119",
+        "date": "2027-01-08T19:30Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "375",
+                  "shortDisplayName": "Leicester",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/375.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "350",
+                  "shortDisplayName": "Wigan",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/350.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939121",
+        "date": "2027-01-08T19:30Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "376",
+                  "shortDisplayName": "Southampton",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "391",
+                  "shortDisplayName": "Millwall",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939110",
+        "date": "2027-01-08T19:30Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "380",
+                  "shortDisplayName": "Wolves",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "368",
+                  "shortDisplayName": "Everton",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939126",
+        "date": "2027-01-08T19:45Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "387",
+                  "shortDisplayName": "Bradford",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/387.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "359",
+                  "shortDisplayName": "Arsenal",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401938988",
+        "date": "2027-01-09T12:15Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "358",
+                  "shortDisplayName": "Bolton",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "379",
+                  "shortDisplayName": "Burnley",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401938979",
+        "date": "2027-01-09T12:15Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "635",
+                  "shortDisplayName": "Newport",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/635.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "318",
+                  "shortDisplayName": "Swansea",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939120",
+        "date": "2027-01-09T12:15Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "302",
+                  "shortDisplayName": "Shrewsbury",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/302.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "392",
+                  "shortDisplayName": "Birmingham",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939115",
+        "date": "2027-01-09T12:15Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "366",
+                  "shortDisplayName": "Sunderland",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "369",
+                  "shortDisplayName": "Boro",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939116",
+        "date": "2027-01-09T15:00Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "280",
+                  "shortDisplayName": "Barnet",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/280.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "315",
+                  "shortDisplayName": "York City",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/315.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939114",
+        "date": "2027-01-09T15:00Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "346",
+                  "shortDisplayName": "Blackpool",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/346.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "334",
+                  "shortDisplayName": "QPR",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939124",
+        "date": "2027-01-09T15:00Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "372",
+                  "shortDisplayName": "Charlton",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/372.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "402",
+                  "shortDisplayName": "Rotherham",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/402.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939123",
+        "date": "2027-01-09T15:00Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "396",
+                  "shortDisplayName": "Crewe",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/396.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "340",
+                  "shortDisplayName": "Notts County",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/340.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401938987",
+        "date": "2027-01-09T15:00Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "370",
+                  "shortDisplayName": "Fulham",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "331",
+                  "shortDisplayName": "Brighton",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939113",
+        "date": "2027-01-09T15:00Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "373",
+                  "shortDisplayName": "Ipswich",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "349",
+                  "shortDisplayName": "Bournemouth",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401938985",
+        "date": "2027-01-09T15:00Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "309",
+                  "shortDisplayName": "Leyton Orient",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/309.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "343",
+                  "shortDisplayName": "Chesterfield",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/343.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939122",
+        "date": "2027-01-09T15:00Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "301",
+                  "shortDisplayName": "Luton",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/301.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "385",
+                  "shortDisplayName": "Portsmouth",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/385.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939125",
+        "date": "2027-01-09T15:00Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "390",
+                  "shortDisplayName": "MK Dons",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "347",
+                  "shortDisplayName": "Cardiff",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401938977",
+        "date": "2027-01-09T15:00Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "398",
+                  "shortDisplayName": "Sheffield Utd",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "314",
+                  "shortDisplayName": "Lincoln City",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939112",
+        "date": "2027-01-09T17:15Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "393",
+                  "shortDisplayName": "Nottm Forest",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "364",
+                  "shortDisplayName": "Liverpool",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401938980",
+        "date": "2027-01-09T17:15Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "352",
+                  "shortDisplayName": "Wrexham",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "395",
+                  "shortDisplayName": "Watford",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401938976",
+        "date": "2027-01-09T17:45Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "362",
+                  "shortDisplayName": "Aston Villa",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "333",
+                  "shortDisplayName": "Bristol City",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/333.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939111",
+        "date": "2027-01-09T17:45Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "357",
+                  "shortDisplayName": "Leeds",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "384",
+                  "shortDisplayName": "C Palace",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401938981",
+        "date": "2027-01-09T20:00Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "324",
+                  "shortDisplayName": "Exeter",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/324.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "382",
+                  "shortDisplayName": "Man City",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401938983",
+        "date": "2027-01-10T12:00Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "388",
+                  "shortDisplayName": "Coventry",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "642",
+                  "shortDisplayName": "Barrow",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/642.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401938982",
+        "date": "2027-01-10T13:30Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "304",
+                  "shortDisplayName": "Mansfield",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/304.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "367",
+                  "shortDisplayName": "Spurs",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401938984",
+        "date": "2027-01-10T14:30Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "337",
+                  "shortDisplayName": "Brentford",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "306",
+                  "shortDisplayName": "Hull",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401938978",
+        "date": "2027-01-10T14:30Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "386",
+                  "shortDisplayName": "Grimsby",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/386.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "338",
+                  "shortDisplayName": "Reading",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/338.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939117",
+        "date": "2027-01-10T14:30Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "381",
+                  "shortDisplayName": "Norwich City",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "374",
+                  "shortDisplayName": "Derby",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939109",
+        "date": "2027-01-10T14:30Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "394",
+                  "shortDisplayName": "Preston",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "371",
+                  "shortDisplayName": "West Ham",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939127",
+        "date": "2027-01-10T14:30Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "383",
+                  "shortDisplayName": "West Brom",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "336",
+                  "shortDisplayName": "Stoke",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/336.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401938986",
+        "date": "2027-01-10T16:30Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "363",
+                  "shortDisplayName": "Chelsea",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "360",
+                  "shortDisplayName": "Man Utd",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401939118",
+        "date": "2027-01-11T19:30Z",
+        "season": { "year": 2026, "slug": "third-round" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "365",
+                  "shortDisplayName": "Blackburn",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "361",
+                  "shortDisplayName": "Newcastle",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

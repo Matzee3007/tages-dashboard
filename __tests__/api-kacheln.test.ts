@@ -5,6 +5,7 @@ import { GET, POST } from "@/app/api/kacheln/route";
 import { ladeFussball } from "@/lib/kacheln/fussball/laden";
 import { ladeKiNews } from "@/lib/kacheln/ki-news/laden";
 import { ladeNfl } from "@/lib/kacheln/nfl/laden";
+import { ladePokal } from "@/lib/kacheln/pokal/laden";
 import { ladeFormel1 } from "@/lib/kacheln/formel-1/laden";
 
 vi.mock("next/server", () => ({ connection: vi.fn(async () => {}) }));
@@ -12,6 +13,7 @@ vi.mock("next/cache", () => ({ revalidateTag: vi.fn() }));
 vi.mock("@/lib/kacheln/ki-news/laden", () => ({ ladeKiNews: vi.fn() }));
 vi.mock("@/lib/kacheln/fussball/laden", () => ({ ladeFussball: vi.fn() }));
 vi.mock("@/lib/kacheln/nfl/laden", () => ({ ladeNfl: vi.fn() }));
+vi.mock("@/lib/kacheln/pokal/laden", () => ({ ladePokal: vi.fn() }));
 vi.mock("@/lib/kacheln/formel-1/laden", () => ({ ladeFormel1: vi.fn() }));
 
 beforeEach(() => {
@@ -50,6 +52,16 @@ beforeEach(() => {
     meinTeam: [],
     zonen: [],
   });
+  vi.mocked(ladePokal).mockReset();
+  vi.mocked(ladePokal).mockResolvedValue({
+    art: "pokal",
+    titel: "Viertelfinale",
+    tage: [],
+    partien: [],
+    runden: [],
+    stricheAb: "first-round",
+    meinTeam: [],
+  });
   vi.mocked(ladeFussball).mockReset();
   vi.mocked(ladeFussball).mockResolvedValue({
     art: "fussball",
@@ -70,7 +82,9 @@ test("liefert die Kacheln und verbietet das Zwischenspeichern", async () => {
   const daten = await antwort.json();
   expect(daten.kacheln.map((k: { id: string }) => k.id)).toEqual([
     "bundesliga",
+    "dfb-pokal",
     "premier-league",
+    "fa-cup",
     "champions-league",
     "nfl",
     "formel-1",
@@ -89,7 +103,7 @@ test("eine fehlerhafte Kachel ändert den Status der Antwort nicht", async () =>
 
   expect(antwort.status).toBe(200);
   const daten = await antwort.json();
-  expect(daten.kacheln[5]).toMatchObject({ id: "ki-news", status: "fehler" });
+  expect(daten.kacheln[7]).toMatchObject({ id: "ki-news", status: "fehler" });
   expect(daten.kacheln[0]).toMatchObject({ id: "bundesliga", status: "ok" });
 });
 
@@ -108,7 +122,7 @@ test("POST mit frisch leert den Speicher der Kachel vor dem Laden", async () => 
   expect(antwort.status).toBe(200);
   expect(antwort.headers.get("Cache-Control")).toBe("no-store");
   const daten = await antwort.json();
-  expect(daten.kacheln[5]).toMatchObject({ id: "ki-news", status: "ok" });
+  expect(daten.kacheln[7]).toMatchObject({ id: "ki-news", status: "ok" });
   expect(ladeKiNews).toHaveBeenCalledTimes(1);
   expect(ladeKiNews).toHaveBeenCalledWith(
     expect.anything(),

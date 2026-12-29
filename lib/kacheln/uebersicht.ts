@@ -3,6 +3,7 @@ import { fussballKurz, type TeamKurz } from "@/lib/kacheln/fussball/kurz";
 import type { Partie } from "@/lib/kacheln/fussball/typen";
 import { kiNewsKurz, type NeueMeldung } from "@/lib/kacheln/ki-news/kurz";
 import { nflKurz } from "@/lib/kacheln/nfl/kurz";
+import { pokalKurz } from "@/lib/kacheln/pokal/kurz";
 import { formel1Kurz } from "@/lib/kacheln/formel-1/kurz";
 import { reiterVon } from "@/lib/kacheln/reiter";
 import type { KachelAnzeige } from "@/lib/kacheln/typen";
@@ -60,13 +61,16 @@ export function uebersicht(kacheln: KachelAnzeige[], jetzt: Date): Uebersicht {
     if (kachel.fehler) ergebnis.fehler.push(herkunft);
     if (!kachel.daten) continue;
     switch (kachel.daten.art) {
-      // Fußball und NFL liefern dieselbe Form der Kurzfassung.
+      // Fußball, Pokale und NFL liefern dieselbe Form der Kurzfassung.
       case "fussball":
+      case "pokal":
       case "nfl": {
         const kurz =
           kachel.daten.art === "nfl"
             ? nflKurz(kachel.daten)
-            : fussballKurz(kachel.daten);
+            : kachel.daten.art === "pokal"
+              ? pokalKurz(kachel.daten)
+              : fussballKurz(kachel.daten);
         const { meinTeam } = kachel.daten;
         ergebnis.live.push(
           ...kurz.live.map((partie) => ({
@@ -76,7 +80,8 @@ export function uebersicht(kacheln: KachelAnzeige[], jetzt: Date): Uebersicht {
           })),
         );
         for (const team of kurz.meinTeam) {
-          const art = kachel.daten.art;
+          // Pokal und Liga kennen dieselben Teams, Bayern ist ein Eintrag.
+          const art = kachel.daten.art === "nfl" ? "nfl" : "fussball";
           const bekannt = ergebnis.meinTeam.find(
             (eintrag) => eintrag.id === team.id && eintrag.art === art,
           );

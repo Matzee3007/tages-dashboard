@@ -17,6 +17,7 @@ import {
 } from "@/lib/kacheln/ki-news/gelesen-stand";
 import { useGelesen } from "@/lib/kacheln/ki-news/use-gelesen";
 import { NflAnsicht } from "@/lib/kacheln/nfl/ansicht";
+import { PokalAnsicht } from "@/lib/kacheln/pokal/ansicht";
 import { Formel1Ansicht } from "@/lib/kacheln/formel-1/ansicht";
 import { HEUTE, reiterListe, reiterVon } from "@/lib/kacheln/reiter";
 import { ReiterLeiste } from "@/lib/kacheln/reiter-leiste";
@@ -61,6 +62,8 @@ function KachelInhalt({
       return <FussballAnsicht daten={daten} ebene={ebene} jetzt={jetzt} />;
     case "nfl":
       return <NflAnsicht daten={daten} ebene={ebene} jetzt={jetzt} />;
+    case "pokal":
+      return <PokalAnsicht daten={daten} ebene={ebene} jetzt={jetzt} />;
     case "formel-1":
       return <Formel1Ansicht daten={daten} ebene={ebene} />;
     // Eine seit dem letzten Deploy offene Seite kennt eine neue Kachel-Art noch nicht.

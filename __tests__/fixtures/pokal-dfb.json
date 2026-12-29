@@ -1,0 +1,2367 @@
+{
+  "2026": {
+    "events": [
+      {
+        "id": "762466",
+        "date": "2026-02-03T19:45Z",
+        "season": { "year": 2025, "slug": "quarterfinals" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "131",
+                  "shortDisplayName": "Leverkusen",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "270",
+                  "shortDisplayName": "St. Pauli",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/270.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "762469",
+        "date": "2026-02-04T19:45Z",
+        "season": { "year": 2025, "slug": "quarterfinals" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "7884",
+                  "shortDisplayName": "Holstein Kiel",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7884.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "134",
+                  "shortDisplayName": "Stuttgart",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "762468",
+        "date": "2026-02-10T19:45Z",
+        "season": { "year": 2025, "slug": "quarterfinals" },
+        "status": {
+          "displayClock": "120'",
+          "type": { "state": "post", "name": "STATUS_FINAL_PEN" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "shootoutScore": 4,
+                "winner": false,
+                "team": {
+                  "id": "129",
+                  "shortDisplayName": "Hertha",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/129.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "shootoutScore": 5,
+                "winner": true,
+                "team": {
+                  "id": "126",
+                  "shortDisplayName": "Freiburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "762467",
+        "date": "2026-02-11T19:45Z",
+        "season": { "year": 2025, "slug": "quarterfinals" },
+        "status": {
+          "displayClock": "90'+7'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "132",
+                  "shortDisplayName": "Bayern",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "11420",
+                  "shortDisplayName": "RB Leipzig",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401862313",
+        "date": "2026-04-22T18:45Z",
+        "season": { "year": 2025, "slug": "semifinals" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "131",
+                  "shortDisplayName": "Leverkusen",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "132",
+                  "shortDisplayName": "Bayern",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401862314",
+        "date": "2026-04-23T18:45Z",
+        "season": { "year": 2025, "slug": "semifinals" },
+        "status": {
+          "displayClock": "120'+4'",
+          "type": { "state": "post", "name": "STATUS_FINAL_AET" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "134",
+                  "shortDisplayName": "Stuttgart",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "126",
+                  "shortDisplayName": "Freiburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401862315",
+        "date": "2026-05-23T18:00Z",
+        "season": { "year": 2025, "slug": "final" },
+        "status": {
+          "displayClock": "90'+7'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "132",
+                  "shortDisplayName": "Bayern",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "134",
+                  "shortDisplayName": "Stuttgart",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401874895",
+        "date": "2026-08-21T16:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+7'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "9867",
+                  "shortDisplayName": "Preußen Münster",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9867.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "4471",
+                  "shortDisplayName": "Karlsruher",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4471.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875189",
+        "date": "2026-08-21T16:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+2'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "131787",
+                  "shortDisplayName": "St. Tönis",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "11",
+                "winner": true,
+                "team": {
+                  "id": "125",
+                  "shortDisplayName": "Frankfurt",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875179",
+        "date": "2026-08-21T16:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "120'+3'",
+          "type": { "state": "post", "name": "STATUS_FINAL_AET" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "6610",
+                  "shortDisplayName": "SV Waldhof",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": true,
+                "team": {
+                  "id": "130",
+                  "shortDisplayName": "Kaiserslautern",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875187",
+        "date": "2026-08-21T18:45Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+8'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "128",
+                  "shortDisplayName": "Hansa Rostock",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/128.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "134",
+                  "shortDisplayName": "Stuttgart",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875177",
+        "date": "2026-08-22T11:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "123",
+                  "shortDisplayName": "Cottbus",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/123.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "3841",
+                  "shortDisplayName": "Augsburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401874891",
+        "date": "2026-08-22T11:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+2'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "3769",
+                  "shortDisplayName": "Wiesbaden",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3769.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "131",
+                  "shortDisplayName": "Leverkusen",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875184",
+        "date": "2026-08-22T13:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+2'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "3849",
+                  "shortDisplayName": "Erzgebirge",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3849.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "7911",
+                  "shortDisplayName": "Hoffenheim",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401874899",
+        "date": "2026-08-22T13:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "131218",
+                  "shortDisplayName": "Hemelingen",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "9",
+                "winner": true,
+                "team": {
+                  "id": "2428",
+                  "shortDisplayName": "Hannover",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2428.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875176",
+        "date": "2026-08-22T13:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "18747",
+                  "shortDisplayName": "Lüneburger",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "137",
+                  "shortDisplayName": "Bremen",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875178",
+        "date": "2026-08-22T13:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "3308",
+                  "shortDisplayName": "MSV Duisburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3308.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "10388",
+                  "shortDisplayName": "Elversberg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10388.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875181",
+        "date": "2026-08-22T13:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "120'",
+          "type": { "state": "post", "name": "STATUS_FINAL_PEN" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "shootoutScore": 2,
+                "winner": false,
+                "team": {
+                  "id": "18741",
+                  "shortDisplayName": "Saarbrücken",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18741.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "shootoutScore": 4,
+                "winner": true,
+                "team": {
+                  "id": "129",
+                  "shortDisplayName": "Hertha",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/129.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875180",
+        "date": "2026-08-22T13:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "120'",
+          "type": { "state": "post", "name": "STATUS_FINAL_PEN" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "shootoutScore": 4,
+                "winner": false,
+                "team": {
+                  "id": "17492",
+                  "shortDisplayName": "Viktoria Köln",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "shootoutScore": 5,
+                "winner": true,
+                "team": {
+                  "id": "269",
+                  "shortDisplayName": "1. FC Nürnberg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/269.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401874893",
+        "date": "2026-08-22T16:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "7891",
+                  "shortDisplayName": "Eintracht Trier",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "6",
+                "winner": true,
+                "team": {
+                  "id": "11420",
+                  "shortDisplayName": "RB Leipzig",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875186",
+        "date": "2026-08-22T16:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "120'",
+          "type": { "state": "post", "name": "STATUS_FINAL_PEN" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "shootoutScore": 3,
+                "winner": true,
+                "team": {
+                  "id": "6631",
+                  "shortDisplayName": "SG Sonnenhof",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "shootoutScore": 0,
+                "winner": false,
+                "team": {
+                  "id": "2506",
+                  "shortDisplayName": "Bielefeld",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2506.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401874892",
+        "date": "2026-08-22T16:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "135",
+                  "shortDisplayName": "1860 Munich",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/135.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "7884",
+                  "shortDisplayName": "Holstein Kiel",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7884.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401874902",
+        "date": "2026-08-23T11:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+8'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "3070",
+                  "shortDisplayName": "Greuther Furth",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3070.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "121",
+                  "shortDisplayName": "Bochum",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/121.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875182",
+        "date": "2026-08-23T11:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "5",
+                "winner": true,
+                "team": {
+                  "id": "19233",
+                  "shortDisplayName": "Jeddeloh",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "6418",
+                  "shortDisplayName": "Heidenheim",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6418.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875183",
+        "date": "2026-08-23T13:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "7277",
+                  "shortDisplayName": "Bahlinger SC",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "10382",
+                  "shortDisplayName": "Magdeburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10382.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875185",
+        "date": "2026-08-23T13:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "9865",
+                  "shortDisplayName": "Carl Zeiss Jena",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9865.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "3812",
+                  "shortDisplayName": "Darmstadt",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3812.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401874889",
+        "date": "2026-08-23T13:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+3'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "21508",
+                  "shortDisplayName": "Schott",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "5",
+                "winner": true,
+                "team": {
+                  "id": "268",
+                  "shortDisplayName": "Gladbach",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875218",
+        "date": "2026-08-23T13:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "3067",
+                  "shortDisplayName": "E Braunschweig",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3067.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "598",
+                  "shortDisplayName": "Union Berlin",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875190",
+        "date": "2026-08-23T13:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+1'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "131786",
+                  "shortDisplayName": "Krieschow",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "9",
+                "winner": true,
+                "team": {
+                  "id": "2950",
+                  "shortDisplayName": "Mainz",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2950.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875175",
+        "date": "2026-08-23T13:30Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "21957",
+                  "shortDisplayName": "W Rhynern",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "6",
+                "winner": true,
+                "team": {
+                  "id": "7017",
+                  "shortDisplayName": "D Dresden",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7017.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401874900",
+        "date": "2026-08-23T16:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "22272",
+                  "shortDisplayName": "Phönix Lübeck",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "3307",
+                  "shortDisplayName": "Paderborn",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401874901",
+        "date": "2026-08-23T16:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "9707",
+                  "shortDisplayName": "Düsseldorf",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9707.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "5",
+                "winner": true,
+                "team": {
+                  "id": "126",
+                  "shortDisplayName": "Freiburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875188",
+        "date": "2026-08-23T16:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "9705",
+                  "shortDisplayName": "Rot-Weiss Essen",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "270",
+                  "shortDisplayName": "St. Pauli",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/270.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401874898",
+        "date": "2026-08-24T16:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+3'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "6325",
+                  "shortDisplayName": "SC Verl 1924",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "127",
+                  "shortDisplayName": "Hamburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401874897",
+        "date": "2026-08-24T16:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "120'",
+          "type": { "state": "post", "name": "STATUS_FINAL_PEN" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "shootoutScore": 5,
+                "winner": false,
+                "team": {
+                  "id": "20735",
+                  "shortDisplayName": "Altglienicke",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "3",
+                "shootoutScore": 6,
+                "winner": true,
+                "team": {
+                  "id": "138",
+                  "shortDisplayName": "Wolfsburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/138.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401874896",
+        "date": "2026-08-24T16:00Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "17491",
+                  "shortDisplayName": "Würzburger K",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17491.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "122",
+                  "shortDisplayName": "Cologne",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/122.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401874890",
+        "date": "2026-08-24T18:45Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "120'",
+          "type": { "state": "post", "name": "STATUS_FINAL_AET" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "6318",
+                  "shortDisplayName": "Hallescher",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "5",
+                "winner": true,
+                "team": {
+                  "id": "133",
+                  "shortDisplayName": "Schalke",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875201",
+        "date": "2026-09-01T18:45Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+1'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "131785",
+                  "shortDisplayName": "HEBC",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "5",
+                "winner": true,
+                "team": {
+                  "id": "124",
+                  "shortDisplayName": "Dortmund",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401875174",
+        "date": "2026-09-02T18:45Z",
+        "season": { "year": 2026, "slug": "first-round" },
+        "status": {
+          "displayClock": "90'+3'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "7013",
+                  "shortDisplayName": "Osnabruck",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7013.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "132",
+                  "shortDisplayName": "Bayern",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401916920",
+        "date": "2026-10-27T17:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "127",
+                  "shortDisplayName": "Hamburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "125",
+                  "shortDisplayName": "Frankfurt",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401917027",
+        "date": "2026-10-27T17:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "9705",
+                  "shortDisplayName": "Rot-Weiss Essen",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "11420",
+                  "shortDisplayName": "RB Leipzig",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401917028",
+        "date": "2026-10-27T17:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "6631",
+                  "shortDisplayName": "SG Sonnenhof",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "4",
+                "winner": true,
+                "team": {
+                  "id": "3841",
+                  "shortDisplayName": "Augsburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401917029",
+        "date": "2026-10-27T17:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+10'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "121",
+                  "shortDisplayName": "Bochum",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/121.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "2950",
+                  "shortDisplayName": "Mainz",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2950.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401917030",
+        "date": "2026-10-27T19:45Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "124",
+                  "shortDisplayName": "Dortmund",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "137",
+                  "shortDisplayName": "Bremen",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401917031",
+        "date": "2026-10-27T19:45Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+2'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "268",
+                  "shortDisplayName": "Gladbach",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "4471",
+                  "shortDisplayName": "Karlsruher",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4471.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401917026",
+        "date": "2026-10-27T19:45Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+1'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "5",
+                "winner": true,
+                "team": {
+                  "id": "122",
+                  "shortDisplayName": "Cologne",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/122.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "598",
+                  "shortDisplayName": "Union Berlin",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401916923",
+        "date": "2026-10-27T19:45Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "10388",
+                  "shortDisplayName": "Elversberg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10388.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "3812",
+                  "shortDisplayName": "Darmstadt",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3812.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401916921",
+        "date": "2026-10-28T17:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "7017",
+                  "shortDisplayName": "D Dresden",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7017.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "133",
+                  "shortDisplayName": "Schalke",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401917036",
+        "date": "2026-10-28T17:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "3",
+                "winner": true,
+                "team": {
+                  "id": "126",
+                  "shortDisplayName": "Freiburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "138",
+                  "shortDisplayName": "Wolfsburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/138.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401917032",
+        "date": "2026-10-28T17:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "3307",
+                  "shortDisplayName": "Paderborn",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": true,
+                "team": {
+                  "id": "134",
+                  "shortDisplayName": "Stuttgart",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401916919",
+        "date": "2026-10-28T17:00Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+3'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "19233",
+                  "shortDisplayName": "Jeddeloh",
+                  "logo": ""
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "129",
+                  "shortDisplayName": "Hertha",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/129.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401917033",
+        "date": "2026-10-28T19:45Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+2'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "5",
+                "winner": true,
+                "team": {
+                  "id": "131",
+                  "shortDisplayName": "Leverkusen",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "269",
+                  "shortDisplayName": "1. FC Nürnberg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/269.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401917035",
+        "date": "2026-10-28T19:45Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "6",
+                "winner": true,
+                "team": {
+                  "id": "132",
+                  "shortDisplayName": "Bayern",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "10382",
+                  "shortDisplayName": "Magdeburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10382.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401916922",
+        "date": "2026-10-28T19:45Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "90'+2'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "2428",
+                  "shortDisplayName": "Hannover",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2428.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "130",
+                  "shortDisplayName": "Kaiserslautern",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401917034",
+        "date": "2026-10-28T19:45Z",
+        "season": { "year": 2026, "slug": "second-round" },
+        "status": {
+          "displayClock": "120'",
+          "type": { "state": "post", "name": "STATUS_FINAL_PEN" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "shootoutScore": 4,
+                "winner": true,
+                "team": {
+                  "id": "7884",
+                  "shortDisplayName": "Holstein Kiel",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7884.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "shootoutScore": 3,
+                "winner": false,
+                "team": {
+                  "id": "7911",
+                  "shortDisplayName": "Hoffenheim",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401932919",
+        "date": "2026-12-01T17:00Z",
+        "season": { "year": 2026, "slug": "round-of-16" },
+        "status": {
+          "displayClock": "90'+7'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "5",
+                "winner": true,
+                "team": {
+                  "id": "7884",
+                  "shortDisplayName": "Holstein Kiel",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7884.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "122",
+                  "shortDisplayName": "Cologne",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/122.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401932937",
+        "date": "2026-12-01T17:00Z",
+        "season": { "year": 2026, "slug": "round-of-16" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "134",
+                  "shortDisplayName": "Stuttgart",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "7017",
+                  "shortDisplayName": "D Dresden",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7017.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401932935",
+        "date": "2026-12-01T19:45Z",
+        "season": { "year": 2026, "slug": "round-of-16" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "6",
+                "winner": true,
+                "team": {
+                  "id": "132",
+                  "shortDisplayName": "Bayern",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "129",
+                  "shortDisplayName": "Hertha",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/129.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401932915",
+        "date": "2026-12-01T19:45Z",
+        "season": { "year": 2026, "slug": "round-of-16" },
+        "status": {
+          "displayClock": "90'+7'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "268",
+                  "shortDisplayName": "Gladbach",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "3812",
+                  "shortDisplayName": "Darmstadt",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3812.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401932936",
+        "date": "2026-12-02T17:00Z",
+        "season": { "year": 2026, "slug": "round-of-16" },
+        "status": {
+          "displayClock": "120'+5'",
+          "type": { "state": "post", "name": "STATUS_FINAL_AET" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "4",
+                "winner": false,
+                "team": {
+                  "id": "131",
+                  "shortDisplayName": "Leverkusen",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "5",
+                "winner": true,
+                "team": {
+                  "id": "11420",
+                  "shortDisplayName": "RB Leipzig",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401932917",
+        "date": "2026-12-02T17:00Z",
+        "season": { "year": 2026, "slug": "round-of-16" },
+        "status": {
+          "displayClock": "90'+4'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "130",
+                  "shortDisplayName": "Kaiserslautern",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "126",
+                  "shortDisplayName": "Freiburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401932916",
+        "date": "2026-12-02T19:45Z",
+        "season": { "year": 2026, "slug": "round-of-16" },
+        "status": {
+          "displayClock": "90'+5'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "5",
+                "winner": true,
+                "team": {
+                  "id": "125",
+                  "shortDisplayName": "Frankfurt",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": false,
+                "team": {
+                  "id": "124",
+                  "shortDisplayName": "Dortmund",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401932918",
+        "date": "2026-12-02T19:45Z",
+        "season": { "year": 2026, "slug": "round-of-16" },
+        "status": {
+          "displayClock": "90'+6'",
+          "type": { "state": "post", "name": "STATUS_FULL_TIME" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "1",
+                "winner": false,
+                "team": {
+                  "id": "121",
+                  "shortDisplayName": "Bochum",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/121.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "2",
+                "winner": true,
+                "team": {
+                  "id": "3841",
+                  "shortDisplayName": "Augsburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "2027": {
+    "events": [
+      {
+        "id": "401942272",
+        "date": "2027-02-02T19:45Z",
+        "season": { "year": 2026, "slug": "quarterfinals" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "125",
+                  "shortDisplayName": "Frankfurt",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "126",
+                  "shortDisplayName": "Freiburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401942285",
+        "date": "2027-02-03T19:45Z",
+        "season": { "year": 2026, "slug": "quarterfinals" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "3841",
+                  "shortDisplayName": "Augsburg",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "132",
+                  "shortDisplayName": "Bayern",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401942286",
+        "date": "2027-02-09T19:45Z",
+        "season": { "year": 2026, "slug": "quarterfinals" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "7884",
+                  "shortDisplayName": "Holstein Kiel",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7884.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "134",
+                  "shortDisplayName": "Stuttgart",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "401942293",
+        "date": "2027-02-10T19:45Z",
+        "season": { "year": 2026, "slug": "quarterfinals" },
+        "status": {
+          "displayClock": "0'",
+          "type": { "state": "pre", "name": "STATUS_SCHEDULED" }
+        },
+        "competitions": [
+          {
+            "competitors": [
+              {
+                "homeAway": "home",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "3812",
+                  "shortDisplayName": "Darmstadt",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3812.png"
+                }
+              },
+              {
+                "homeAway": "away",
+                "score": "0",
+                "winner": false,
+                "team": {
+                  "id": "11420",
+                  "shortDisplayName": "RB Leipzig",
+                  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

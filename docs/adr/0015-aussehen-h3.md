@@ -47,3 +47,8 @@ Reiter ein Zustand derselben Seite, keine eigene Route.
 
 „Heute“ zeigt neben „Später und demnächst“ die Liste „Zuletzt“ mit den Ergebnissen von Mein Team aus den letzten 2 Tagen. So bleibt das
 Ergebnis von gestern sichtbar, wie es ADR 0014 für Mein Team vorsah (Entscheidung des Entwicklers nach dem `plan-pruefer`).
+
+## Nachtrag 2026-12-29: Runden der Pokale
+
+Eine Pokalrunde mit höchstens 8 Partien steht im Detail ganz offen, bei mehr klappt jeder Tag einzeln auf
+([[projects/tages-dashboard/docs/adr/0018-pokale-als-eigene-kachel-art|ADR 0018]]).
