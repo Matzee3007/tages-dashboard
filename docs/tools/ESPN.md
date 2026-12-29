@@ -66,6 +66,18 @@ Vorsaison war Runde 4 der Pro Bowl und der Super Bowl Runde 5, deshalb kommen Nu
 - **Uhrzeit steht nicht fest:** `competitions[0].timeValid` ist `false`, `date` trägt den richtigen Tag mit 05:00 UTC. Gilt auch in der Regular
   Season: Am 2026-12-28 traf das alle 16 Partien der Woche 18. Die Kachel zeigt dann „offen“ (`zeitOffen`).
 
+**Pokale** ([[projects/tages-dashboard/docs/adr/0018-pokale-als-eigene-kachel-art|ADR 0018]], geprüft am 2026-12-29): `ger.dfb_pokal` und `eng.fa`, dieselbe Adresse `…/scoreboard`.
+
+- **Ganzes Jahr oder ganzer Monat:** `?dates=2027&limit=400` und `?dates=202702` geben alle Partien des Zeitraums (Status 200). Ein
+  Kalenderjahr enthält zwei Saisons, `season.year` ist das Jahr, in dem die Saison beginnt.
+- **Runde:** `season.slug` je Partie (`third-round`, `round-of-16`, `quarterfinals` …). Im FA Cup heißt das Achtelfinale `fifth-round`.
+- **Kalender:** `leagues[0].calendar` nennt nur Zeiträume der Runden, keine Tage. Der Abruf ohne Datum ist unzuverlässig: Am 2026-12-29 gab er
+  im DFB-Pokal den 2. Dezember zurück, nicht das Viertelfinale im Februar.
+- **Verlängerung und Elfmeterschießen:** `STATUS_FINAL_AET`, `STATUS_FINAL_PEN` mit `shootoutScore` je Team, `winner` je Team.
+
+**Logos für dunklen Grund:** `…/teamlogos/soccer/500-dark/<id>.png` statt `…/500/<id>.png`. Einzelne Teams haben keines (404, z. B. Barnet
+`280`), dann lädt die Kachel das normale.
+
 Zum Ausprobieren im Terminal:
 
 ```bash
@@ -78,6 +90,9 @@ Zum Ausprobieren im Terminal:
   nur ein einzelner Tag. Lösung: ein Abruf pro Tag des Spieltags.
 - **`'utf-8' codec can't decode byte 0x8b`** beim Lesen mit Python: Ursache: ESPN schickt die Antwort mit gzip gepackt. Lösung: `curl`
   mit `--compressed`.
+
+- **Elfmeter aus dem Elfmeterschießen stehen als Tore in `details[]`:** Ursache: ESPN setzt dort `scoringPlay: true`. Lösung: Einträge mit
+  `shootout: true` auslassen (`leseTag`).
 
 ## Stand
 

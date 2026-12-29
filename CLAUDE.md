@@ -21,7 +21,8 @@ Gleichwertiges Ziel ist das **Lernen**: PWA, Login mit Supabase Auth, mehrere fr
 - **Login und Datenbank:** Supabase (Auth und Postgres)
 - **Hosting:** Vercel (kostenloser Tarif)
 - **Tests und Qualität:** Vitest, Testing Library, ESLint, Prettier
-- **Datenquellen:** ESPN (Partien von Bundesliga, Premier League, Champions League und NFL, inoffiziell, ADR 0009),
+- **Datenquellen:** ESPN (Partien von Bundesliga, Premier League, Champions League, DFB-Pokal, FA Cup und NFL, inoffiziell,
+  ADR 0009, ADR 0018),
   OpenLigaDB (Spielplan der Bundesliga), football-data.org (Spieltag und Tabelle von Premier League und Champions League,
   ADR 0011), Jolpica (Formel 1), RSS-Feeds (KI-News), Google Health API (Schritte, ADR 0016)
 - **Zusammenfassungen der KI-News:** lokales Sprachmodell über Docker Model Runner, Skript im Container per Docker Compose

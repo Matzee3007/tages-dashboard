@@ -90,7 +90,7 @@ Begründung und Alternativen: [[projects/tages-dashboard/docs/adr/0001-stack|ADR
   Originalsprache, ohne Übersetzung. Dazu kommt je Meldung eine KI-Zusammenfassung des verlinkten Artikels auf Deutsch
   ([[projects/tages-dashboard/docs/adr/0010-zusammenfassungen-vom-mac|ADR 0010]]). Fehlt sie, erscheint die Meldung wie bisher.
 - **Sport:** eine Kachel pro Wettbewerb mit den Abschnitten Spieltag und Tabelle (Formel 1: Rennwochenende und
-  WM-Wertung). Gezeigt wird der aktuelle Spieltag, nicht nur heute. Mein Team ist hervorgehoben und steht in seinem Tag oben
+  WM-Wertung, Pokale: Turnierbaum und aktuelle Runde). Gezeigt wird der aktuelle Spieltag, nicht nur heute. Mein Team ist hervorgehoben und steht in seinem Tag oben
   (seit 2026-11-17 nach Tagen gegliedert, Nachtrag Aussehen G).
   Uhrzeiten in deutscher Zeit.
 - **Schritte:** Schritte von heute, Tagesziel mit Fortschrittsbalken, Verlauf der letzten 7 Tage als Balken.
@@ -117,8 +117,11 @@ abgeschlossen (Regel „Phasenwechsel“ in der globalen `CLAUDE.md`).
 - [x] **Phase 4 – KI-News als gelesen markieren** (abgeschlossen 2026-12-28): Gelesenes ist auf allen Geräten blasser und nicht mehr „Neu“
   ([[projects/tages-dashboard/docs/adr/0017-gelesen-in-supabase|ADR 0017]],
   [[projects/tages-dashboard/docs/plaene/2026-12-28-ki-news-gelesen|Plan]])
+- [ ] **Phase 5 – Pokale** (gewählt 2026-12-29): DFB-Pokal und FA Cup mit allen Partien der Runde und Turnierbaum
+  ([[projects/tages-dashboard/docs/adr/0018-pokale-als-eigene-kachel-art|ADR 0018]],
+  [[projects/tages-dashboard/docs/plaene/2026-12-29-pokale|Plan]]), danach die K.-o.-Phase der Champions League (eigener Plan)
 - [ ] **Später:** Schritte (zurückgestellt am 2026-12-03, [[projects/tages-dashboard/docs/adr/0016-schritte-ueber-google-health-api|ADR 0016]]: Server holt sie über die Google Health API, Kachel mit Tageswert,
-  Tagesziel und Verlauf; braucht zuerst eine eigene Domain), X-API (Kosten), weitere Wettbewerbe (z. B. DFB-Pokal, FA Cup), Push-Benachrichtigungen,
+  Tagesziel und Verlauf; braucht zuerst eine eigene Domain), X-API (Kosten), weitere Wettbewerbe, Push-Benachrichtigungen,
   Offline-Daten, Einstellungsseite, weitere Kacheln
 
 ### Fahrplan Phasen 1 bis 3
@@ -413,5 +416,5 @@ demnächst“, „Zuletzt“ und Mein Team. Vorbilder: Apple Sports und die Wett
 - Parkplatz: RAG „Frag meine News“ (erst passende Zusammenfassungen suchen, dann antworten lassen). Wieder aufgreifen, wenn Stufe 3 des
   KI-Features zwei Wochen im Alltag läuft.
 - Parkplatz: Agent mit Werkzeugen für die KI-News. Wieder aufgreifen, wenn Stufe 3 des KI-Features zwei Wochen im Alltag läuft.
-- Parkplatz: K.-o.-Phase der Champions League (Hin- und Rückspiel, keine Tabelle). Wieder aufgreifen, wenn die Ligaphase endet
-  (27. Januar 2027).
+- K.-o.-Phase der Champions League (Hin- und Rückspiel, keine Tabelle): seit 2026-12-29 letzter Schritt der Phase 5. Die Ligaphase endet am
+  27. Januar 2027.

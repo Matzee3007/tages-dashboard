@@ -41,7 +41,7 @@ _Nicht verwenden_: Startseite, Dashboard
 
 **Wettbewerb**:
 Eine Liga, ein Turnier oder eine Rennserie, die als eigene Kachel erscheint: Bundesliga, Premier League,
-Champions League, NFL, Formel 1.
+Champions League, DFB-Pokal, FA Cup, NFL, Formel 1.
 _Nicht verwenden_: Liga (für alle), Turnier, Sportart
 
 **Mein Team**:
@@ -53,13 +53,18 @@ _Nicht verwenden_: Lieblingsverein, Favorit
 Die aktuelle Runde eines Wettbewerbs mit allen Partien, auch wenn sie nicht heute stattfinden. In der NFL ist das
 die Woche, in der Formel 1 das Rennwochenende. Ein Spieltag bleibt bis Mitternacht (deutsche Zeit) des Tages nach seinem letzten
 Spiel aktuell, danach ist es der nächste.
-_Nicht verwenden_: Matchday, Runde, heute. Ausnahmen: die Playoffs der NFL (siehe Runde) und die Formel 1, dort ist „Runde 22 von 23“ die
+_Nicht verwenden_: Matchday, Runde, heute. Ausnahmen: die Pokale und die Playoffs der NFL (siehe Runde) und die Formel 1, dort ist „Runde 22 von 23“ die
 Nummer des Rennens in der Saison, wie die Formel 1 selbst zählt.
 
 **Runde**:
-Ein Abschnitt der NFL-Playoffs: Wild Card, Divisional Round, Conference Championships, Super Bowl. Sie folgt auf Woche 18 und bleibt nach
-derselben Regel stehen wie eine Woche.
+Ein Abschnitt eines Pokals (1. Runde bis Finale) oder der NFL-Playoffs: Wild Card, Divisional Round, Conference Championships, Super Bowl.
+In der NFL folgt sie auf Woche 18. Sie bleibt nach derselben Regel stehen wie ein Spieltag, im Pokal auch über Lücken von mehreren Tagen.
+Ist die nächste Runde eines Pokals noch nicht ausgelost, bleibt die letzte.
 _Nicht verwenden_: Playoff-Woche
+
+**Turnierbaum**:
+Die Runden eines Pokals nebeneinander, vom Achtelfinale bis zum Finale. Davor steht ein Strich je Partie.
+_Nicht verwenden_: Bracket, Turnierplan
 
 **Seed**:
 Der Platz eines NFL-Teams in seiner Conference (1–16) für die Playoffs. Seeds 1–4 sind die Division-Sieger, 5–7 die Wildcards.
