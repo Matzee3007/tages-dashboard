@@ -3,13 +3,12 @@ import { Flaeche, KleineUeberschrift } from "@/lib/kacheln/flaeche";
 import { nachTagen, PartieZeile } from "@/lib/kacheln/fussball/ansicht";
 import { spieltagTag, tagDerAuswahl } from "@/lib/kacheln/fussball/spieltag";
 import type { Partie } from "@/lib/kacheln/fussball/typen";
+import { anzahl, Turnierbaum } from "@/lib/kacheln/pokal/baum";
 import type { PokalDaten } from "@/lib/kacheln/pokal/typen";
 import { datum, tageText } from "@/lib/zeit";
 
 // Bis zu so vielen Partien steht die Runde ganz offen, darüber klappt jeder Tag einzeln auf (Mock vom 2026-12-29).
 const GANZ_OFFEN = 8;
-
-const anzahl = (zahl: number) => `${zahl} ${zahl === 1 ? "Partie" : "Partien"}`;
 
 // Der Tag einer laufenden Partie, sonst der von Mein Team, sonst wie beim Spieltag.
 function startTag(
@@ -94,9 +93,19 @@ export function PokalAnsicht({
   return (
     <div className="flex flex-col gap-[22px]">
       <Flaeche>
+        <KleineUeberschrift als={als}>Turnierbaum</KleineUeberschrift>
+        <Turnierbaum daten={daten} />
+      </Flaeche>
+      <Flaeche>
         <KleineUeberschrift
           als={als}
-          rechts={daten.partien.length > 0 && anzahl(daten.partien.length)}
+          rechts={
+            daten.partien.length > 0 && (
+              <span className="whitespace-nowrap">
+                {anzahl(daten.partien.length)}
+              </span>
+            )
+          }
         >
           {[daten.titel, tage].filter(Boolean).join(" · ")}
         </KleineUeberschrift>

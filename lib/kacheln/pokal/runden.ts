@@ -2,6 +2,7 @@ import type { PokalEinstellung } from "@/lib/einstellungen";
 import { leseTag } from "@/lib/kacheln/fussball/espn";
 import { saison } from "@/lib/kacheln/fussball/quellen";
 import { spieltagTag } from "@/lib/kacheln/fussball/spieltag";
+import type { Partie } from "@/lib/kacheln/fussball/typen";
 import type { RundeStand } from "@/lib/kacheln/pokal/typen";
 import { folgetag, heute } from "@/lib/zeit";
 
@@ -59,4 +60,60 @@ export function waehleRunde(runden: RundeStand[], jetzt: Date): RundeStand {
     ausgelost.at(-1) ??
     runden[0]
   );
+}
+
+// Ab dieser Zahl von Partien passt der Baum mit Namen: das Achtelfinale, im FA Cup die 5. Runde.
+const NAMEN_AB = 8;
+
+// null: Platz noch nicht ausgelost. verbunden: Je zwei Plätze der Spalte davor führen zu einem Platz dieser Spalte.
+export type BaumSpalte = {
+  name: string;
+  plaetze: (Partie | null)[];
+  verbunden: boolean;
+};
+
+function rundenMitNamen(runden: RundeStand[]): RundeStand[] {
+  return runden.slice(runden.findIndex(({ partien }) => partien === NAMEN_AB));
+}
+
+export function hatBaum(runden: RundeStand[]): boolean {
+  return rundenMitNamen(runden)[0].gespielt.length > 0;
+}
+
+export function nachAnstoss(partien: Partie[]): Partie[] {
+  return [...partien].sort(
+    (a, b) => Date.parse(a.anstoss) - Date.parse(b.anstoss),
+  );
+}
+
+const spielt = (partie: Partie, id: string) =>
+  partie.heim.id === id || partie.gast.id === id;
+
+// Jede Runde wird neu ausgelost, die Reihenfolge ergibt sich also erst rückwärts: von der letzten ausgelosten Runde aus
+// stehen die beiden Partien, aus denen die Teams kommen, nebeneinander.
+export function baumSpalten(runden: RundeStand[]): BaumSpalte[] {
+  const spalten: BaumSpalte[] = [];
+  for (const { name, partien, gespielt } of rundenMitNamen(runden).reverse()) {
+    const danach = spalten[0];
+    const herkunft = (danach?.plaetze ?? []).flatMap((ziel) =>
+      ziel
+        ? [ziel.heim.id, ziel.gast.id].map((id) =>
+            gespielt.find((partie) => spielt(partie, id)),
+          )
+        : [],
+    );
+    const plaetze: (Partie | null)[] = [
+      ...new Set([
+        ...herkunft.filter((partie) => partie !== undefined),
+        ...nachAnstoss(gespielt),
+      ]),
+    ];
+    while (plaetze.length < partien) plaetze.push(null);
+    if (danach) {
+      danach.verbunden =
+        herkunft.length === partien && !herkunft.includes(undefined);
+    }
+    spalten.unshift({ name, plaetze, verbunden: false });
+  }
+  return spalten;
 }

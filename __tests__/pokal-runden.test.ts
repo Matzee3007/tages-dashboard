@@ -3,7 +3,13 @@ import { expect, test, vi } from "vitest";
 import dfb from "@/__tests__/fixtures/pokal-dfb.json";
 import fa from "@/__tests__/fixtures/pokal-fa.json";
 import { DFB, FA, rohePartie } from "@/__tests__/pokal-beispiel";
-import { leseRunden, saisonVon, waehleRunde } from "@/lib/kacheln/pokal/runden";
+import type { Partie } from "@/lib/kacheln/fussball/typen";
+import {
+  baumSpalten,
+  leseRunden,
+  saisonVon,
+  waehleRunde,
+} from "@/lib/kacheln/pokal/runden";
 
 // Echte Antworten von ESPN vom 2026-12-29, gekürzt auf die gelesenen Felder.
 const JETZT = new Date("2026-12-29T12:00:00Z");
@@ -78,4 +84,86 @@ test("wirft bei falscher Form", () => {
   expect(() => leseRunden([{}], 2026, DFB, JETZT)).toThrow(
     "Unerwartete Antwort von ESPN",
   );
+});
+
+const paarung = (partie: Partie | null) =>
+  partie && `${partie.heim.name} – ${partie.gast.name}`;
+
+// DFB-Pokal mit weiteren Partien von Hand, z. B. einem ausgelosten Halbfinale.
+const dfbMit = (...partien: ReturnType<typeof rohePartie>[]) =>
+  baumSpalten(
+    leseRunden(
+      [dfb["2026"], dfb["2027"], { events: partien }],
+      2026,
+      DFB,
+      JETZT,
+    ),
+  );
+const HALBFINALE_BAYERN_KIEL = rohePartie(
+  "hf1",
+  "2027-04-20T18:45Z",
+  "semifinals",
+  ["132", "Bayern"],
+  ["7884", "Holstein Kiel"],
+);
+const HALBFINALE_FRANKFURT_LEIPZIG = rohePartie(
+  "hf2",
+  "2027-04-21T18:45Z",
+  "semifinals",
+  ["125", "Frankfurt"],
+  ["11420", "RB Leipzig"],
+);
+
+test("der Baum beginnt mit dem Achtelfinale, je zwei Partien führen zu ihrem Viertelfinale", () => {
+  const spalten = baumSpalten(DFB_RUNDEN);
+  expect(spalten.map((s) => [s.name, s.plaetze.length, s.verbunden])).toEqual([
+    ["Achtelfinale", 8, false],
+    ["Viertelfinale", 4, true],
+    ["Halbfinale", 2, false],
+    ["Finale", 1, false],
+  ]);
+  expect(spalten[0].plaetze.map(paarung)).toEqual([
+    "Frankfurt – Dortmund",
+    "Kaiserslautern – Freiburg",
+    "Bochum – Augsburg",
+    "Bayern – Hertha",
+    "Kiel – Köln",
+    "Stuttgart – Dresden",
+    "Gladbach – Darmstadt",
+    "Leverkusen – Leipzig",
+  ]);
+  expect(spalten[1].plaetze.map(paarung)).toEqual([
+    "Frankfurt – Freiburg",
+    "Augsburg – Bayern",
+    "Kiel – Stuttgart",
+    "Darmstadt – Leipzig",
+  ]);
+  expect([...spalten[2].plaetze, ...spalten[3].plaetze]).toEqual([
+    null,
+    null,
+    null,
+  ]);
+});
+
+test("nach der Auslosung des Halbfinales ordnen sich die Runden davor neu", () => {
+  const spalten = dfbMit(HALBFINALE_BAYERN_KIEL, HALBFINALE_FRANKFURT_LEIPZIG);
+  expect(spalten[1].plaetze.map(paarung)).toEqual([
+    "Augsburg – Bayern",
+    "Kiel – Stuttgart",
+    "Frankfurt – Freiburg",
+    "Darmstadt – Leipzig",
+  ]);
+  expect(spalten[0].plaetze.slice(0, 2).map(paarung)).toEqual([
+    "Bochum – Augsburg",
+    "Bayern – Hertha",
+  ]);
+  expect(spalten.map((s) => s.verbunden)).toEqual([false, true, true, false]);
+});
+
+test("ist erst ein Halbfinale bekannt, bleibt der andere Platz leer und ohne Linien", () => {
+  const [, viertelfinale, halbfinale] = dfbMit(HALBFINALE_BAYERN_KIEL);
+  expect(halbfinale.plaetze.map(paarung)).toEqual(["Bayern – Kiel", null]);
+  expect(halbfinale.verbunden).toBe(false);
+  expect(viertelfinale.plaetze).toHaveLength(4);
+  expect(viertelfinale.verbunden).toBe(true);
 });
