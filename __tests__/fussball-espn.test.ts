@@ -17,7 +17,13 @@ function team(
   kurz: string,
   homeAway: "home" | "away",
   score?: string,
-) {
+): {
+  homeAway: "home" | "away";
+  score?: string;
+  shootoutScore?: number;
+  winner?: boolean;
+  team: { id: string; shortDisplayName: string; logo: string };
+} {
   return {
     homeAway,
     score,
@@ -318,6 +324,57 @@ test("abgesagte oder verlegte Partie ist weder vorbei noch live", () => {
   expect(verlegt.status).toBe("abgesagt");
   expect(verlegt.heim.tore).toBeNull();
   expect(abgesagt.status).toBe("abgesagt");
+});
+
+// Holstein Kiel – Hoffenheim, 2. Runde im DFB-Pokal am 2026-10-28, Felder wie von ESPN.
+test("Elfmeterschießen zählt nicht als Tore, sondern als Zusatz mit Sieger", () => {
+  const elfmeter = (minute: string, teamId: string) => ({
+    ...tor("X. Schütze", minute, teamId, { penaltyKick: true }),
+    shootout: true,
+  });
+  const json = {
+    events: [
+      partie({
+        name: "STATUS_FINAL_PEN",
+        heim: {
+          ...team("7884", "Holstein Kiel", "home", "1"),
+          shootoutScore: 4,
+          winner: true,
+        },
+        gast: {
+          ...team("7911", "Hoffenheim", "away", "1"),
+          shootoutScore: 3,
+          winner: false,
+        },
+        details: [
+          ...["122'", "123'", "124'", "127'"].map((m) => elfmeter(m, "7884")),
+          ...["123'", "126'", "127'"].map((m) => elfmeter(m, "7911")),
+          tor("A. Eins", "11'", "7884"),
+          tor("B. Zwei", "23'", "7911"),
+        ],
+      }),
+    ],
+  };
+  const teams = [...TEAMS_BUNDESLIGA, { espn: "7884", name: "Kiel" }];
+  const [gelesen] = leseTag(json, JETZT, teams);
+  expect(gelesen.tore.map((t) => t.text)).toEqual(["Eins 11'", "Zwei 23'"]);
+  expect(gelesen.zusatz).toBe("4:3 i. E.");
+  expect(gelesen.sieger).toBe("heim");
+});
+
+test("nach Verlängerung steht der Zusatz n. V., der Sieger kommt von ESPN", () => {
+  const json = {
+    events: [
+      partie({
+        name: "STATUS_FINAL_AET",
+        heim: { ...team("131", "Leverkusen", "home", "4"), winner: false },
+        gast: { ...team("11420", "RB Leipzig", "away", "5"), winner: true },
+      }),
+    ],
+  };
+  const [gelesen] = leseTag(json, JETZT, TEAMS_BUNDESLIGA);
+  expect(gelesen.zusatz).toBe("n. V.");
+  expect(gelesen.sieger).toBe("gast");
 });
 
 test("ohne bekannten Zustand gilt eine Partie nicht als laufend", () => {

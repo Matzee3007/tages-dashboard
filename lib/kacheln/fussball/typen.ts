@@ -23,6 +23,10 @@ export type Partie = {
   heim: TeamStand;
   gast: TeamStand;
   tore: Tor[];
+  // Nur Pokal und K.-o.-Runden: "n. V." oder "4:3 i. E." (Heim zuerst), steht statt „Ende“.
+  zusatz?: string;
+  // Laut ESPN, auch nach Elfmeterschießen. Fehlt bei Unentschieden und offenen Partien.
+  sieger?: "heim" | "gast";
   // KI-generiert vom Mac, nur bei beendeten Partien (ADR 0013).
   bericht?: string;
 };

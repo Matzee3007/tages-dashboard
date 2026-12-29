@@ -227,7 +227,7 @@ export function PartieZeile({
               {partie.minute ?? ""}
             </>
           ) : partie.status === "vorbei" ? (
-            "Ende"
+            (partie.zusatz ?? "Ende")
           ) : null}
         </span>
       </span>

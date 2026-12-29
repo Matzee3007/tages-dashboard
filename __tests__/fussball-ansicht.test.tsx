@@ -97,6 +97,14 @@ test("eine beendete Partie zeigt Ende, Teams und Ergebnis im Feld", () => {
   expect(within(partie).getByTestId("feld").textContent).toBe("1 – 2");
 });
 
+test("nach Verlängerung steht n. V. statt Ende unter dem Ergebnis", () => {
+  const verlaengert: Partie = { ...MAINZ_BAYERN, zusatz: "n. V." };
+  render(<FussballAnsicht daten={{ ...DATEN, partien: [verlaengert] }} />);
+  const partie = screen.getByTestId("partie-1");
+  expect(partie.textContent).toContain("n. V.");
+  expect(partie.textContent).not.toContain("Ende");
+});
+
 test("eine offene Partie zeigt die Anstoßzeit im Feld", () => {
   const offen: Partie = {
     ...MAINZ_BAYERN,
