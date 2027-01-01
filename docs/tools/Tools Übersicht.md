@@ -35,3 +35,4 @@ alle benutzten Befehle, Fehler.
 | [[projects/tages-dashboard/docs/tools/Docker Model Runner\|Docker Model Runner]] (zu [[docs/werkzeuge/Docker\|Docker]]) | 2026-11-15 | Container mit lokalem Sprachmodell fasst die KI-News zusammen |
 | [[projects/tages-dashboard/docs/tools/football-data.org\|football-data.org]] | 2026-11-16 | liefert Spieltag und Tabelle von Premier League und Champions League |
 | [[projects/tages-dashboard/docs/tools/Jolpica\|Jolpica]] | 2026-11-27 | liefert Kalender, Ergebnisse und WM-Wertung der Formel 1 |
+| [[projects/tages-dashboard/docs/tools/GitHub Issues - Einrichtung\|GitHub Issues]] | 2027-01-01 | Warteschlange der Software-Factory, das Label `factory` ist die Freigabe |
