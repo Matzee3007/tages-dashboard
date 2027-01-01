@@ -1,4 +1,5 @@
 import type { Formel1Daten } from "@/lib/kacheln/formel-1/typen";
+import { nachAnstoss } from "@/lib/kacheln/fussball/spieltag";
 import type { Partie } from "@/lib/kacheln/fussball/typen";
 import type { KachelAnzeige } from "@/lib/kacheln/typen";
 import { heute, tageText, uhrzeit } from "@/lib/zeit";
@@ -14,9 +15,6 @@ const tagUndZeit = ({ anstoss, zeitOffen }: Partie) =>
 
 const stand = (partie: Partie) =>
   `${partie.heim.name} ${partie.heim.tore ?? 0}:${partie.gast.tore ?? 0} ${partie.gast.name}`;
-
-const nachAnstoss = (partien: Partie[]) =>
-  [...partien].sort((a, b) => Date.parse(a.anstoss) - Date.parse(b.anstoss));
 
 const mitMeinTeam = (partie: Partie, meinTeam: string[]) =>
   meinTeam.includes(partie.heim.id) || meinTeam.includes(partie.gast.id);

@@ -82,6 +82,13 @@ export function spieltagTag(partie: Partie): string {
   return heute(new Date(partie.anstoss));
 }
 
+// Partien nach Anstoß, früheste zuerst.
+export function nachAnstoss(partien: Partie[]): Partie[] {
+  return [...partien].sort(
+    (a, b) => Date.parse(a.anstoss) - Date.parse(b.anstoss),
+  );
+}
+
 // Partien nach deutschem Tag, darin Mein Team zuerst, dann nach Anstoß, bei gleichem Anstoß nach Heimteam.
 export function sortierePartien(
   partien: Partie[],

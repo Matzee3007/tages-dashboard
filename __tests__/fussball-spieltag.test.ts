@@ -2,6 +2,7 @@
 import { expect, test } from "vitest";
 import type { Partie, TabellenZeile } from "@/lib/kacheln/fussball/typen";
 import {
+  nachAnstoss,
   sortierePartien,
   tabellenAusschnitt,
   kurzerAusschnitt,
@@ -161,6 +162,16 @@ test("nach Tag, darin Mein Team zuerst, dann nach Anstoß und Heimteam", () => {
     "b",
     "a",
   ]);
+});
+
+test("nachAnstoss: früheste zuerst, die übergebene Liste bleibt unverändert", () => {
+  const partien = [
+    partie("b", "2026-11-07T14:30Z", "Mainz", "Bayern"),
+    partie("c", "2026-11-08T14:30Z", "Köln", "Leverkusen"),
+    partie("a", "2026-11-06T19:30Z", "HSV", "Gladbach"),
+  ];
+  expect(nachAnstoss(partien).map((p) => p.id)).toEqual(["a", "b", "c"]);
+  expect(partien.map((p) => p.id)).toEqual(["b", "c", "a"]);
 });
 
 const TABELLE: TabellenZeile[] = Array.from({ length: 18 }, (_, i) => ({
