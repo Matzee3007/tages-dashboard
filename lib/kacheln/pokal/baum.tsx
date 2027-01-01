@@ -1,10 +1,9 @@
 import { Logo } from "@/lib/kacheln/fussball/ansicht";
-import { spieltagTag } from "@/lib/kacheln/fussball/spieltag";
+import { nachAnstoss, spieltagTag } from "@/lib/kacheln/fussball/spieltag";
 import type { Partie, TeamStand } from "@/lib/kacheln/fussball/typen";
 import {
   baumSpalten,
   hatBaum,
-  nachAnstoss,
   type BaumSpalte,
 } from "@/lib/kacheln/pokal/runden";
 import type { PokalDaten } from "@/lib/kacheln/pokal/typen";

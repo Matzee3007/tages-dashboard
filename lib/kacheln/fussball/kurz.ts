@@ -1,4 +1,5 @@
 import type { Zone } from "@/lib/einstellungen";
+import { nachAnstoss } from "@/lib/kacheln/fussball/spieltag";
 import type {
   FussballDaten,
   Partie,
@@ -72,13 +73,11 @@ function teamKurz(daten: FussballDaten, id: string): TeamKurz {
 
 // Laufend vor der nächsten (früheste zuerst), sonst die letzte. Abgesagte zählen nie. Gilt auch für die NFL.
 export function wichtigstePartie(partien: Partie[]): Partie | null {
-  const nachAnstoss = [...partien].sort(
-    (a, b) => Date.parse(a.anstoss) - Date.parse(b.anstoss),
-  );
+  const sortiert = nachAnstoss(partien);
   return (
-    nachAnstoss.find((partie) => partie.status === "laeuft") ??
-    nachAnstoss.find((partie) => partie.status === "vorher") ??
-    nachAnstoss.findLast((partie) => partie.status === "vorbei") ??
+    sortiert.find((partie) => partie.status === "laeuft") ??
+    sortiert.find((partie) => partie.status === "vorher") ??
+    sortiert.findLast((partie) => partie.status === "vorbei") ??
     null
   );
 }

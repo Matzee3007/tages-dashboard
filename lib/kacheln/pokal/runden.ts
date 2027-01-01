@@ -1,7 +1,7 @@
 import type { PokalEinstellung } from "@/lib/einstellungen";
 import { leseTag } from "@/lib/kacheln/fussball/espn";
 import { saison } from "@/lib/kacheln/fussball/quellen";
-import { spieltagTag } from "@/lib/kacheln/fussball/spieltag";
+import { nachAnstoss, spieltagTag } from "@/lib/kacheln/fussball/spieltag";
 import type { Partie } from "@/lib/kacheln/fussball/typen";
 import type { RundeStand } from "@/lib/kacheln/pokal/typen";
 import { folgetag, heute } from "@/lib/zeit";
@@ -78,12 +78,6 @@ function rundenMitNamen(runden: RundeStand[]): RundeStand[] {
 
 export function hatBaum(runden: RundeStand[]): boolean {
   return rundenMitNamen(runden)[0].gespielt.length > 0;
-}
-
-export function nachAnstoss(partien: Partie[]): Partie[] {
-  return [...partien].sort(
-    (a, b) => Date.parse(a.anstoss) - Date.parse(b.anstoss),
-  );
 }
 
 const spielt = (partie: Partie, id: string) =>
