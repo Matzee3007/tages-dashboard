@@ -2,6 +2,7 @@
 import { expect, test } from "vitest";
 import type { Partie, TabellenZeile } from "@/lib/kacheln/fussball/typen";
 import {
+  mitMeinTeam,
   nachAnstoss,
   sortierePartien,
   tabellenAusschnitt,
@@ -146,6 +147,13 @@ function partie(
     tore: [],
   };
 }
+
+test("mitMeinTeam: Mein Team spielt daheim, auswärts oder gar nicht", () => {
+  const p = partie("a", "2026-11-07T14:30Z", "Mainz", "Bayern");
+  expect(mitMeinTeam(p, ["Mainz"])).toBe(true);
+  expect(mitMeinTeam(p, ["Bayern"])).toBe(true);
+  expect(mitMeinTeam(p, ["Köln"])).toBe(false);
+});
 
 test("nach Tag, darin Mein Team zuerst, dann nach Anstoß und Heimteam", () => {
   const partien = [

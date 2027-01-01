@@ -8,6 +8,7 @@ import type {
 } from "@/lib/kacheln/fussball/typen";
 import {
   kurzerAusschnitt,
+  mitMeinTeam,
   spieltagTag,
   tagDerAuswahl,
 } from "@/lib/kacheln/fussball/spieltag";
@@ -196,8 +197,7 @@ export function PartieZeile({
   partie: Partie;
   meinTeam: string[];
 }) {
-  const mein =
-    meinTeam.includes(partie.heim.id) || meinTeam.includes(partie.gast.id);
+  const mein = mitMeinTeam(partie, meinTeam);
   const live = partie.status === "laeuft";
   const [toreOffen, setToreOffen] = useState(false);
   const mitToren = partie.tore.length > 0;

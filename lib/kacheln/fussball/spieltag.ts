@@ -89,20 +89,21 @@ export function nachAnstoss(partien: Partie[]): Partie[] {
   );
 }
 
+// Spielt Mein Team in dieser Partie, daheim oder auswärts?
+export function mitMeinTeam(partie: Partie, meinTeam: string[]): boolean {
+  return meinTeam.includes(partie.heim.id) || meinTeam.includes(partie.gast.id);
+}
+
 // Partien nach deutschem Tag, darin Mein Team zuerst, dann nach Anstoß, bei gleichem Anstoß nach Heimteam.
 export function sortierePartien(
   partien: Partie[],
   meinTeam: string[],
 ): Partie[] {
-  const mitMeinTeam = (partie: Partie) =>
-    meinTeam.includes(partie.heim.id) || meinTeam.includes(partie.gast.id)
-      ? 0
-      : 1;
   // Erst nach deutschem Tag, darin Mein Team zuerst (Mock G, Entscheidung vom 2026-11-17).
   return [...partien].sort(
     (a, b) =>
       spieltagTag(a).localeCompare(spieltagTag(b)) ||
-      mitMeinTeam(a) - mitMeinTeam(b) ||
+      Number(mitMeinTeam(b, meinTeam)) - Number(mitMeinTeam(a, meinTeam)) ||
       Date.parse(a.anstoss) - Date.parse(b.anstoss) ||
       a.heim.name.localeCompare(b.heim.name, "de"),
   );

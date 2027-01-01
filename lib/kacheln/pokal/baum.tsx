@@ -1,5 +1,9 @@
 import { Logo } from "@/lib/kacheln/fussball/ansicht";
-import { nachAnstoss, spieltagTag } from "@/lib/kacheln/fussball/spieltag";
+import {
+  mitMeinTeam,
+  nachAnstoss,
+  spieltagTag,
+} from "@/lib/kacheln/fussball/spieltag";
 import type { Partie, TeamStand } from "@/lib/kacheln/fussball/typen";
 import {
   baumSpalten,
@@ -15,9 +19,6 @@ const HINWEIS = "max-w-[66ch] px-[18px] pb-4 text-[13px] text-gedaempft";
 
 export const anzahl = (zahl: number) =>
   `${zahl} ${zahl === 1 ? "Partie" : "Partien"}`;
-
-const istMein = ({ heim, gast }: Partie, meinTeam: string[]) =>
-  meinTeam.includes(heim.id) || meinTeam.includes(gast.id);
 
 function TeamZeile({
   team,
@@ -82,7 +83,7 @@ function Platz({
   );
   const grund = !offen
     ? ""
-    : istMein(partie, meinTeam)
+    : mitMeinTeam(partie, meinTeam)
       ? "bg-akzent/13"
       : "bg-flaeche";
   return (
@@ -155,7 +156,7 @@ function Striche({
   );
   const meine = gezeigt
     .flatMap(({ gespielt }) => gespielt)
-    .find((partie) => istMein(partie, meinTeam));
+    .find((partie) => mitMeinTeam(partie, meinTeam));
   const team =
     meine && (meinTeam.includes(meine.heim.id) ? meine.heim : meine.gast);
   return (
@@ -182,7 +183,7 @@ function Striche({
               <span className="mt-2.5 flex h-[166px] max-w-24 flex-col justify-center gap-[3px]">
                 {Array.from({ length: partien }, (_, index) => {
                   const partie = sortiert[index];
-                  const mein = !!partie && istMein(partie, meinTeam);
+                  const mein = !!partie && mitMeinTeam(partie, meinTeam);
                   return (
                     <span
                       key={index}

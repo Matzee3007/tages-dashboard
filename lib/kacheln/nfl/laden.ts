@@ -6,6 +6,7 @@ import {
   type Speicher,
 } from "@/lib/kacheln/fussball/abruf";
 import {
+  mitMeinTeam,
   sortierePartien,
   spieltagTag,
   tabellenAusschnitt,
@@ -97,8 +98,7 @@ async function mitPlays(
   jetzt: Date,
 ): Promise<Partie> {
   const { meinTeam } = einstellung;
-  const mein =
-    meinTeam.includes(partie.heim.id) || meinTeam.includes(partie.gast.id);
+  const mein = mitMeinTeam(partie, meinTeam);
   const angepfiffen = partie.status === "laeuft" || partie.status === "vorbei";
   if (!angepfiffen || (partie.status !== "laeuft" && !mein)) return partie;
   const speicher: Speicher =
