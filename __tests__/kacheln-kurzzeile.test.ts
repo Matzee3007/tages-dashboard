@@ -177,6 +177,43 @@ test("nur beendete Partien: die letzte mit Ergebnis", () => {
   });
 });
 
+test("nach Elfmeterschießen nennt die Kurzzeile dessen Ergebnis", () => {
+  const beendet = partie(
+    "a",
+    "vorbei",
+    "2026-11-28T14:30:00Z",
+    ["7", "Bradford"],
+    ["359", "Arsenal"],
+  );
+  const kachel = fussball("fa-cup", [
+    {
+      ...beendet,
+      gast: { ...beendet.gast, tore: 1 },
+      zusatz: "3:4 i. E.",
+    },
+  ]);
+  expect(kurzzeile(kachel)).toEqual({
+    text: "Bradford 1:1 Arsenal · 3:4 i. E.",
+    live: false,
+  });
+});
+
+test("nach Verlängerung endet die Kurzzeile mit „n. V.“", () => {
+  const kachel = fussball("dfb-pokal", [
+    {
+      ...partie(
+        "a",
+        "vorbei",
+        "2026-11-28T14:30:00Z",
+        ["5", "Freiburg"],
+        ["6", "Stuttgart"],
+      ),
+      zusatz: "n. V.",
+    },
+  ]);
+  expect(kurzzeile(kachel)?.text).toBe("Freiburg 1:0 Stuttgart · n. V.");
+});
+
 test("Formel 1: laufende Session, sonst nächste, in der Winterpause „Winterpause“", () => {
   expect(kurzzeile(f1("laeuft"))).toEqual({
     text: "Lusail · Rennen läuft",
