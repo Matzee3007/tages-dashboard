@@ -53,7 +53,11 @@ function partienZeile(partien: Partie[], meinTeam: string[]): Kurzzeile | null {
   const letzte = nachAnstoss(partien).findLast(
     (partie) => partie.status === "vorbei",
   );
-  return letzte ? { text: stand(letzte), live: false } : null;
+  if (!letzte) return null;
+  return {
+    text: [stand(letzte), letzte.zusatz].filter(Boolean).join(" · "),
+    live: false,
+  };
 }
 
 function formel1Zeile(daten: Formel1Daten): Kurzzeile {
