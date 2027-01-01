@@ -1,5 +1,6 @@
 import type { Partie, TeamStand } from "@/lib/kacheln/fussball/typen";
 import { Logo } from "@/lib/kacheln/fussball/ansicht";
+import { mitMeinTeam } from "@/lib/kacheln/fussball/spieltag";
 import { Flaeche, KleineUeberschrift } from "@/lib/kacheln/flaeche";
 import { farbVariablen } from "@/lib/kacheln/kachel";
 import type { Markiere } from "@/lib/kacheln/ki-news/gelesen-stand";
@@ -114,8 +115,7 @@ function PartieGross({
   partie: Partie;
   meinTeam: string[];
 }) {
-  const mein =
-    meinTeam.includes(partie.heim.id) || meinTeam.includes(partie.gast.id);
+  const mein = mitMeinTeam(partie, meinTeam);
   return (
     <div
       data-testid={`partie-${partie.id}`}

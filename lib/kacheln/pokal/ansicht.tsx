@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { Flaeche, KleineUeberschrift } from "@/lib/kacheln/flaeche";
 import { nachTagen, PartieZeile } from "@/lib/kacheln/fussball/ansicht";
-import { spieltagTag, tagDerAuswahl } from "@/lib/kacheln/fussball/spieltag";
+import {
+  mitMeinTeam,
+  spieltagTag,
+  tagDerAuswahl,
+} from "@/lib/kacheln/fussball/spieltag";
 import type { Partie } from "@/lib/kacheln/fussball/typen";
 import { anzahl, Turnierbaum } from "@/lib/kacheln/pokal/baum";
 import type { PokalDaten } from "@/lib/kacheln/pokal/typen";
@@ -18,10 +22,7 @@ function startTag(
 ): string | null {
   const vorn =
     partien.find((partie) => partie.status === "laeuft") ??
-    partien.find(
-      ({ heim, gast }) =>
-        meinTeam.includes(heim.id) || meinTeam.includes(gast.id),
-    );
+    partien.find((partie) => mitMeinTeam(partie, meinTeam));
   return vorn ? spieltagTag(vorn) : tagDerAuswahl(partien, jetzt);
 }
 
