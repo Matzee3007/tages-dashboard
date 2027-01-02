@@ -67,9 +67,6 @@ Stand vom 2026-12-29. Gehört zu [[projects/tages-dashboard/docs/Projektvision|P
      zwei Wochen im Alltag gelaufen sind.
    - **Schritte wieder aufnehmen**, falls eine eigene Domain in Frage kommt (eigenes ADR, Ausnahme von „Erst gratis“). Das Google-Cloud-
      Projekt `tages-dashboard` liegt im Testmodus bereit.
-   - **Software-Factory-Pilot** (ADR 0027 im Ecosystem): Plan `~/claude-ecosystem/docs/plaene/2026-11-23-software-factory.md`.
-     Koordinator ist eine Session in diesem Ordner, höchstens 2 Orca-Worker, Merge nur durch dich. Seit 2026-12-08 der erste
-     Bauabschnitt des Orchestrators (ADR 0036 im Ecosystem): Mit Aufgabe 1 beginnen (Label `factory`, Issue-Vorlage, drei Pilot-Issues).
    - Grenzen und Nutzungsbedingungen von Jolpica nachlesen (Annahme 4/s, 500/Std.), z. B. mit dem Agent `quellen-leser`.
 2. **Stack-Pakete prüfen:** Bei der ersten Änderung an einer `.ts`-Datei muss „Prettier und ESLint prüfen die Datei …“ erscheinen.
 3. **Entscheidung bestätigen** (Journal, „ungefragt“): Die Kacheln wurden einzeln statt in der App angesehen, und einige Tests liegen in
@@ -77,6 +74,9 @@ Stand vom 2026-12-29. Gehört zu [[projects/tages-dashboard/docs/Projektvision|P
 
 Bekannte offene Punkte, ohne Eile:
 
+- Doku nachziehen (gefunden am 2027-01-02): `docs/tools/GitHub Actions - Einrichtung.md` nennt das Repo privat, es ist öffentlich. In der
+  Repo-Struktur der `CLAUDE.md` fehlen u. a. `evaluation/`, `public/`, `supabase/` und `zusammenfassen/`. Die Zeile zu Supabase in
+  `Tools Übersicht.md` („später Datenbank“) prüfen.
 - Beobachten, ob die KI-News-Kachel mit 15 Absendern unter 8 Sekunden bleibt (am 2026-12-28 vom Mac aus rund 1,5 s).
 - Hausfarben und Zonenfarben sind nicht mit den offiziellen Farben abgeglichen.
 - Fund 6 aus dem Review von PR #81 (Tag je Partie beim Sortieren nur einmal berechnen) bewusst nicht behoben.
